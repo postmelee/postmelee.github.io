@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Taegyu Lee</title>
+    <description>이태규의 개인 블로그</description>
+    <link>https://postmelee.github.io/blog/</link>
+    <item>
+      <title>Running Megabonk on an Apple Silicon Mac</title>
+      <link>https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/</link>
+      <guid>https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/</guid>
+      <description>How one Windows game led me to build Pear, and where I want to take it next.</description>
+      <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>rhwp에 최근 3개월 간 기여하며 AI를 활용한 contributing workflow에 Hyper-Waterfall을 적극적으로 활용한 경험을 공유합니다.</title>
+      <link>https://postmelee.github.io/blog/writing/hyper-waterfall-in-rhwp/</link>
+      <guid>https://postmelee.github.io/blog/writing/hyper-waterfall-in-rhwp/</guid>
+      <description>하이퍼 워터폴의 장점 중 하나인 문서 증류의 실제 예시를 소개합니다.</description>
+      <pubDate>Mon, 13 Jul 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>산티아고 순례길</title>
+      <link>https://postmelee.github.io/blog/writing/camino/</link>
+      <guid>https://postmelee.github.io/blog/writing/camino/</guid>
+      <description>생장피드포르에서 산티아고까지 프랑스길 779km, 그리고 묵시아와 피스테라까지.</description>
+    </item>
+  </channel>
+</rss>

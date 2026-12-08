@@ -1,0 +1,42 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Taegyu Lee",
+  "home_page_url": "https://postmelee.github.io/blog/",
+  "feed_url": "https://postmelee.github.io/blog/feed.json",
+  "items": [
+    {
+      "id": "https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/",
+      "url": "https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/",
+      "title": "Running Megabonk on an Apple Silicon Mac",
+      "content_text": "How one Windows game led me to build Pear, and where I want to take it next.",
+      "language": "en",
+      "tags": [
+        "Pear",
+        "macOS"
+      ],
+      "date_published": "2026-10-18T00:00:00+00:00"
+    },
+    {
+      "id": "https://postmelee.github.io/blog/writing/hyper-waterfall-in-rhwp/",
+      "url": "https://postmelee.github.io/blog/writing/hyper-waterfall-in-rhwp/",
+      "title": "rhwp에 최근 3개월 간 기여하며 AI를 활용한 contributing workflow에 Hyper-Waterfall을 적극적으로 활용한 경험을 공유합니다.",
+      "content_text": "하이퍼 워터폴의 장점 중 하나인 문서 증류의 실제 예시를 소개합니다.",
+      "language": "ko",
+      "tags": [
+        "오픈소스",
+        "개발 방식"
+      ],
+      "date_published": "2026-07-13T00:00:00+00:00"
+    },
+    {
+      "id": "https://postmelee.github.io/blog/writing/camino/",
+      "url": "https://postmelee.github.io/blog/writing/camino/",
+      "title": "산티아고 순례길",
+      "content_text": "생장피드포르에서 산티아고까지 프랑스길 779km, 그리고 묵시아와 피스테라까지.",
+      "language": "ko",
+      "tags": [
+        "순례"
+      ]
+    }
+  ]
+}
