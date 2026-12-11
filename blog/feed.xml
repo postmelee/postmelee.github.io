@@ -12,11 +12,32 @@
       <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
+      <title>GitHub Stacked PRs: Micro PR을 유지하며 크고 긴 작업을 가능하게</title>
+      <link>https://postmelee.github.io/blog/writing/github-stacked-prs/</link>
+      <guid>https://postmelee.github.io/blog/writing/github-stacked-prs/</guid>
+      <description>오픈소스 기여자와 메인테이너의 리뷰·리베이스·병합 비용을 줄이는 GitHub의 새로운 Workflow.</description>
+      <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>rhwp에 최근 3개월 간 기여하며 AI를 활용한 contributing workflow에 Hyper-Waterfall을 적극적으로 활용한 경험을 공유합니다.</title>
       <link>https://postmelee.github.io/blog/writing/hyper-waterfall-in-rhwp/</link>
       <guid>https://postmelee.github.io/blog/writing/hyper-waterfall-in-rhwp/</guid>
       <description>하이퍼 워터폴의 장점 중 하나인 문서 증류의 실제 예시를 소개합니다.</description>
       <pubDate>Mon, 13 Jul 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Hyper-Waterfall: From chat history to project memory</title>
+      <link>https://postmelee.github.io/blog/writing/hyper-waterfall-from-chat-history-to-project-memory/</link>
+      <guid>https://postmelee.github.io/blog/writing/hyper-waterfall-from-chat-history-to-project-memory/</guid>
+      <description>AI coding agents do not just need better prompts. They need durable memory, approval boundaries, and a workflow that survives across sessions.</description>
+      <pubDate>Sat, 30 May 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Harness engineering is like parenting</title>
+      <link>https://postmelee.github.io/blog/writing/harness-engineering-is-like-parenting/</link>
+      <guid>https://postmelee.github.io/blog/writing/harness-engineering-is-like-parenting/</guid>
+      <description>I spent 9.2B tokens on a $100 plan. Here’s what it taught me about AI coding agents.</description>
+      <pubDate>Sat, 30 May 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>산티아고 순례길</title>

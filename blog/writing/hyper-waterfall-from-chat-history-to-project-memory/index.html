@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AI coding agents do not just need better prompts. They need durable memory, approval boundaries, and a workflow that survives across sessions."><meta name="color-scheme" content="light dark"><title>Hyper-Waterfall: From chat history to project memory · Taegyu Lee</title><link rel="icon" href="../../favicon.ico?v=round" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=round"><link rel="alternate" href="../../feed.xml" type="application/rss+xml" title="Taegyu Lee"><link rel="alternate" href="../../feed.json" type="application/feed+json" title="Taegyu Lee"><link rel="stylesheet" href="../../assets/site.css"><link rel="alternate" hreflang="ko" href="ko/"><script src="../../assets/theme.js"></script></head><body class="post-layout">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-head" aria-label="Main"><span class="brand"><a class="plain" href="../../en/">Taegyu Lee</a></span><span class="site-nav-links"><a class="muted plain " href="../../about/en/">About</a> <a class="muted plain nav-now" href="../../now/en/">Now</a></span><button class="theme" type="button" role="switch" data-theme-control aria-label="Dark mode" aria-checked="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="moon" fill="currentColor"><path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z"/></svg></button></nav>
+<main id="main"><div class="page-heading"><h1>Hyper-Waterfall: From chat history to project memory</h1><p class="post-deck">AI coding agents do not just need better prompts. They need durable memory, approval boundaries, and a workflow that survives across sessions.</p><div class="meta">May 30, 2026 · <a href="https://medium.com/@meleeisdeveloping/hyper-waterfall-from-chat-history-to-project-memory-0911a74f6f28">Originally on Medium</a></div></div><article class="post-article"><figure><img src="../../assets/hyper-waterfall-memory/hero-en.png" width="1024" height="508" alt="Hyper-Waterfall: From chat history to project memory" loading="lazy"><figcaption>A traceable, approval-driven methodology harness for AI pair programming.</figcaption></figure>
+<p>When AI coding agents are connected to a real project, a question starts to appear: Can software development work like asynchronous shared memory?</p>
+<p>That question is where hyper-waterfall started.</p>
+<p>Most AI coding work still happens as disposable chat. You open a session, explain the project, ask for a change, review the result, and then much of that context disappears. The next session has to rediscover the same intent, constraints, decisions, and risks.</p>
+<p>Hyper-waterfall is an attempt to move AI coding work away from disposable chat and toward durable project memory.</p>
+<h2>The hard problem is work memory</h2>
+<p>When you work with AI coding agents for a long time, the hardest problem is not “can it write code?”</p>
+<p>The harder problem is work memory.</p>
+<p>Where are we now? What was approved? Why did we choose this direction? What was verified? Where should the next session resume?</p>
+<p>These questions sound simple, but they are exactly where long-running AI coding work breaks down.</p>
+<p>An agent may be capable of writing useful code, but if it loses the state of the work, it starts making decisions from incomplete context. It may repeat old discussions, ignore prior approvals, reopen settled design choices, or continue from the wrong assumption.</p>
+<p>The model may be strong.</p>
+<p>The workflow may still be weak.</p>
+<h2>Humans keep decision ownership</h2>
+<p>Hyper-waterfall’s core philosophy is simple:</p>
+<p>AI can execute, but humans must keep decision ownership.</p>
+<p>Humans remain responsible for direction, priority, architecture, and quality judgment. AI agents can help with implementation, reports, documentation, review, and verification, but they should not silently take over project direction.</p>
+<p>This distinction matters.</p>
+<p>If everything is left to the agent, the workflow becomes fast but fragile. If everything requires manual human micromanagement, the agent loses most of its leverage.</p>
+<p>A useful AI coding workflow needs both: human approval at the right boundaries, and agent autonomy inside those boundaries.</p>
+<h2>Macro waterfall, micro agile</h2>
+<p>Conceptually, hyper-waterfall combines two different rhythms.</p>
+<p>At the project level, it uses waterfall discipline: planning, approval, reporting, and verification.</p>
+<p>At the task level, it uses agile loops: implementation, testing, feedback, and iteration.</p>
+<p>The goal is not to make the workflow rigid. The goal is to make structure explicit.</p>
+<p>A task begins with an issue, a branch, a plan, and approval. The agent then works in smaller implementation loops. At each meaningful stage, the result is reported, verified, and recorded before moving forward.</p>
+<p>This gives the work a spine without removing flexibility.</p>
+<h2>Documentation becomes the next prompt</h2>
+<p>I designed hyper-waterfall to translate ephemeral AI conversations into repository memory.</p>
+<p>A project can keep a work-history vault containing:</p>
+<p>Task plans. Implementation notes. Stage reports. Final reports. Feedback. Decision records. Troubleshooting notes. Verification results.</p>
+<p>These are not just documents for humans. <strong>They become context for the next task.</strong></p>
+<p>Here is a concrete example. When analyzing a new issue, the agent can read previous stage reports and immediately recover context such as:</p>
+<figure><img src="../../assets/hyper-waterfall-memory/example-en.jpg" width="1024" height="669" alt="Agent recovering context from previous stage reports" loading="lazy"></figure>
+<blockquote><p>“In task #77, the iOS export PNG was placed into the macOS AppIcon slots. The resolution mapping was correct, but there was no record of validating the visual padding as it appears in Dock or Finder.”</p></blockquote>
+<p>That kind of detail is easy to lose in chat. But once it is written down, it becomes part of the project’s memory.</p>
+<p>Documentation is not just a record of what happened. It turns past judgment and decisions into context for the next task.</p>
+<p>Also, when a new AI session starts, it does not need to guess where the project is. It can read the previous approved plan, review past decisions, check what was verified, and continue from a better frame.</p>
+<p>Intent, plans, decisions, and verification results are distilled into durable knowledge.</p>
+<p>A new session, a new agent, or even a new contributor can resume from the same project memory.</p>
+<h2>The task lifecycle becomes structured</h2>
+<p>In hyper-waterfall, work becomes documentation.</p>
+<p>Documentation becomes the next prompt.</p>
+<p>Decision records become recovery points.</p>
+<p>Sessions stay smaller, while project memory lasts longer.</p>
+<p>This matters because complex software work is too large for a single prompt, a single context window, or a single agent session. The workflow has to break the work into units that both humans and models can reason about.</p>
+<p>The structure is not there to slow the agent down.</p>
+<p>It is there to prevent the project from losing its memory.</p>
+<h2>Many AI coding failures are workflow failures</h2>
+<p>Many failures I have seen with AI coding agents were not purely model capability failures.</p>
+<p>They were workflow failures.</p>
+<p>Unclear scope. Blurred approval. Mixed branches. Skipped verification. Lost decision context. Context drift across sessions.</p>
+<p>When those things happen, adding a bigger prompt often does not solve the real problem.</p>
+<p>The problem is not only what the model knows.</p>
+<p>The problem is whether the project has a system for preserving intent, checking progress, and resuming work safely.</p>
+<p>Hyper-waterfall tries to solve this with structure, not more prompting.</p>
+<h2>From chat history to project memory</h2>
+<p>AI coding agents are becoming more capable, but capability alone does not make long-running software work reliable.</p>
+<p>The missing layer is durable coordination.</p>
+<p>A good workflow should let humans keep ownership of direction while allowing agents to execute useful work across many sessions. It should preserve memory outside the model. It should make approvals explicit. It should make verification visible. It should make the next session easier than the previous one.</p>
+<p>That is what hyper-waterfall is trying to explore.</p>
+<p>Not AI replacing software process.</p>
+<p>AI making software process executable.</p>
+<h2>Where to look</h2>
+<p>Hyper-Waterfall was first proposed in <a href="https://github.com/edwardkim/rhwp">edwardkim/rhwp</a>.</p>
+<p><a href="https://github.com/postmelee/hyper-waterfall">postmelee/hyper-waterfall</a> repository turns that idea into a reusable methodology harness: a traceable, approvable development process where AI executes and humans decide the direction. This repository also dogfoods itself. Its own Issues, plans, Stage reports, final reports, PRs, and commit history show Hyper-Waterfall being applied to Hyper-Waterfall. You can inspect the public work memory directly.</p>
+<p>I also applied the same process to <a href="https://github.com/postmelee/alhangeul-macos">postmelee/alhangeul-macos</a>, my own macOS project, where new AI sessions can recover prior decisions from repository documents instead of relying on chat history.</p>
+<p>GitHub: <a href="https://github.com/postmelee/hyper-waterfall">https://github.com/postmelee/hyper-waterfall</a></p>
+</article><hr><div class="wrap post-related" aria-label="Topics"><a class="tag" href="../../topics/workflow/en/">Workflow</a><a class="tag" href="../../topics/open-source/en/">Open source</a><p class="eyebrow muted">More writing</p><ul><li><a href="../running-megabonk-on-an-apple-silicon-mac/">Running Megabonk on an Apple Silicon Mac</a></li><li><a href="../github-stacked-prs/en/">GitHub Stacked PRs: Keeping Micro PRs While Delivering Large Work</a></li><li><a href="../hyper-waterfall-in-rhwp/en/">Why rhwp Works: Distilling Project Knowledge with Hyper-Waterfall</a></li><li><a href="../harness-engineering-is-like-parenting/">Harness engineering is like parenting</a></li><li><a href="../camino/en/">Camino de Santiago</a></li></ul></div></main>
+<footer class="site-foot">
+<div class="foot-inner">
+<p class="eyebrow"><a class="muted" href="../../subscribe/en/">Receive my updates</a></p>
+<p>Follow by <a href="../../feed.xml">RSS</a>, <a href="https://github.com/postmelee">GitHub</a>, <a href="https://www.linkedin.com/in/postmelee/">LinkedIn</a>, <a href="https://x.com/meleeisgloom2">X</a>, <a href="https://www.threads.com/@postmelee">Threads</a>, or see <a href="../../subscribe/en/">other options</a>.</p></div><p class="foot-language small"><a href="ko/" hreflang="ko" lang="ko" rel="alternate">한국어</a></p><div class="foot-avatar"><a href="../../about/en/" aria-label="About Taegyu Lee"><img src="../../assets/teeth.webp" width="40" height="40" alt=""></a></div></footer>
+</body></html>

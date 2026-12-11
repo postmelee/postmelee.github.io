@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AI 코딩 에이전트에게 필요한 것은 더 나은 프롬프트만이 아닙니다. 세션을 넘어 유지되는 메모리, 승인 경계, 그리고 오래 지속되는 워크플로가 필요합니다."><meta name="color-scheme" content="light dark"><title>하이퍼-워터폴: 채팅 기록에서 프로젝트 메모리로 · 이태규</title><link rel="icon" href="../../../favicon.ico?v=round" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=round"><link rel="alternate" href="../../../feed.xml" type="application/rss+xml" title="Taegyu Lee"><link rel="alternate" href="../../../feed.json" type="application/feed+json" title="Taegyu Lee"><link rel="stylesheet" href="../../../assets/site.css"><link rel="alternate" hreflang="en" href="../"><script src="../../../assets/theme.js"></script></head><body class="post-layout">
+<a class="skip" href="#main">본문으로 이동</a>
+<nav class="site-head" aria-label="주 메뉴"><span class="brand"><a class="plain" href="../../../">이태규</a></span><span class="site-nav-links"><a class="muted plain " href="../../../about/">소개</a> <a class="muted plain nav-now" href="../../../now/">요즘 하는 일</a></span><button class="theme" type="button" role="switch" data-theme-control aria-label="어두운 모드" aria-checked="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="moon" fill="currentColor"><path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z"/></svg></button></nav>
+<main id="main"><div class="page-heading"><h1>하이퍼-워터폴: 채팅 기록에서 프로젝트 메모리로</h1><p class="post-deck">AI 코딩 에이전트에게 필요한 것은 더 나은 프롬프트만이 아닙니다. 세션을 넘어 유지되는 메모리, 승인 경계, 그리고 오래 지속되는 워크플로가 필요합니다.</p><div class="meta">2026년 6월 10일 · <a href="https://medium.com/@meleeisdeveloping/%ED%95%98%EC%9D%B4%ED%8D%BC-%EC%9B%8C%ED%84%B0%ED%8F%B4-%EC%B1%84%ED%8C%85-%EA%B8%B0%EB%A1%9D%EC%97%90%EC%84%9C-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%A9%94%EB%AA%A8%EB%A6%AC%EB%A1%9C-a56074256efc">Medium 원문</a></div></div><article class="post-article"><figure><img src="../../../assets/hyper-waterfall-memory/hero-ko.jpg" width="1024" height="509" alt="하이퍼-워터폴: 채팅 기록에서 프로젝트 메모리로" loading="lazy"><figcaption>AI 페어 프로그래밍을 위한, 추적 가능하고 승인 기반으로 작동하는 방법론 하네스입니다.</figcaption></figure>
+<p>AI 코딩 에이전트를 실제 프로젝트에 연결해 사용하다 한 가지 질문이 생겼습니다.</p>
+<blockquote><p><strong><em>소프트웨어 개발도 ‘옵시디언 vault + LLM’처럼 작동할 수 있을까?</em></strong></p></blockquote>
+<p>하이퍼-워터폴은 이 질문에서 출발했습니다.</p>
+<p>대부분의 AI 코딩 작업은 아직 일회성 채팅에 가깝습니다. 세션을 열고, 프로젝트를 설명하고, 변경을 요청하고, 결과를 검토합니다. 하지만 그 과정에서 쌓인 맥락의 상당 부분은 세션이 끝나면 사라집니다.</p>
+<p>다음 세션은 같은 의도, 제약, 결정, 위험 요소를 다시 찾아야 합니다.</p>
+<p>하이퍼-워터폴은 AI 코딩 작업을 일회성 채팅에서 벗어나, <strong>오래 유지되는 프로젝트 메모리</strong>로 옮기려는 시도입니다.</p>
+<h2>어려운 문제는 작업 메모리입니다</h2>
+<p>AI 코딩 에이전트와 오래 일해보면 가장 어려운 문제는 “코드를 쓸 수 있는가?”가 아닙니다.</p>
+<p>더 어려운 문제는 <strong>작업 메모리</strong>입니다.</p>
+<p>지금 어디까지 왔는지, 무엇이 승인되었는지, 왜 이 방향을 선택했는지, 무엇을 검증했는지, 다음 세션은 어디서부터 이어가야 하는지.</p>
+<p>이 질문들은 단순해 보이지만, 장기적인 AI 코딩 작업이 무너지는 지점이 바로 여기입니다.</p>
+<p>에이전트가 유용한 코드를 작성할 능력이 있더라도, 작업 상태를 잃어버리면 불완전한 맥락에서 결정을 내리기 시작합니다. 이전 논의를 반복하거나, 승인된 내용을 무시하거나, 이미 정리된 설계 결정을 다시 열거나, 잘못된 가정에서 작업을 이어갈 수 있습니다.</p>
+<p>모델은 강력할 수 있습니다.</p>
+<p>하지만 <strong>워크플로우</strong>는 여전히 약할 수 있습니다.</p>
+<h2>결정권은 사람이 유지해야 합니다</h2>
+<p>하이퍼-워터폴의 핵심 철학은 단순합니다.</p>
+<p>AI는 실행할 수 있지만, <strong>결정권</strong>은 사람이 유지해야 합니다.</p>
+<p>사람은 방향, 우선순위, 아키텍처, 품질 판단에 대한 책임을 계속 가져야 합니다. AI 에이전트는 구현, 보고서, 문서화, 리뷰, 검증을 도울 수 있습니다. 하지만 프로젝트의 방향을 조용히 대신 결정해서는 안 됩니다.</p>
+<p>이 구분은 중요합니다.</p>
+<p>모든 것을 에이전트에게 맡기면 워크플로는 빠르지만 취약해집니다. 반대로 모든 것을 사람이 일일이 관리해야 한다면 에이전트의 장점은 크게 줄어듭니다.</p>
+<p>유용한 AI 코딩 워크플로에는 두 가지가 함께 필요합니다. 적절한 경계에서의 <strong>사람 승인</strong>, 그리고 그 경계 안에서의 <strong>에이전트 자율성</strong>입니다.</p>
+<h2>거시적 워터폴, 미시적 애자일</h2>
+<p>하이퍼-워터폴은 서로 다른 두 방법론을 결합합니다.</p>
+<p>프로젝트 수준에서는 <strong>워터폴의 규율</strong>을 사용합니다. 계획, 승인, 보고, 검증이 필요합니다.</p>
+<p>작업 수준에서는 <strong>애자일한 루프</strong>를 사용합니다. 구현, 테스트, 피드백, 반복이 이어집니다.</p>
+<p>목표는 워크플로를 경직되게 만드는 것이 아닙니다. 구조를 명시적으로 만드는 것입니다.</p>
+<p>하나의 작업은 이슈, 브랜치, 계획서, 승인으로 시작합니다. 그다음 에이전트는 작은 구현 루프 안에서 작업합니다. 의미 있는 단계가 끝날 때마다 결과를 보고하고, 검증하고, 기록한 뒤 다음으로 넘어갑니다.</p>
+<p>이 구조는 유연성을 없애지 않으면서 작업에 중심축을 만들어줍니다.</p>
+<h2>문서는 다음 프롬프트가 됩니다</h2>
+<p>저는 하이퍼-워터폴을 일시적인 AI 대화를 저장소의 메모리로 바꾸기 위해 설계했습니다.</p>
+<p>프로젝트는 작업 이력 저장소를 가질 수 있습니다.</p>
+<p>작업 계획서, 구현 노트, 단계 보고서, 최종 보고서, 피드백, 결정 기록, 문제 해결 기록, 검증 결과 같은 것들입니다.</p>
+<p>이 문서들은 사람만을 위한 기록이 아닙니다. <strong>다음 작업의 컨텍스트가 됩니다.</strong></p>
+<p>예를 들어 새로운 이슈를 분석할 때, 에이전트는 이전 단계 보고서를 읽고 다음과 같은 맥락을 바로 복구할 수 있습니다.</p>
+<figure><img src="../../../assets/hyper-waterfall-memory/example-ko.jpg" width="1024" height="669" alt="이전 단계 보고서에서 맥락을 복구하는 에이전트 예시" loading="lazy"></figure>
+<blockquote><p><em>작업 <a href="https://github.com/postmelee/alhangeul-macos/issues/77">#77</a>에서 iOS export PNG가 macOS AppIcon 슬롯에 배치되었습니다. 해상도 매핑은 올바랐지만, Dock이나 Finder에서 보이는 시각적 여백을 검증했다는 기록은 없었습니다.</em></p></blockquote>
+<p>이런 세부 사항은 채팅 안에서는 쉽게 사라집니다. 하지만 한 번 문서로 남기면 프로젝트 메모리의 일부가 됩니다.</p>
+<p>문서는 단순히 일어난 일을 기록하는 도구가 아닙니다. 과거의 판단과 결정을 다음 작업의 맥락으로 바꾸는 장치입니다.</p>
+<p>새로운 AI 세션이 시작될 때도 프로젝트의 현재 상태를 추측할 필요가 없습니다. 이전에 승인된 계획을 읽고, 과거 결정을 검토하고, 무엇이 검증되었는지 확인한 뒤 더 나은 출발점에서 이어갈 수 있습니다.</p>
+<p>의도, 계획, 결정, 검증 결과가 지속 가능한 지식으로 정리됩니다.</p>
+<p>새로운 세션, 새로운 에이전트, 새로운 기여자도 같은 프로젝트 메모리에서 작업을 이어갈 수 있습니다.</p>
+<h2>작업 생명주기는 구조화됩니다</h2>
+<p>하이퍼-워터폴에서는 작업이 문서가 됩니다.</p>
+<p>문서는 다음 프롬프트가 됩니다.</p>
+<p>결정 기록은 복구 지점이 됩니다.</p>
+<p>세션은 더 작게 유지되고, 프로젝트 메모리는 더 오래 남습니다.</p>
+<p>복잡한 소프트웨어 작업은 하나의 프롬프트, 하나의 컨텍스트 창, 하나의 에이전트 세션에 담기에는 너무 큽니다. 워크플로우는 사람과 모델이 함께 이해할 수 있는 단위로 작업을 나눌 수 있어야 합니다.</p>
+<p>구조는 에이전트를 느리게 만들기 위해 존재하지 않습니다.</p>
+<p>프로젝트가 기억을 잃지 않도록 하기 위해 존재합니다.</p>
+<h2>많은 AI 코딩 실패는 워크플로우의 실패입니다</h2>
+<p>제가 AI 코딩 에이전트와 일하면서 본 많은 실패는 순수한 모델 성능의 실패가 아니었습니다.</p>
+<p><strong>워크플로우</strong>의 실패였습니다.</p>
+<p><em>불명확한 범위, 흐릿한 승인 경계, 섞인 브랜치, 생략된 검증, 사라진 결정 맥락, 세션을 넘나들며 발생하는 컨텍스트 드리프트.</em></p>
+<p>이런 문제가 생겼을 때 더 큰 프롬프트를 추가한다고 해서 실제 문제가 해결되지는 않는 경우가 많습니다.</p>
+<p>문제는 모델이 무엇을 아는가에만 있지 않습니다.</p>
+<p>프로젝트가 의도를 보존하고, 진행 상황을 확인하고, 작업을 안전하게 재개할 수 있는 시스템을 가지고 있는지가 더 중요합니다.</p>
+<p>하이퍼-워터폴은 더 많은 프롬프트가 아니라 구조를 통해 이 문제를 해결하려고 합니다.</p>
+<h2>채팅 기록에서 프로젝트 메모리로</h2>
+<p>AI 코딩 에이전트는 점점 더 강력해지고 있습니다. 하지만 이 능력만으로 장기적인 소프트웨어 작업이 신뢰 가능해지는 것은 아닙니다.</p>
+<p>필요한 것은 <strong>지속 가능한 조율</strong>입니다.</p>
+<p>좋은 워크플로우는 사람이 방향에 대한 소유권을 유지하면서도, 에이전트가 여러 세션에 걸쳐 유용한 작업을 실행할 수 있게 해야 합니다. 메모리는 모델 밖에 보존되어야 합니다. 승인은 명시적이어야 합니다. 검증은 보여야 합니다. 다음 세션은 이전 세션보다 더 쉽게 시작할 수 있어야 합니다.</p>
+<p>하이퍼-워터폴은 바로 이것을 탐구합니다.</p>
+<p>AI가 소프트웨어 프로세스를 대체하는 것이 아닙니다.</p>
+<p>AI가 소프트웨어 프로세스를 실행 가능하게 만드는 것입니다.</p>
+<h2>더 살펴볼 곳</h2>
+<p>하이퍼-워터폴은 처음에 <a href="https://github.com/edwardkim/rhwp"><strong>edwardkim/rhwp</strong></a>에서 제안되었습니다.</p>
+<p><a href="https://github.com/postmelee/hyper-waterfall"><strong>postmelee/hyper-waterfall</strong></a> 저장소는 이 아이디어를 재사용 가능한 방법론 하네스로 발전시킵니다. 사람이 방향을 결정하고 AI가 실행하는, 추적 가능하고 승인 가능한 개발 프로세스입니다.</p>
+<p>이 저장소는 자기 자신에게도 하이퍼-워터폴을 적용합니다. 이슈, 계획서, 단계 보고서, 최종 보고서, PR, 커밋 기록을 통해 하이퍼-워터폴이 하이퍼-워터폴 자신에게 적용되는 과정을 github에서 직접 확인할 수 있습니다.</p>
+<p>또한 저는 같은 프로세스를 <a href="https://github.com/postmelee/alhangeul-macos"><strong>postmelee/alhangeul-macos</strong></a>, <a href="https://github.com/postmelee/crop"><strong>postmelee/crop</strong></a>에도 성공적으로 적용했습니다. 새로운 AI 세션은 채팅 기록에 의존하지 않고, 저장소 문서에서 이전 결정을 복구할 수 있습니다.</p>
+<p>GitHub: <a href="https://github.com/postmelee/hyper-waterfall"><strong>https://github.com/postmelee/hyper-waterfall</strong></a></p>
+</article><hr><div class="wrap post-related" aria-label="주제"><a class="tag" href="../../../topics/workflow/">개발 방식</a><a class="tag" href="../../../topics/open-source/">오픈소스</a><p class="eyebrow muted">다른 글</p><ul><li><a href="../../running-megabonk-on-an-apple-silicon-mac/ko/">Apple Silicon Mac에서 Megabonk 실행하기</a></li><li><a href="../../github-stacked-prs/">GitHub Stacked PRs: Micro PR을 유지하며 크고 긴 작업을 가능하게</a></li><li><a href="../../hyper-waterfall-in-rhwp/">rhwp에 최근 3개월 간 기여하며 AI를 활용한 contributing workflow에 Hyper-Waterfall을 적극적으로 활용한 경험을 공유합니다.</a></li><li><a href="../../harness-engineering-is-like-parenting/ko/">하네스 엔지니어링은 육아와 닮았다</a></li><li><a href="../../camino/">산티아고 순례길</a></li></ul></div></main>
+<footer class="site-foot">
+<div class="foot-inner">
+<p class="eyebrow"><a class="muted" href="../../../subscribe/">새 글 받아보기</a></p>
+<p><a href="../../../feed.xml">RSS</a>, <a href="https://github.com/postmelee">GitHub</a>, <a href="https://www.linkedin.com/in/postmelee/">LinkedIn</a>, <a href="https://x.com/meleeisgloom2">X</a>, <a href="https://www.threads.com/@postmelee">Threads</a>에서 소식을 받아보세요. <a href="../../../subscribe/">구독 방법 보기</a></p></div><p class="foot-language small"><a href="../" hreflang="en" lang="en" rel="alternate">English</a></p><div class="foot-avatar"><a href="../../../about/" aria-label="이태규 소개"><img src="../../../assets/teeth.webp" width="40" height="40" alt=""></a></div></footer>
+</body></html>

@@ -17,6 +17,18 @@
       "date_published": "2026-10-18T00:00:00+00:00"
     },
     {
+      "id": "https://postmelee.github.io/blog/writing/github-stacked-prs/",
+      "url": "https://postmelee.github.io/blog/writing/github-stacked-prs/",
+      "title": "GitHub Stacked PRs: Micro PR을 유지하며 크고 긴 작업을 가능하게",
+      "content_text": "오픈소스 기여자와 메인테이너의 리뷰·리베이스·병합 비용을 줄이는 GitHub의 새로운 Workflow.",
+      "language": "ko",
+      "tags": [
+        "오픈소스",
+        "개발 방식"
+      ],
+      "date_published": "2026-07-22T00:00:00+00:00"
+    },
+    {
       "id": "https://postmelee.github.io/blog/writing/hyper-waterfall-in-rhwp/",
       "url": "https://postmelee.github.io/blog/writing/hyper-waterfall-in-rhwp/",
       "title": "rhwp에 최근 3개월 간 기여하며 AI를 활용한 contributing workflow에 Hyper-Waterfall을 적극적으로 활용한 경험을 공유합니다.",
@@ -27,6 +39,29 @@
         "개발 방식"
       ],
       "date_published": "2026-07-13T00:00:00+00:00"
+    },
+    {
+      "id": "https://postmelee.github.io/blog/writing/hyper-waterfall-from-chat-history-to-project-memory/",
+      "url": "https://postmelee.github.io/blog/writing/hyper-waterfall-from-chat-history-to-project-memory/",
+      "title": "Hyper-Waterfall: From chat history to project memory",
+      "content_text": "AI coding agents do not just need better prompts. They need durable memory, approval boundaries, and a workflow that survives across sessions.",
+      "language": "en",
+      "tags": [
+        "Workflow",
+        "Open source"
+      ],
+      "date_published": "2026-05-30T00:00:00+00:00"
+    },
+    {
+      "id": "https://postmelee.github.io/blog/writing/harness-engineering-is-like-parenting/",
+      "url": "https://postmelee.github.io/blog/writing/harness-engineering-is-like-parenting/",
+      "title": "Harness engineering is like parenting",
+      "content_text": "I spent 9.2B tokens on a $100 plan. Here’s what it taught me about AI coding agents.",
+      "language": "en",
+      "tags": [
+        "Workflow"
+      ],
+      "date_published": "2026-05-30T00:00:00+00:00"
     },
     {
       "id": "https://postmelee.github.io/blog/writing/camino/",

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="GitHub’s new workflow for reducing review, rebase, and merge overhead for open-source contributors and maintainers."><meta name="color-scheme" content="light dark"><title>GitHub Stacked PRs: Keeping Micro PRs While Delivering Large Work · Taegyu Lee</title><link rel="icon" href="../../../favicon.ico?v=round" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=round"><link rel="alternate" href="../../../feed.xml" type="application/rss+xml" title="Taegyu Lee"><link rel="alternate" href="../../../feed.json" type="application/feed+json" title="Taegyu Lee"><link rel="stylesheet" href="../../../assets/site.css"><link rel="alternate" hreflang="ko" href="../"><script src="../../../assets/theme.js"></script></head><body class="post-layout">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-head" aria-label="Main"><span class="brand"><a class="plain" href="../../../en/">Taegyu Lee</a></span><span class="site-nav-links"><a class="muted plain " href="../../../about/en/">About</a> <a class="muted plain nav-now" href="../../../now/en/">Now</a></span><button class="theme" type="button" role="switch" data-theme-control aria-label="Dark mode" aria-checked="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="moon" fill="currentColor"><path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z"/></svg></button></nav>
+<main id="main"><div class="page-heading"><h1>GitHub Stacked PRs: Keeping Micro PRs While Delivering Large Work</h1><p class="post-deck">GitHub’s new workflow for reducing review, rebase, and merge overhead for open-source contributors and maintainers</p><div class="meta">July 22, 2026 · <a href="https://medium.com/@meleeisdeveloping/github-stacked-prs-micro-pr%EC%9D%84-%EC%9C%A0%EC%A7%80%ED%95%98%EB%A9%B0-%ED%81%AC%EA%B3%A0-%EA%B8%B4-%EC%9E%91%EC%97%85%EC%9D%84-%EA%B0%80%EB%8A%A5%ED%95%98%EA%B2%8C-305a4b76ee9d">Originally on Medium (Korean)</a></div></div><article class="post-article"><blockquote><p>As of July 2026, GitHub Stacked PRs is available as a <strong>Private Preview</strong> through per-repository enrollment. While broader availability is expected, GitHub has not officially announced a Public Preview date or general availability schedule.</p></blockquote>
+<figure><img src="../../../assets/github-stacked-prs/stacked-prs-hero.jpg" width="680" height="357" alt="GitHub Stacked PRs" loading="lazy"><figcaption>GitHub Stacked PRs. Image: GitHub</figcaption></figure>
+<h2>Introducing GitHub Stacked PRs</h2>
+<blockquote><p>Official overview and Private Preview sign-up: <a href="https://github.github.com/gh-stack/">https://github.github.com/gh-stack/</a></p></blockquote>
+<p>When you build a large feature, does the Pull Request have to become large too?</p>
+<p>Breaking work into smaller units makes review easier. Yet if you wait for each step to be merged before starting the next, overall development slows down. If you keep working without waiting, you end up managing branch and PR dependencies by hand.</p>
+<p>GitHub Stacked PRs is designed to solve this dilemma.</p>
+<p>Instead of submitting a large task as a single massive PR, you split it into a sequence of small, dependent PRs. Each PR stays small enough to review independently, while the full Stack delivers a large, long-running change.</p>
+<p>In short, it is <strong>a way to preserve the reviewability of Micro PRs without breaking the momentum of long-running work</strong>.</p>
+<h3>The dilemma between large PRs and small PRs</h3>
+<p>A large PR can feel convenient for the author. You can implement the entire feature on a single branch and submit it all at once.</p>
+<p>For reviewers and maintainers, however, a different set of problems appears:</p>
+<ul>
+<li>Too many changed files and diffs make it hard to grasp the overall context.</li>
+<li>Foundational structures, core implementation, UI wiring, and tests are mixed together in one view.</li>
+<li>A design issue in one part blocks the rest of the changes from moving forward.</li>
+<li>The longer review takes, the more likely conflicts with the base branch become.</li>
+<li>Finding a small bug requires rereading thousands of lines of changes.</li>
+</ul>
+<p>On the other hand, if every change is submitted as a completely independent small PR, the next PR often has to wait until the previous one merges.</p>
+<p>Imagine building a feature like this:</p>
+<ol>
+<li>Add the data model and foundational types.</li>
+<li>Implement a parser that uses those types.</li>
+<li>Connect the parser output to the renderer.</li>
+<li>Wire up the UI and editing features.</li>
+<li>Add regression tests.</li>
+</ol>
+<p>Submitting each step as an independent PR and waiting for a merge every time is safe, but slow. Putting everything from step 1 to step 5 into a single PR lets you write code quickly, but makes review painful.</p>
+<p>Stacked PRs lets you keep each step as a small PR while continuing to build the next layer.</p>
+<h3>What are Stacked PRs?</h3>
+<p>A Stack is an ordered list of branches and PRs built on top of one another.</p>
+<pre><code>frontend      → PR #4 (base: renderer)       ← top
+renderer      → PR #3 (base: parser)
+parser        → PR #2 (base: data-model)
+data-model    → PR #1 (base: main)           ← bottom
+──────────────────────────────────
+main</code></pre>
+<p>Only the first PR targets <code>main</code>. The second PR uses the first PR’s branch as its base, and the third PR uses the second PR’s branch as its base.</p>
+<p>So while PR #3’s branch contains the code from PR #1 and PR #2, its review view only shows the new changes introduced in the renderer layer.</p>
+<p>Reviewers can focus on renderer changes without rereading the underlying data model. Authors can keep building PR #2, #3, and #4 without waiting for PR #1’s review to finish.</p>
+<h3>“Wasn’t this already possible before?”</h3>
+<p>It was.</p>
+<p>You could already create chained PRs on GitHub by setting one PR’s base branch to another PR’s branch. Tools such as Graphite, ghstack, Sapling, and git-town have offered similar workflows as well.</p>
+<p>What is genuinely new is that <strong>GitHub itself understands the relationship between these PRs as a single Stack</strong>.</p>
+<p>In a manual workflow, humans had to manage all of the following:</p>
+<ul>
+<li>Recording predecessor and successor PR links and ordering in PR descriptions</li>
+<li>Rebasing upper branches one by one whenever a lower branch changed</li>
+<li>Retargeting each PR’s base branch</li>
+<li>Identifying unique changes inside cumulative diffs</li>
+<li>Distinguishing merged commits from unmerged commits</li>
+<li>Deciding what order to merge multiple PRs in</li>
+<li>Cleaning up original PR attribution and merge history after manual cherry-picks</li>
+</ul>
+<p>With GitHub Stacked PRs, Stack Map, cascading rebase, stack-aware merging, and CI/rulesets that understand the final target branch manage these relationships directly.</p>
+<h2>rhwp was already using manual Stacked PRs</h2>
+<p><a href="https://github.com/edwardkim/rhwp">rhwp</a>, where I participate as a collaborator, is a large open-source project for parsing, rendering, and editing HWP/HWPX documents.</p>
+<p>Because the parser, document IR, layout engine, renderer, Studio UI, browser extension, and regression suite are tightly connected, fixing one defect frequently uncovers follow-up work right away.</p>
+<p>Even before GitHub introduced Stacked PRs, rhwp used manual stacks out of necessity.</p>
+<h3>Case 1: PR #693 stacked on top of PR #645</h3>
+<p><a href="https://github.com/edwardkim/rhwp/pull/645">PR #645</a> fixed an issue where incorrect hit-testing in the header area blocked equation editing in the document body.</p>
+<p>During the follow-up regression sweep, a separate bug appeared where click coordinates were misaligned in grid view mode, and <a href="https://github.com/edwardkim/rhwp/pull/693">PR #693</a> was built directly on top of the #645 branch to fix it.</p>
+<p>PR #693’s description stated the relationship explicitly:</p>
+<blockquote><p><em>Stacked on PR #645 — cherry-picked on top of the #645 branch. Once PR #645 is merged, this PR’s diff will only contain commits #685 and #689.</em></p></blockquote>
+<p>At the time, however, GitHub did not understand this relationship as a Stack.</p>
+<p>Commits from the earlier PR accumulated in the upper PR, so the maintainer merged #645 separately and then cherry-picked only the 8 unique commits from #693, merged that branch into <code>devel</code> with <code>--no-ff</code>, and closed the original PR.</p>
+<p>The code landed properly, but the original PR remained in a <code>closed</code> state rather than a normal <code>merged</code> state on GitHub. The maintainer had to add separate comments and processing reports to preserve actual merge and contribution provenance.</p>
+<p>With native Stacked PRs, the structure becomes much simpler:</p>
+<pre><code>PR #693: base = PR #645 branch
+PR #645: base = devel</code></pre>
+<p>#693 shows only the grid-mode changes. Once #645 merges, GitHub can rebase and retarget the remaining PR onto the updated <code>devel</code>. Both PRs keep their reviews, authorship, and merge records without anyone manually selecting commits to cherry-pick.</p>
+<h3>Case 2: #2376 → #2382 → #2383 → #2391</h3>
+<p>More recently, a series of four consecutive PRs was created:</p>
+<pre><code>#2376 → #2382 → #2383 → #2391</code></pre>
+<p>This was the final stretch of a campaign that incrementally improved layout precision, raising page-count parity with Hangul across 92 control documents from 86 to 92.</p>
+<p>Each PR stated in its description that it was stacked on top of the previous one. When merging the final <a href="https://github.com/edwardkim/rhwp/pull/2391">PR #2391</a>, the maintainer noted that “the entire #2376 → #2382 → #2383 → this PR stack entered <code>devel</code> together.”</p>
+<p>It worked, but GitHub was not managing the Stack.</p>
+<p>Every PR targeted <code>devel</code>, so earlier commits accumulated as you moved up the stack, and humans operated it as a stack using PR descriptions and commit ancestry.</p>
+<p>With native Stacked PRs, each PR targets the branch directly below it, and GitHub displays both each layer’s unique diff and the overall sequence.</p>
+<p>These cases show that Stacked PRs does not impose a foreign workflow on rhwp — <strong>it promotes a manual convention teams already invented out of necessity into a first-class GitHub feature</strong>.</p>
+<h2>Core features provided by GitHub</h2>
+<h3>1. Stack Map</h3>
+<p>You can see the entire Stack at the top of each PR.</p>
+<figure><img src="../../../assets/github-stacked-prs/stack-navigator.png" width="803" height="376" alt="Stack Navigator shown at the top of a GitHub PR" loading="lazy"><figcaption>The Stack Navigator shown at the top of a GitHub PR, displaying the order of each PR and your current position at a glance. Image: GitHub</figcaption></figure>
+<ul>
+<li>Every PR in the Stack and its order</li>
+<li>The position of the PR you are currently viewing</li>
+<li>The status of each layer</li>
+<li>Links to jump to other PRs</li>
+<li>An option to add a new PR on top of the Stack</li>
+<li>An option to detach a PR from the Stack</li>
+</ul>
+<p>Reviewers no longer have to follow manual links across PR descriptions to reconstruct the full dependency chain.</p>
+<h3>2. Layer-focused diffs and independent reviews</h3>
+<p>Each PR shows only the diff introduced in its own layer.</p>
+<p>Reviews, change requests, inline comments, and approvals stay independent per PR. Review ownership can be split cleanly: architecture owners can review base APIs, graphics specialists can review the renderer, and frontend engineers can review the UI.</p>
+<h3>3. Cascading rebase</h3>
+<p>When a lower PR is updated or <code>main</code> advances, every branch above it is affected. This is where manual stacks incur the highest maintenance cost.</p>
+<p>Rebase Stack in the GitHub UI or <code>gh stack rebase</code> in the CLI rebases branches sequentially from the bottom layer to the top. Running <code>gh stack sync</code> handles fetch, rebase, push, and PR status synchronization in a single step.</p>
+<h3>4. Stack-level merging</h3>
+<p>Suppose a Stack is structured like this:</p>
+<pre><code>PR #4 ← top
+PR #3
+PR #2
+PR #1 ← bottom
+main</code></pre>
+<ul>
+<li>Merging PR #1 lands only PR #1.</li>
+<li>Merging PR #2 lands PR #1 and #2.</li>
+<li>Merging PR #3 lands PR #1 through #3.</li>
+<li>Merging the top PR #4 lands the entire Stack.</li>
+</ul>
+<p>If you merge part of the Stack, the remaining upper PRs stay open and the lowest unmerged PR is automatically retargeted onto the updated base branch.</p>
+<figure><img src="../../../assets/github-stacked-prs/merge-box.png" width="782" height="475" alt="GitHub Merge Box showing readiness and stack merge options" loading="lazy"><figcaption>The GitHub Merge Box showing the readiness of each PR and letting you merge the entire Stack. Image: GitHub</figcaption></figure>
+<h3>5. CI and protection rules that understand the final target branch</h3>
+<p>Although an intermediate PR targets the branch below it, the Stack’s final destination is still <code>main</code>.</p>
+<p>GitHub understands this and evaluates required status checks, required reviews, CODEOWNERS, branch protections, and rulesets against the final target branch. Intermediate branches cannot become a backdoor around protection rules.</p>
+<p>GitHub Actions and webhooks also receive stack position, stack size, and final base metadata. That makes it possible to optimize CI cost by running lightweight checks on every layer and expensive integration suites only on the top PR.</p>
+<h3>6. Combining with Merge Queue</h3>
+<p>Stacked PRs and Merge Queue solve different problems:</p>
+<ul>
+<li>Stacked PRs: a development workflow for breaking dependent changes into small reviewable units</li>
+<li>Merge Queue: an integration workflow for landing approved PRs onto the base branch in a safe order</li>
+</ul>
+<p>Independent PRs can go through normal PRs and Merge Queue, while genuinely dependent changes can be organized into a Stack.</p>
+<h2>Getting started with the CLI</h2>
+<p>Install the GitHub CLI extension:</p>
+<pre><code>gh extension install github/gh-stack</code></pre>
+<p>Start a new Stack and add a branch for each logical unit of work:</p>
+<pre><code># First layer
+gh stack init data-model
+
+# Write code and commit
+git add .
+git commit -m "Add document model"
+
+# Second layer
+gh stack add parser
+git add .
+git commit -m "Implement parser"
+
+# Third layer
+gh stack add renderer
+git add .
+git commit -m "Connect parser to renderer"
+
+# Push all branches and create PRs
+gh stack submit</code></pre>
+<p>Commonly used commands:</p>
+<pre><code># Start a new Stack
+gh stack init
+
+# Add a branch on top of the current Stack
+gh stack add BRANCH_NAME
+
+# Inspect the full Stack structure and PR statuses
+gh stack view
+
+# Push branches and create or update PRs
+gh stack submit
+
+# Fetch, rebase, push, and sync PR statuses
+gh stack sync
+
+# Rebase branches sequentially from bottom to top
+gh stack rebase
+
+# Reorder, combine, delete, or rename branches
+gh stack modify
+
+# Move up to the next branch in the Stack
+gh stack up
+
+# Move down to the previous branch in the Stack
+gh stack down
+
+# Check out a remote Stack locally
+gh stack checkout
+
+# Link existing branches or PRs into a Stack
+gh stack link
+
+# Detach a Stack relationship
+gh stack unstack</code></pre>
+<p>The CLI is optional. You can also open the first PR as usual, point the next PR’s base to the first PR’s branch, and create a Stack from the GitHub UI.</p>
+<h3>What improves for open-source contributors</h3>
+<p>Contributors can share large work early in reviewable slices:</p>
+<ul>
+<li>Get feedback on foundational design before the entire feature is finished.</li>
+<li>Keep implementing follow-up layers while waiting for earlier PR reviews.</li>
+<li>Avoid cramming too many responsibilities into a single PR.</li>
+<li>Document a clear purpose, test plan, and scope in each PR.</li>
+<li>Reduce cases where manual integration leaves original PRs closed or obscures contribution history.</li>
+</ul>
+<p>In open-source repositories where multiple contributors work concurrently, “this PR cannot merge yet, but the next step needs to keep moving” happens all the time. A Stack turns that dependency into an explicit structure instead of hiding it.</p>
+<h3>What improves for maintainers</h3>
+<p>For maintainers, the biggest benefit is lowering the cost of reconstructing state during review and integration.</p>
+<p>With manual chained PRs, maintainers repeatedly have to check:</p>
+<ul>
+<li>Which branch did this PR start from?</li>
+<li>Which commits from the preceding PR are already included here?</li>
+<li>Which parts of the visible diff are actually unique to this PR?</li>
+<li>Which branches need to be rebased after the lower PR merges?</li>
+<li>Which commits should be cherry-picked, and which merge commits should be excluded?</li>
+</ul>
+<p>With Stack Map and per-layer diffs, you no longer have to infer those relationships. GitHub displays the order, final base, and merge readiness, while the CLI handles repetitive rebases and pushes.</p>
+<h2>Why this matters even more in the era of AI coding agents</h2>
+<p>AI coding agents can produce very large diffs in a short amount of time.</p>
+<p>As code generation gets faster, the bottleneck shifts from writing to reviewing. If an agent packs thousands of lines generated over several hours into a single PR, the human cost of understanding the change and assessing risk actually goes up.</p>
+<p>Stacked PRs gives agents a clean structure to work in as well:</p>
+<pre><code>PR 1: Contracts and types
+PR 2: Core implementation
+PR 3: Call-site migration
+PR 4: UI integration
+PR 5: Regression tests and docs</code></pre>
+<p>GitHub also officially provides <code>gh skill install github/gh-stack</code>. Instead of submitting one massive change all at once, AI agents can build a small Stack from the start or split an existing large diff into reviewable layers.</p>
+<h3>Why not every PR should be a Stack</h3>
+<p>A Stack is not a general-purpose PR bundling feature.</p>
+<p>Regular PRs are a better fit when:</p>
+<ul>
+<li>Changes can be merged independently of one another.</li>
+<li>Failure in one PR does not affect the others.</li>
+<li>Tasks have parallel rather than linear relationships.</li>
+<li>Changes span multiple repositories.</li>
+</ul>
+<p>In rhwp as well, there were cases where multiple independent PRs were re-verified on top of the latest <code>devel</code> and cherry-picked into a single integration PR. For example, <a href="https://github.com/edwardkim/rhwp/pull/2682">PR #2682</a> combined browser extension, Studio, and security changes related to HML support across 11 commits.</p>
+<p>Some of those changes truly depended on each other (such as foundational implementation → tests), while others (such as browser extension and Studio) were independent. Forcing everything into one linear Stack would invent dependencies that do not actually exist.</p>
+<p>So the rule of thumb is simple:</p>
+<blockquote><p><em>Can the upper PR be meaningfully reviewed or merged without the lower PR?</em></p></blockquote>
+<p>If not, a Stack fits. If it can, regular PRs and Merge Queue are more natural.</p>
+<h3>Current limitations</h3>
+<p>Before adopting GitHub Stacked PRs, keep these limitations in mind:</p>
+<ul>
+<li>It is currently in Private Preview and must be enabled per repository.</li>
+<li>Stacks assume a linear branch relationship within the same repository.</li>
+<li>A strictly linear commit history is required.</li>
+<li>Closing a middle PR prevents PRs above it from being merged.</li>
+<li>Merging an upper PR also requires the review and check requirements of lower PRs to be satisfied.</li>
+<li>Because CI runs on each PR, long stacks can increase GitHub Actions usage.</li>
+<li>Automatic rebasing does not eliminate merge conflicts; conflicts still have to be resolved.</li>
+<li>Cross-repository deployment ordering and parallel DAG dependencies are not represented.</li>
+</ul>
+<p>When getting started, it is best to begin with short, clear stacks of two or three PRs.</p>
+<h2>Micro PRs and large work can coexist</h2>
+<p>The point of GitHub Stacked PRs is not simply to open more PRs.</p>
+<p>The point is to break large work into small, reviewable units without losing the dependencies between them or the continuity of the whole effort.</p>
+<p>rhwp had already been solving this problem through manual stacks, cherry-picks, integration branches, and detailed PR documentation. GitHub Stacked PRs brings that workflow into GitHub’s native UI, API, and CLI.</p>
+<p>Contributors can keep building without waiting for earlier PRs. Reviewers can focus on the small change in front of them. Maintainers can focus on verification and decisions using the Stack’s structure rather than re-interpreting cumulative diffs and commit lists.</p>
+<p>Enabling large, long-running work while keeping Micro PRs intact.</p>
+<p>That, I believe, is the biggest reason GitHub Stacked PRs can raise productivity for both open-source contributors and maintainers.</p>
+<p>Official overview and Private Preview sign-up: <a href="https://github.github.com/gh-stack/">https://github.github.com/gh-stack/</a></p>
+<p>CLI repository: <a href="https://github.com/github/gh-stack">https://github.com/github/gh-stack</a></p>
+</article><hr><div class="wrap post-related" aria-label="Topics"><a class="tag" href="../../../topics/open-source/en/">Open source</a><a class="tag" href="../../../topics/workflow/en/">Workflow</a><p class="eyebrow muted">More writing</p><ul><li><a href="../../running-megabonk-on-an-apple-silicon-mac/">Running Megabonk on an Apple Silicon Mac</a></li><li><a href="../../hyper-waterfall-in-rhwp/en/">Why rhwp Works: Distilling Project Knowledge with Hyper-Waterfall</a></li><li><a href="../../hyper-waterfall-from-chat-history-to-project-memory/">Hyper-Waterfall: From chat history to project memory</a></li><li><a href="../../harness-engineering-is-like-parenting/">Harness engineering is like parenting</a></li><li><a href="../../camino/en/">Camino de Santiago</a></li></ul></div></main>
+<footer class="site-foot">
+<div class="foot-inner">
+<p class="eyebrow"><a class="muted" href="../../../subscribe/en/">Receive my updates</a></p>
+<p>Follow by <a href="../../../feed.xml">RSS</a>, <a href="https://github.com/postmelee">GitHub</a>, <a href="https://www.linkedin.com/in/postmelee/">LinkedIn</a>, <a href="https://x.com/meleeisgloom2">X</a>, <a href="https://www.threads.com/@postmelee">Threads</a>, or see <a href="../../../subscribe/en/">other options</a>.</p></div><p class="foot-language small"><a href="../" hreflang="ko" lang="ko" rel="alternate">한국어</a></p><div class="foot-avatar"><a href="../../../about/en/" aria-label="About Taegyu Lee"><img src="../../../assets/teeth.webp" width="40" height="40" alt=""></a></div></footer>
+</body></html>

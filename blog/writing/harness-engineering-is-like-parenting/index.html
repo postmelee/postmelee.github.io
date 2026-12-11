@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="I spent 9.2B tokens on a $100 plan. Here’s what it taught me about AI coding agents."><meta name="color-scheme" content="light dark"><title>Harness engineering is like parenting · Taegyu Lee</title><link rel="icon" href="../../favicon.ico?v=round" sizes="16x16 32x32 48x48 64x64"><link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=round"><link rel="alternate" href="../../feed.xml" type="application/rss+xml" title="Taegyu Lee"><link rel="alternate" href="../../feed.json" type="application/feed+json" title="Taegyu Lee"><link rel="stylesheet" href="../../assets/site.css"><link rel="alternate" hreflang="ko" href="ko/"><script src="../../assets/theme.js"></script></head><body class="post-layout">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-head" aria-label="Main"><span class="brand"><a class="plain" href="../../en/">Taegyu Lee</a></span><span class="site-nav-links"><a class="muted plain " href="../../about/en/">About</a> <a class="muted plain nav-now" href="../../now/en/">Now</a></span><button class="theme" type="button" role="switch" data-theme-control aria-label="Dark mode" aria-checked="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="moon" fill="currentColor"><path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z"/></svg></button></nav>
+<main id="main"><div class="page-heading"><h1>Harness engineering is like parenting</h1><p class="post-deck">I spent 9.2B tokens on a $100 plan. Here’s what it taught me about AI coding agents.</p><div class="meta">May 30, 2026 · <a href="https://medium.com/@meleeisdeveloping/harness-engineering-is-like-parenting-774f2a2bd40a">Originally on Medium</a></div></div><article class="post-article"><p>Over the past month, I used <strong>9.2B tokens</strong> on a <strong>$100 plan</strong>, which would cost roughly <strong>$6.7K</strong> at equivalent API pricing.</p>
+<p>During that time, my own project passed 2,000 downloads, and I contributed to rhwp, which passed 3,000 GitHub stars, along with several other open source projects. Here’s what I learned from pushing AI coding agents hard for a month.</p>
+<figure><img src="../../assets/harness-parenting/hero-en.jpg" width="1024" height="1536" alt="Harness engineering is like parenting" loading="lazy"><figcaption>A good harness gives the agent boundaries without taking away room to explore.</figcaption></figure>
+<h2>Harness engineering is like parenting</h2>
+<p>The more I use AI agents, the more I feel that the goal is not to tightly control the model, but to give it just enough rails while preserving its freedom and potential.</p>
+<p>A child raised under too many rigid rules may learn obedience, but struggle to express creativity or judgment.</p>
+<p>A child raised with no boundaries at all may have freedom, but struggle to understand context, norms, and direction.</p>
+<p>Harnesses feel similar.</p>
+<p>If you give an AI agent too many rules, it starts optimizing for compliance instead of judgment. But if you give it no structure, it loses direction.</p>
+<blockquote><p>A good harness is not a remote control for the model. It is an environment that helps the model avoid getting lost.</p></blockquote>
+<h2>The harness is the environment</h2>
+<p>When people talk about AI coding agents, they often focus on the model: which model is smarter, which benchmark is higher, which one writes better code.</p>
+<p>The model matters. But <strong>the environment around the model matters just as much.</strong></p>
+<p>A harness is not just a prompt. It includes tools, repository structure, documentation, tests, linters, review loops, task state, checkpoints, and feedback mechanisms.</p>
+<p>In practice, I found that agents did not improve simply because I gave them longer instructions. They improved when the environment made the right behavior easier.</p>
+<h2>Long context is not better context</h2>
+<p>Long context makes this even harder. Humans lose track of “where are we now?” during long projects. AI agents do too.</p>
+<p>After many tool calls, edits, failures, and retries, context becomes polluted. Old assumptions remain. Temporary observations compete with current facts.</p>
+<p>So I think the future of harness engineering is less about adding more instructions, and more about state management, checkpoints, and feedback loops.</p>
+<p>Bigger context is not automatically better context. Better context is compact, relevant, and high-signal.</p>
+<h2>Simple patterns beat heavy frameworks</h2>
+<p>Models keep changing. A prompt, tool design, or workflow that works well today may not be optimal for the next model.</p>
+<p>The more tightly coupled your harness is to today’s model behavior, the more likely it becomes debt tomorrow.</p>
+<p>That is why I now prefer feedback loops over static rules whenever possible.</p>
+<p>Feedback can be many things: tests, type errors, linters, CI, review comments, runtime logs, and screenshots.</p>
+<p>Recent writing from OpenAI, Anthropic, and Martin Fowler points in a similar direction.</p>
+<p>OpenAI describes repository knowledge as something closer to a map than a thousand-page manual. Anthropic argues that effective context should be compact and high-signal, and that successful agents often come from simple, composable patterns rather than overly complex frameworks.</p>
+<p>Martin Fowler frames harness engineering around guidance and feedback: ways to steer agents before they act, and ways to observe whether the result is good afterward.</p>
+<p>The point is not to constrain the model for the sake of constraint. The point is to create structure where the model can make better decisions.</p>
+<h2>My current take</h2>
+<p>A good harness is not a parent who lives the child’s life for them. It is a parent who gives boundaries, feedback, and room to grow.</p>
+<p>AI agents are similar.</p>
+<p>Control matters. But <strong>environment design matters more.</strong></p>
+<blockquote><p>The future of AI coding may not belong to the people who write the longest prompts. It may belong to the people who build the best environments for agents to work in.</p></blockquote>
+<h2>References</h2>
+<ul>
+<li><a href="https://openai.com/index/harness-engineering/">OpenAI — Harness engineering: leveraging Codex in an agent-first world</a></li>
+<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic — Effective context engineering for AI agents</a></li>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic — Building effective agents</a></li>
+</ul>
+</article><hr><div class="wrap post-related" aria-label="Topics"><a class="tag" href="../../topics/workflow/en/">Workflow</a><p class="eyebrow muted">More writing</p><ul><li><a href="../running-megabonk-on-an-apple-silicon-mac/">Running Megabonk on an Apple Silicon Mac</a></li><li><a href="../github-stacked-prs/en/">GitHub Stacked PRs: Keeping Micro PRs While Delivering Large Work</a></li><li><a href="../hyper-waterfall-in-rhwp/en/">Why rhwp Works: Distilling Project Knowledge with Hyper-Waterfall</a></li><li><a href="../hyper-waterfall-from-chat-history-to-project-memory/">Hyper-Waterfall: From chat history to project memory</a></li><li><a href="../camino/en/">Camino de Santiago</a></li></ul></div></main>
+<footer class="site-foot">
+<div class="foot-inner">
+<p class="eyebrow"><a class="muted" href="../../subscribe/en/">Receive my updates</a></p>
+<p>Follow by <a href="../../feed.xml">RSS</a>, <a href="https://github.com/postmelee">GitHub</a>, <a href="https://www.linkedin.com/in/postmelee/">LinkedIn</a>, <a href="https://x.com/meleeisgloom2">X</a>, <a href="https://www.threads.com/@postmelee">Threads</a>, or see <a href="../../subscribe/en/">other options</a>.</p></div><p class="foot-language small"><a href="ko/" hreflang="ko" lang="ko" rel="alternate">한국어</a></p><div class="foot-avatar"><a href="../../about/en/" aria-label="About Taegyu Lee"><img src="../../assets/teeth.webp" width="40" height="40" alt=""></a></div></footer>
+</body></html>
