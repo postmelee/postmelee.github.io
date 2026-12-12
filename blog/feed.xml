@@ -5,6 +5,13 @@
     <description>이태규의 개인 블로그</description>
     <link>https://postmelee.github.io/blog/</link>
     <item>
+      <title>Build with Qwen: AutoRAG Hackathon 오픈소스 기여 트랙 대상 수상 후기</title>
+      <link>https://postmelee.github.io/blog/writing/autorag-hackathon-grand-prize/</link>
+      <guid>https://postmelee.github.io/blog/writing/autorag-hackathon-grand-prize/</guid>
+      <description>8개월간의 rhwp 오픈소스 기여 경험이 AutoRAG PR #2408로 이어지기까지의 이야기와 해커톤 비하인드.</description>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Running Megabonk on an Apple Silicon Mac</title>
       <link>https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/</link>
       <guid>https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/</guid>

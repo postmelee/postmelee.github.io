@@ -5,6 +5,18 @@
   "feed_url": "https://postmelee.github.io/blog/feed.json",
   "items": [
     {
+      "id": "https://postmelee.github.io/blog/writing/autorag-hackathon-grand-prize/",
+      "url": "https://postmelee.github.io/blog/writing/autorag-hackathon-grand-prize/",
+      "title": "Build with Qwen: AutoRAG Hackathon 오픈소스 기여 트랙 대상 수상 후기",
+      "content_text": "8개월간의 rhwp 오픈소스 기여 경험이 AutoRAG PR #2408로 이어지기까지의 이야기와 해커톤 비하인드.",
+      "language": "ko",
+      "tags": [
+        "수상",
+        "오픈소스"
+      ],
+      "date_published": "2026-12-11T00:00:00+00:00"
+    },
+    {
       "id": "https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/",
       "url": "https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/",
       "title": "Running Megabonk on an Apple Silicon Mac",

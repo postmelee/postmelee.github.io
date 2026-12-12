@@ -176,6 +176,14 @@ th { text-align:left; font-weight:600; padding-bottom:.5em; }
 .post-layout .post-article .scroll-table { max-width:100%; }
 .discussion-gallery { padding:0; }
 .discussion-gallery .screenshot-pair table { margin-bottom:0; }
+.embed-video iframe { width:100%; aspect-ratio:16 / 9; height:auto; border:1px solid var(--line); }
+.media-pair { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:start; }
+.media-pair figure { padding:0; }
+.media-pair img, .renderer-stack img { border:1px solid var(--line); }
+.renderer-stack { display:grid; gap:1rem; padding:1.5em 0; }
+.renderer-stack figure { padding:0; }
+.renderer-stack figcaption { padding:.4em 0 0; }
 @media (max-width:600px) {
+  .media-pair { grid-template-columns:1fr; }
   .post-layout .meta { margin-bottom:2rem; }
 }
