@@ -66,6 +66,92 @@ addEventListener('DOMContentLoaded', () => {
         event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
     if (event.key.toLowerCase() === 'd') control.click();
   });
+
+  // Auto-UTM share bar on post pages.
+  const article = document.querySelector('body.post-layout article');
+  if (article) {
+    const ko = document.documentElement.lang === 'ko';
+    const title = document.querySelector('.page-heading h1')?.textContent?.trim() || document.title;
+    const origin = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+      ? 'https://postmelee.github.io'
+      : location.origin;
+    const canonical = `${origin}${location.pathname}`;
+    const slug = (location.pathname.match(/\/writing\/([^/]+)/)?.[1]) || 'blog';
+    const withUtm = (source, medium = 'social') => {
+      const u = new URL(canonical);
+      u.searchParams.set('utm_source', source);
+      u.searchParams.set('utm_medium', medium);
+      u.searchParams.set('utm_campaign', slug);
+      return u.toString();
+    };
+    const trackShare = (channel) => {
+      try { window.umami?.track?.('share', { channel, post: slug }); } catch {}
+    };
+
+    const bar = document.createElement('div');
+    bar.className = 'wrap post-share';
+    bar.setAttribute('aria-label', ko ? '글 공유하기' : 'Share this post');
+
+    const label = document.createElement('span');
+    label.className = 'eyebrow';
+    label.textContent = ko ? '공유' : 'Share';
+    bar.appendChild(label);
+
+    const channels = [
+      {
+        id: 'x',
+        name: 'X',
+        href: `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${encodeURIComponent(withUtm('x'))}`,
+      },
+      {
+        id: 'linkedin',
+        name: 'LinkedIn',
+        href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(withUtm('linkedin'))}`,
+      },
+      {
+        id: 'threads',
+        name: 'Threads',
+        href: `https://www.threads.net/intent/post?text=${encodeURIComponent(`${title}\n${withUtm('threads')}`)}`,
+      },
+    ];
+
+    for (const ch of channels) {
+      const a = document.createElement('a');
+      a.className = 'share-btn';
+      a.href = ch.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = ch.name;
+      a.addEventListener('click', () => trackShare(ch.id));
+      bar.appendChild(a);
+    }
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'share-btn';
+    copyBtn.textContent = ko ? '링크 복사' : 'Copy link';
+    const status = document.createElement('span');
+    status.className = 'share-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+
+    copyBtn.addEventListener('click', async () => {
+      const url = withUtm('copy', 'share');
+      trackShare('copy');
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = ko ? '복사됨' : 'Copied';
+      } catch {
+        prompt(ko ? '아래 링크를 복사해 주세요:' : 'Copy this link:', url);
+      }
+      setTimeout(() => { status.textContent = ''; }, 2500);
+    });
+
+    bar.appendChild(copyBtn);
+    bar.appendChild(status);
+    article.insertAdjacentElement('afterend', bar);
+  }
+
   const copy = document.querySelector('[data-copy-feed]');
   if (!copy) return;
   const input = document.getElementById('rss-address');

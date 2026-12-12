@@ -184,6 +184,12 @@ th { text-align:left; font-weight:600; padding-bottom:.5em; }
 .renderer-stack figure { padding:0; }
 .renderer-stack figcaption { padding:.4em 0 0; }
 .post-comments { margin-top:3rem; padding-top:2rem; border-top:1px solid var(--line); }
+.post-share { margin-top:3rem; display:flex; align-items:center; flex-wrap:wrap; gap:.5rem .6rem; font-family:var(--font-ui); }
+.post-share .eyebrow { margin:0 .35rem 0 0; font-size:var(--font-small); color:var(--muted); }
+.share-btn { display:inline-flex; align-items:center; gap:.35em; border:1px solid var(--line); padding:.2em .7em .25em; border-radius:1em; font-size:var(--font-smaller); font-family:inherit; color:var(--muted); background:none; text-decoration:none; line-height:1.5; cursor:pointer; transition:color 100ms ease, border-color 100ms ease; }
+.share-btn:hover { color:var(--accent); border-color:var(--accent); }
+.share-status { font-size:var(--font-smaller); color:var(--accent); margin-left:.25rem; }
+.share-status:empty { display:none; }
 @media (max-width:600px) {
   .media-pair { grid-template-columns:1fr; }
   .post-layout .meta { margin-bottom:2rem; }
