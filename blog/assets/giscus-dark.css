@@ -1,0 +1,122 @@
+/* Flexoki Dark theme for giscus — matches /blog/assets/site.css */
+main {
+  --color-prettylights-syntax-comment: #878580;
+  --color-prettylights-syntax-constant: #4385be;
+  --color-prettylights-syntax-entity: #8b7ec8;
+  --color-prettylights-syntax-storage-modifier-import: #cecdc3;
+  --color-prettylights-syntax-entity-tag: #3aa99f;
+  --color-prettylights-syntax-keyword: #d14d41;
+  --color-prettylights-syntax-string: #3aa99f;
+  --color-prettylights-syntax-variable: #da702c;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #d14d41;
+  --color-prettylights-syntax-invalid-illegal-text: #100f0f;
+  --color-prettylights-syntax-invalid-illegal-bg: #d14d41;
+  --color-prettylights-syntax-carriage-return-text: #100f0f;
+  --color-prettylights-syntax-carriage-return-bg: #d14d41;
+  --color-prettylights-syntax-string-regexp: #3aa99f;
+  --color-prettylights-syntax-markup-list: #d0a215;
+  --color-prettylights-syntax-markup-heading: #4385be;
+  --color-prettylights-syntax-markup-italic: #cecdc3;
+  --color-prettylights-syntax-markup-bold: #cecdc3;
+  --color-prettylights-syntax-markup-deleted-text: #d14d41;
+  --color-prettylights-syntax-markup-deleted-bg: #3e1715;
+  --color-prettylights-syntax-markup-inserted-text: #3aa99f;
+  --color-prettylights-syntax-markup-inserted-bg: #101f1d;
+
+  --color-btn-text: #cecdc3;
+  --color-btn-bg: #1c1b1a;
+  --color-btn-border: #282726;
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-hover-bg: #282726;
+  --color-btn-hover-border: #343331;
+  --color-btn-active-bg: #282726;
+  --color-btn-active-border: #403e3c;
+  --color-btn-selected-bg: #282726;
+
+  --color-btn-primary-text: #100f0f;
+  --color-btn-primary-bg: #cecdc3;
+  --color-btn-primary-border: #cecdc3;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: #3aa99f;
+  --color-btn-primary-hover-border: #3aa99f;
+  --color-btn-primary-selected-bg: #3aa99f;
+  --color-btn-primary-selected-shadow: none;
+  --color-btn-primary-disabled-text: #100f0f;
+  --color-btn-primary-disabled-bg: #575653;
+  --color-btn-primary-disabled-border: #575653;
+
+  --color-action-list-item-default-hover-bg: rgba(206, 205, 195, 0.08);
+  --color-segmented-control-bg: #1c1b1a;
+  --color-segmented-control-button-bg: #100f0f;
+  --color-segmented-control-button-selected-border: #343331;
+
+  --color-fg-default: #cecdc3;
+  --color-fg-muted: #878580;
+  --color-fg-subtle: #575653;
+
+  --color-canvas-default: #100f0f;
+  --color-canvas-overlay: #1c1b1a;
+  --color-canvas-inset: #1c1b1a;
+  --color-canvas-subtle: #1c1b1a;
+
+  --color-border-default: #282726;
+  --color-border-muted: #282726;
+  --color-neutral-muted: rgba(135, 133, 128, 0.18);
+
+  --color-accent-fg: #3aa99f;
+  --color-accent-emphasis: #3aa99f;
+  --color-accent-muted: rgba(58, 169, 159, 0.4);
+  --color-accent-subtle: #101f1d;
+
+  --color-success-fg: #3aa99f;
+  --color-attention-fg: #d0a215;
+  --color-attention-muted: rgba(208, 162, 21, 0.4);
+  --color-attention-subtle: rgba(208, 162, 21, 0.14);
+  --color-danger-fg: #d14d41;
+  --color-danger-muted: rgba(209, 77, 65, 0.4);
+  --color-danger-subtle: rgba(209, 77, 65, 0.14);
+
+  --color-primer-shadow-inset: none;
+  --color-scale-gray-1: #1c1b1a;
+  --color-scale-blue-1: #101f1d;
+  --color-social-reaction-bg-hover: #1c1b1a;
+  --color-social-reaction-bg-reacted-hover: #101f1d;
+}
+
+main .gsc-main {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "IBM Plex Sans", Segoe UI, Helvetica, Arial, sans-serif;
+}
+
+main .gsc-comment-box,
+main .gsc-comment-box-tabs,
+main .gsc-comment-box-textarea,
+main .gsc-comment-box-preview,
+main .gsc-timeline > .gsc-comment > .color-bg-primary {
+  border-radius: 4px;
+}
+
+main .gsc-comment > div {
+  border-color: transparent !important;
+  background-color: transparent !important;
+}
+
+main .gsc-comment-box {
+  border-color: #282726;
+  background-color: #100f0f;
+}
+
+main .gsc-comment-box-textarea {
+  background-color: #100f0f;
+}
+
+main .gsc-comment-box-textarea:focus {
+  border-color: #3aa99f;
+  box-shadow: 0 0 0 2px rgba(58, 169, 159, 0.22);
+}
+
+main .gsc-pagination-loader,
+main .gsc-loading-image {
+  background-color: transparent;
+}

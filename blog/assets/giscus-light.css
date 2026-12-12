@@ -1,0 +1,122 @@
+/* Flexoki Light theme for giscus — matches /blog/assets/site.css */
+main {
+  --color-prettylights-syntax-comment: #6f6e69;
+  --color-prettylights-syntax-constant: #205ea6;
+  --color-prettylights-syntax-entity: #5e409d;
+  --color-prettylights-syntax-storage-modifier-import: #100f0f;
+  --color-prettylights-syntax-entity-tag: #24837b;
+  --color-prettylights-syntax-keyword: #af3029;
+  --color-prettylights-syntax-string: #24837b;
+  --color-prettylights-syntax-variable: #bc5215;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #af3029;
+  --color-prettylights-syntax-invalid-illegal-text: #fffcf0;
+  --color-prettylights-syntax-invalid-illegal-bg: #af3029;
+  --color-prettylights-syntax-carriage-return-text: #fffcf0;
+  --color-prettylights-syntax-carriage-return-bg: #af3029;
+  --color-prettylights-syntax-string-regexp: #24837b;
+  --color-prettylights-syntax-markup-list: #ad8301;
+  --color-prettylights-syntax-markup-heading: #205ea6;
+  --color-prettylights-syntax-markup-italic: #100f0f;
+  --color-prettylights-syntax-markup-bold: #100f0f;
+  --color-prettylights-syntax-markup-deleted-text: #af3029;
+  --color-prettylights-syntax-markup-deleted-bg: #ffe1d5;
+  --color-prettylights-syntax-markup-inserted-text: #24837b;
+  --color-prettylights-syntax-markup-inserted-bg: #ddf1e4;
+
+  --color-btn-text: #100f0f;
+  --color-btn-bg: #f2f0e5;
+  --color-btn-border: #e6e4d9;
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-hover-bg: #e6e4d9;
+  --color-btn-hover-border: #dad8ce;
+  --color-btn-active-bg: #e6e4d9;
+  --color-btn-active-border: #cecdc3;
+  --color-btn-selected-bg: #e6e4d9;
+
+  --color-btn-primary-text: #fffcf0;
+  --color-btn-primary-bg: #100f0f;
+  --color-btn-primary-border: #100f0f;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: #24837b;
+  --color-btn-primary-hover-border: #24837b;
+  --color-btn-primary-selected-bg: #24837b;
+  --color-btn-primary-selected-shadow: none;
+  --color-btn-primary-disabled-text: #fffcf0;
+  --color-btn-primary-disabled-bg: #b7b5ac;
+  --color-btn-primary-disabled-border: #b7b5ac;
+
+  --color-action-list-item-default-hover-bg: rgba(16, 15, 15, 0.05);
+  --color-segmented-control-bg: #f2f0e5;
+  --color-segmented-control-button-bg: #fffcf0;
+  --color-segmented-control-button-selected-border: #dad8ce;
+
+  --color-fg-default: #100f0f;
+  --color-fg-muted: #6f6e69;
+  --color-fg-subtle: #878580;
+
+  --color-canvas-default: #fffcf0;
+  --color-canvas-overlay: #fffcf0;
+  --color-canvas-inset: #f2f0e5;
+  --color-canvas-subtle: #f2f0e5;
+
+  --color-border-default: #e6e4d9;
+  --color-border-muted: #e6e4d9;
+  --color-neutral-muted: rgba(111, 110, 105, 0.14);
+
+  --color-accent-fg: #24837b;
+  --color-accent-emphasis: #24837b;
+  --color-accent-muted: rgba(36, 131, 123, 0.4);
+  --color-accent-subtle: #ddf1e4;
+
+  --color-success-fg: #24837b;
+  --color-attention-fg: #ad8301;
+  --color-attention-muted: rgba(173, 131, 1, 0.4);
+  --color-attention-subtle: #fef3c7;
+  --color-danger-fg: #af3029;
+  --color-danger-muted: rgba(175, 48, 41, 0.4);
+  --color-danger-subtle: #ffe1d5;
+
+  --color-primer-shadow-inset: none;
+  --color-scale-gray-1: #f2f0e5;
+  --color-scale-blue-1: #ddf1e4;
+  --color-social-reaction-bg-hover: #f2f0e5;
+  --color-social-reaction-bg-reacted-hover: #ddf1e4;
+}
+
+main .gsc-main {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "IBM Plex Sans", Segoe UI, Helvetica, Arial, sans-serif;
+}
+
+main .gsc-comment-box,
+main .gsc-comment-box-tabs,
+main .gsc-comment-box-textarea,
+main .gsc-comment-box-preview,
+main .gsc-timeline > .gsc-comment > .color-bg-primary {
+  border-radius: 4px;
+}
+
+main .gsc-comment > div {
+  border-color: transparent !important;
+  background-color: transparent !important;
+}
+
+main .gsc-comment-box {
+  border-color: #e6e4d9;
+  background-color: #fffcf0;
+}
+
+main .gsc-comment-box-textarea {
+  background-color: #fffcf0;
+}
+
+main .gsc-comment-box-textarea:focus {
+  border-color: #24837b;
+  box-shadow: 0 0 0 2px rgba(36, 131, 123, 0.18);
+}
+
+main .gsc-pagination-loader,
+main .gsc-loading-image {
+  background-color: transparent;
+}
