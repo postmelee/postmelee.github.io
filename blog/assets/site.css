@@ -173,9 +173,9 @@ th { text-align:left; font-weight:600; padding-bottom:.5em; }
 .post-layout .post-deck { color:var(--muted); margin:0 0 .65em; }
 .post-layout .meta { font-size:var(--font-small); margin-bottom:3rem; }
 .post-layout .post-article { overflow-wrap:anywhere; }
-.page-heading h1 { text-wrap:balance; }
-.post-deck, .post-article p, figcaption { text-wrap:pretty; }
-:lang(ko) :is(h1, h2, h3, .post-deck, .post-article p, .post-article li, figcaption) { word-break:keep-all; overflow-wrap:break-word; }
+.page-heading h1, .wrap > h1 { text-wrap:balance; }
+p, figcaption, .excerpt { text-wrap:pretty; }
+:lang(ko) :is(h1, h2, h3, p, li, figcaption, .excerpt) { word-break:keep-all; overflow-wrap:break-word; }
 .post-layout .post-article .scroll-table { max-width:100%; }
 .discussion-gallery { padding:0; }
 .discussion-gallery .screenshot-pair table { margin-bottom:0; }
@@ -191,6 +191,29 @@ th { text-align:left; font-weight:600; padding-bottom:.5em; }
 .song-table th:nth-child(2), .song-table td:nth-child(2) { width:40%; font-weight:500; }
 .song-table th:nth-child(3), .song-table td:nth-child(3) { width:34%; }
 .song-table th:last-child, .song-table td:last-child { white-space:nowrap; text-align:right; }
+
+/* Music section: Steph Ango Recipes rows and 3xN album shelf. */
+.recipe-list { list-style:none; margin:0; padding:.25rem 0 0; }
+.recipe-item { padding:.65rem 0; }
+.recipe-link { display:flex; align-items:center; gap:1.4rem; text-decoration:none; }
+.recipe-thumb { flex:0 0 64px; width:64px; height:64px; object-fit:cover; border-radius:var(--image-radius); border:1px solid var(--line); margin:0; }
+.recipe-body { min-width:0; }
+.recipe-title { display:inline; text-decoration:underline; text-decoration-color:var(--ink); text-underline-offset:.15ex; font-weight:400; }
+.recipe-link:hover .recipe-title { color:var(--accent); text-decoration-color:currentColor; }
+.recipe-meta { margin-top:.15rem; color:var(--muted); font-size:var(--font-small); line-height:1.35; font-family:var(--font-ui); }
+
+.album-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem 1.15rem; margin:1.25rem 0 0; list-style:none; padding:0; }
+.album-card a { display:block; text-decoration:none; }
+.album-cover { width:100%; aspect-ratio:1 / 1; object-fit:cover; border-radius:var(--image-radius); border:1px solid var(--line); margin:0 0 .5rem; transition:transform 140ms ease, border-color 140ms ease; }
+.album-card a:hover .album-cover { border-color:var(--accent); }
+.album-title { font-size:var(--font-small); font-weight:500; line-height:1.3; color:var(--ink); }
+.album-card a:hover .album-title { color:var(--accent); }
+.album-artist { font-size:var(--font-smaller); line-height:1.35; color:var(--muted); margin-top:.1rem; font-family:var(--font-ui); }
+
+.artist-header { display:flex; align-items:center; gap:1.6rem; margin:1.5em 0 2.2em; }
+.artist-header img { flex:0 0 76px; width:76px; height:76px; object-fit:cover; border-radius:var(--image-radius); border:1px solid var(--line); margin:0; }
+.artist-header h1 { margin:0 0 .15em; }
+.artist-header .artist-genre { margin:0; color:var(--muted); font-size:var(--font-small); font-family:var(--font-ui); }
 .renderer-stack { display:grid; gap:1rem; padding:1.5em 0; }
 .renderer-stack figure { padding:0; }
 .renderer-stack figcaption { padding:.4em 0 0; }
@@ -203,6 +226,8 @@ th { text-align:left; font-weight:600; padding-bottom:.5em; }
 .share-status:empty { display:none; }
 @media (max-width:600px) {
   .media-pair:not(.keep-row) { grid-template-columns:1fr; }
+  .album-grid { grid-template-columns:repeat(2, 1fr); gap:1.2rem .9rem; }
+  .recipe-thumb { flex:0 0 54px; width:54px; height:54px; }
   .song-table th:first-child, .song-table td:first-child { width:auto; white-space:normal; }
   .song-table th:nth-child(2), .song-table td:nth-child(2),
   .song-table th:nth-child(3), .song-table td:nth-child(3) { width:auto; }

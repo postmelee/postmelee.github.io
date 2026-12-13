@@ -93,7 +93,7 @@ addEventListener('DOMContentLoaded', () => {
       ? 'https://postmelee.github.io'
       : location.origin;
     const canonical = `${origin}${location.pathname}`;
-    const slug = (location.pathname.match(/\/writing\/([^/]+)/)?.[1]) || 'blog';
+    const slug = (location.pathname.match(/\/(?:writing|music)\/([^/]+)/)?.[1]) || 'blog';
     const withUtm = (source, medium = 'social') => {
       const u = new URL(canonical);
       u.searchParams.set('utm_source', source);

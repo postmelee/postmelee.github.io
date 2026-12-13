@@ -22,6 +22,118 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/"/>
   </url>
   <url>
+    <loc>https://postmelee.github.io/blog/music/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/albums/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/albums/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/albums/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/albums/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/albums/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/albums/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/asian-kung-fu-generation/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/asian-kung-fu-generation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/asian-kung-fu-generation/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/asian-kung-fu-generation/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/asian-kung-fu-generation/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/asian-kung-fu-generation/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/number-girl/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/number-girl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/number-girl/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/number-girl/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/number-girl/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/number-girl/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/radiohead/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/radiohead/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/radiohead/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/radiohead/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/radiohead/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/radiohead/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/tame-impala/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/tame-impala/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/tame-impala/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/tame-impala/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/tame-impala/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/tame-impala/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/title-fight/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/title-fight/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/title-fight/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/title-fight/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/title-fight/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/title-fight/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/turnstile/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/turnstile/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/turnstile/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/turnstile/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/turnstile/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/turnstile/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/zazen-boys/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/zazen-boys/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/zazen-boys/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/artists/zazen-boys/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/artists/zazen-boys/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/artists/zazen-boys/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/futsu-no-keionbu-songs/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/futsu-no-keionbu-songs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/futsu-no-keionbu-songs/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/music/futsu-no-keionbu-songs/en/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/music/futsu-no-keionbu-songs/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/music/futsu-no-keionbu-songs/"/>
+  </url>
+  <url>
     <loc>https://postmelee.github.io/blog/now/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/now/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/now/en/"/>
@@ -92,16 +204,6 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/topics/macos/"/>
   </url>
   <url>
-    <loc>https://postmelee.github.io/blog/topics/music/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/topics/music/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/topics/music/en/"/>
-  </url>
-  <url>
-    <loc>https://postmelee.github.io/blog/topics/music/en/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/topics/music/en/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/topics/music/"/>
-  </url>
-  <url>
     <loc>https://postmelee.github.io/blog/topics/open-source/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/topics/open-source/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/topics/open-source/en/"/>
@@ -164,18 +266,6 @@
     <loc>https://postmelee.github.io/blog/writing/en/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/en/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/"/>
-  </url>
-  <url>
-    <loc>https://postmelee.github.io/blog/writing/futsu-no-keionbu-songs/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/futsu-no-keionbu-songs/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/futsu-no-keionbu-songs/en/"/>
-  </url>
-  <url>
-    <loc>https://postmelee.github.io/blog/writing/futsu-no-keionbu-songs/en/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/futsu-no-keionbu-songs/en/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/futsu-no-keionbu-songs/"/>
   </url>
   <url>
     <loc>https://postmelee.github.io/blog/writing/github-stacked-prs/</loc>
