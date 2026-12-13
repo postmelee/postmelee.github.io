@@ -5,6 +5,17 @@
   "feed_url": "https://postmelee.github.io/blog/feed.json",
   "items": [
     {
+      "id": "https://postmelee.github.io/blog/writing/futsu-no-keionbu-songs/",
+      "url": "https://postmelee.github.io/blog/writing/futsu-no-keionbu-songs/",
+      "title": "《평범한 경음부》 TV 애니메이션화 결정 & 화수별 등장곡 리스트",
+      "content_text": "2027년 7월 TV 애니메이션 방영 확정 소식과 1권~13권(1화~128화) 등장곡·공식 유튜브 링크 모음.",
+      "language": "ko",
+      "tags": [
+        "음악"
+      ],
+      "date_published": "2026-12-13T00:00:00+00:00"
+    },
+    {
       "id": "https://postmelee.github.io/blog/writing/autorag-hackathon-grand-prize/",
       "url": "https://postmelee.github.io/blog/writing/autorag-hackathon-grand-prize/",
       "title": "Build with Qwen: AutoRAG Hackathon 오픈소스 기여 트랙 대상 수상 후기",

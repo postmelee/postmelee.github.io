@@ -173,13 +173,24 @@ th { text-align:left; font-weight:600; padding-bottom:.5em; }
 .post-layout .post-deck { color:var(--muted); margin:0 0 .65em; }
 .post-layout .meta { font-size:var(--font-small); margin-bottom:3rem; }
 .post-layout .post-article { overflow-wrap:anywhere; }
+.page-heading h1 { text-wrap:balance; }
+.post-deck, .post-article p, figcaption { text-wrap:pretty; }
+:lang(ko) :is(h1, h2, h3, .post-deck, .post-article p, .post-article li, figcaption) { word-break:keep-all; overflow-wrap:break-word; }
 .post-layout .post-article .scroll-table { max-width:100%; }
 .discussion-gallery { padding:0; }
 .discussion-gallery .screenshot-pair table { margin-bottom:0; }
 .embed-video iframe { width:100%; aspect-ratio:16 / 9; height:auto; border:1px solid var(--line); }
 .media-pair { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:start; }
+.media-pair.keep-row { margin:1.5em 0; }
 .media-pair figure { padding:0; }
 .media-pair img, .renderer-stack img { border:1px solid var(--line); }
+.embed-x { margin:1.75em 0; display:flex; justify-content:center; color-scheme:normal; }
+.embed-x .twitter-tweet { margin-inline:auto !important; }
+.embed-x iframe { border-radius:12px; color-scheme:normal; background:transparent; }
+.song-table th:first-child, .song-table td:first-child { width:8.5em; white-space:nowrap; color:var(--muted); }
+.song-table th:nth-child(2), .song-table td:nth-child(2) { width:40%; font-weight:500; }
+.song-table th:nth-child(3), .song-table td:nth-child(3) { width:34%; }
+.song-table th:last-child, .song-table td:last-child { white-space:nowrap; text-align:right; }
 .renderer-stack { display:grid; gap:1rem; padding:1.5em 0; }
 .renderer-stack figure { padding:0; }
 .renderer-stack figcaption { padding:.4em 0 0; }
@@ -191,6 +202,9 @@ th { text-align:left; font-weight:600; padding-bottom:.5em; }
 .share-status { font-size:var(--font-smaller); color:var(--accent); margin-left:.25rem; }
 .share-status:empty { display:none; }
 @media (max-width:600px) {
-  .media-pair { grid-template-columns:1fr; }
+  .media-pair:not(.keep-row) { grid-template-columns:1fr; }
+  .song-table th:first-child, .song-table td:first-child { width:auto; white-space:normal; }
+  .song-table th:nth-child(2), .song-table td:nth-child(2),
+  .song-table th:nth-child(3), .song-table td:nth-child(3) { width:auto; }
   .post-layout .meta { margin-bottom:2rem; }
 }

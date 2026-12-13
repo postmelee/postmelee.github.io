@@ -12,6 +12,22 @@
     const refresh = () => button.setAttribute('aria-checked', String(dark()));
     refresh();
     button.hidden = false;
+    const syncXEmbeds = () => {
+      const targetTheme = dark() ? 'dark' : 'light';
+      for (const tw of document.querySelectorAll('blockquote.twitter-tweet')) {
+        tw.dataset.theme = targetTheme;
+      }
+      for (const frame of document.querySelectorAll('.embed-x iframe')) {
+        try {
+          const u = new URL(frame.src);
+          if (u.searchParams.get('theme') && u.searchParams.get('theme') !== targetTheme) {
+            u.searchParams.set('theme', targetTheme);
+            frame.src = u.toString();
+          }
+        } catch {}
+      }
+    };
+    syncXEmbeds();
     const giscusTheme = () => {
       const mode = dark() ? 'dark' : 'light';
       return location.protocol === 'https:'
@@ -27,12 +43,13 @@
         );
       }
     };
-    media.addEventListener('change', () => { refresh(); syncGiscus(); });
+    media.addEventListener('change', () => { refresh(); syncGiscus(); syncXEmbeds(); });
     button.addEventListener('click', () => {
       root.dataset.theme = dark() ? 'light' : 'dark';
       try { localStorage.setItem(key, root.dataset.theme); } catch {}
       refresh();
       syncGiscus();
+      syncXEmbeds();
     });
     const comments = document.querySelector('[data-giscus-term]');
     if (comments) {
