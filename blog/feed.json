@@ -5,6 +5,18 @@
   "feed_url": "https://postmelee.github.io/blog/feed.json",
   "items": [
     {
+      "id": "https://postmelee.github.io/blog/writing/autorag-conference-2026/",
+      "url": "https://postmelee.github.io/blog/writing/autorag-conference-2026/",
+      "title": "AutoRAG Agent 오픈소스 컨퍼런스 2026 수상자 발표 후기",
+      "content_text": "수백 명 앞에서의 첫 컨퍼런스 발표 후기, 그리고 발표 현장을 그대로 옮긴 슬라이드와 대본.",
+      "language": "ko",
+      "tags": [
+        "수상",
+        "오픈소스"
+      ],
+      "date_published": "2026-12-14T15:00:00+00:00"
+    },
+    {
       "id": "https://postmelee.github.io/blog/writing/iwill/",
       "url": "https://postmelee.github.io/blog/writing/iwill/",
       "title": "내가 죽으면, 내가 쓴 글은 어떻게 전달될까?",
