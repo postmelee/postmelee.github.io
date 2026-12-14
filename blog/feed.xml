@@ -5,6 +5,13 @@
     <description>이태규의 개인 블로그</description>
     <link>https://postmelee.github.io/blog/</link>
     <item>
+      <title>내가 죽으면, 내가 쓴 글은 어떻게 전달될까?</title>
+      <link>https://postmelee.github.io/blog/writing/iwill/</link>
+      <guid>https://postmelee.github.io/blog/writing/iwill/</guid>
+      <description>유언장 서비스 iwill을 만들며, 끝내 직접 전하지 못할지도 모르는 말들에 대해 생각했습니다.</description>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Build with Qwen: AutoRAG Hackathon 오픈소스 기여 트랙 대상 수상 후기</title>
       <link>https://postmelee.github.io/blog/writing/autorag-hackathon-grand-prize/</link>
       <guid>https://postmelee.github.io/blog/writing/autorag-hackathon-grand-prize/</guid>

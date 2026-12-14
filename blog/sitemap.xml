@@ -239,6 +239,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/en/"/>
   </url>
   <url>
+    <loc>https://postmelee.github.io/blog/writing/iwill/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/iwill/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/iwill/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/writing/iwill/en/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/iwill/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/iwill/"/>
+  </url>
+  <url>
     <loc>https://postmelee.github.io/blog/writing/autorag-hackathon-grand-prize/</loc>
     <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/autorag-hackathon-grand-prize/"/>
