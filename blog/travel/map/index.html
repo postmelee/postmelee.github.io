@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="지구본과 지도 위에서 도시별 사진 기록을 둘러봅니다.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090a0b">
+<title>여행 사진 지도 · 이태규</title>
+<link rel="icon" href="../../favicon.ico?v=round" sizes="16x16 32x32 48x48 64x64">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=round">
+<link rel="alternate" href="../../feed.xml" type="application/rss+xml" title="Taegyu Lee">
+<link rel="alternate" href="../../feed.json" type="application/feed+json" title="Taegyu Lee">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="canonical" href="https://postmelee.github.io/blog/travel/map/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이태규">
+<meta property="og:title" content="여행 사진 지도 · 이태규">
+<meta property="og:description" content="지구본과 지도 위에서 도시별 사진 기록을 둘러봅니다.">
+<meta property="og:url" content="https://postmelee.github.io/blog/travel/map/">
+<meta property="og:image" content="https://postmelee.github.io/blog/assets/og-default.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="여행 사진 지도 · 이태규">
+<meta name="twitter:description" content="지구본과 지도 위에서 도시별 사진 기록을 둘러봅니다.">
+<meta name="twitter:image" content="https://postmelee.github.io/blog/assets/og-default.png">
+<link rel="stylesheet" href="../../assets/travel/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="../../assets/travel/map.css">
+<script defer src="../../assets/travel/maplibre/maplibre-gl.js"></script>
+<script type="module" src="../../assets/travel/map.js"></script>
+</head>
+<body class="atlas">
+<main id="main">
+  <h1 class="sr-only">여행 사진 지도</h1>
+  <div id="world">
+    <div id="stars" aria-hidden="true"></div>
+    <div id="map" aria-label="여행 지구본"></div>
+    <div id="pins" role="group" aria-label="위치별 사진"></div>
+    <div class="controls">
+      <button id="reset" class="glass icon" aria-label="지구본 전체 보기" title="지구본 전체 보기"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.3" ry="9.4"/><path d="M3 12h18M4.5 6.5q7.5 3 15 0M4.5 17.5q7.5-3 15 0"/></svg></button>
+      <div class="zoom glass">
+        <button class="icon" id="zoom-in" aria-label="확대"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 5v14m-7-7h14"/></svg></button>
+        <button class="icon" id="zoom-out" aria-label="축소"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 12h14"/></svg></button>
+      </div>
+    </div>
+    <aside class="glass" id="selection" aria-labelledby="selection-title" hidden>
+      <button id="dismiss" class="icon" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <h2 id="selection-title"></h2>
+      <div id="detail"></div>
+    </aside>
+  </div>
+  <section id="grid" aria-labelledby="grid-title" hidden>
+    <div class="grid-inner">
+      <p id="fallback" hidden>이 환경에서는 지구본을 열 수 없어 격자로 표시합니다.</p>
+      <h2 id="grid-title">여행 사진</h2>
+      <p id="grid-count" class="grid-sub"></p>
+      <div id="pager" hidden></div>
+      <ul id="tiles" class="album-grid"></ul>
+      <section id="index"></section>
+    </div>
+  </section>
+  <header class="toolbar">
+    <a class="glass back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg>여행</a>
+    <div class="switch glass" role="group" aria-label="보기 방식">
+      <button data-view="map" aria-pressed="false">지도</button>
+      <button data-view="satellite" aria-pressed="true">위성</button>
+      <button data-view="grid" aria-pressed="false">격자</button>
+    </div>
+    <div class="search">
+      <div class="glass search-box"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="query" aria-label="국가 또는 도시 검색" autocomplete="off" placeholder="국가 또는 도시 검색"></div>
+      <div id="results" class="glass" hidden></div>
+    </div>
+  </header>
+  <footer class="map-foot">
+    <div class="foot-row">
+      <button id="credits" class="glass"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg><span id="tally">지도 정보</span><span id="legend" hidden></span></button>
+      <a class="glass language" href="en/" hreflang="en" lang="en">English</a>
+    </div>
+    <div id="sources"></div>
+  </footer>
+  <div class="sr-only" id="announce" role="status"></div>
+  <noscript><p class="offline">사진 지도를 보려면 자바스크립트를 켜 주세요. <a href="../">여행 기록으로 돌아가기</a></p></noscript>
+</main>
+<dialog class="glass" id="about" aria-labelledby="about-title">
+  <button type="button" class="icon close" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <h2 id="about-title">사진 지도</h2>
+  <div id="public-info">
+  <p><time datetime="2026-12-29">2026년 12월 29일</time> 기준으로 사진 보관함에서 위치가 있는 사진과 동영상을 도시와 지역별로 묶었습니다. 핀의 숫자는 보관함의 항목 수입니다. 격자에서는 대표 사진을 크게 볼 수 있습니다.</p>
+  <p>핀은 도시나 지역을 대표하는 위치에 놓았습니다. 이동 중에 남긴 사진도 포함되어 있어 여행 기록과 차이가 있습니다.</p>
+  </div>
+  <div id="library-info" hidden>
+    <p><time datetime="2026-12-29">2026년 12월 29일</time> 기준으로 위치가 있는 사진과 동영상의 정지 화면을 이 Mac에서 볼 수 있습니다.</p>
+    <p>제주도와 해외에서는 확대하면 촬영 위치별로 핀이 나뉩니다. 그 외 국내 사진은 시·군 중심에 모았습니다. 이동 중에 찍은 사진도 포함됩니다.</p>
+  </div>
+  <p>청록색은 여행 아카이브의 ‘다녀온 곳’입니다. 확대하면 미국은 방문한 주만, 다른 나라는 방문한 시·군 등 해당 행정구역만 표시합니다.</p>
+  <p>드래그하거나 방향키로 이동하고, 두 손가락이나 +와 −로 확대·축소하세요. 지구본 버튼으로 처음 위치로 돌아갑니다.</p>
+  <h3>지도와 지명</h3>
+  <p><a href="https://maplibre.org/">MapLibre GL JS</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://github.com/KnellBalm/kr-admin-geojson">국가공간정보포털·공공데이터포털 시군구 경계</a></p>
+  <p><a href="https://www.geoboundaries.org/">geoBoundaries</a> · <a href="../../assets/travel/boundaries.txt">행정 경계 출처와 이용 조건</a></p>
+  <p><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Blue Marble</a> · <a href="https://www.earthdata.nasa.gov/data/tools/gibs">NASA GIBS</a></p>
+  <p><a href="https://maps.eox.at/">EOX::Maps</a> · <a href="https://cloudless.eox.at/">Sentinel-2 cloudless</a> by EOX IT Services GmbH. Contains modified Copernicus Sentinel data 2016. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+  <p><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+</dialog>
+<dialog id="viewer" aria-labelledby="caption">
+  <button class="glass icon close" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <button class="glass icon" id="previous" aria-label="이전 사진"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
+  <figure>
+    <img id="picture" alt="">
+    <figcaption><span class="image-label"><span id="caption"></span><span id="position"></span></span> <button id="locate">지도에서 보기&nbsp;→</button></figcaption>
+  </figure>
+  <button class="glass icon" id="next" aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
+</dialog>
+</body>
+</html>

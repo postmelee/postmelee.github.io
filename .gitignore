@@ -24,6 +24,14 @@ codekit-config.json
 # macOS
 .DS_Store
 
+# Local travel photo previews and capture coordinates
+travel-photos.noindex/
+/blog/assets/travel/collection/
+/blog/travel/_maintain/__pycache__/
+/blog/**/selections.json
+/blog/assets/travel/coverage.json
+/blog/travel/**/coverage.json
+
 # Jekyll generated files
 .jekyll-cache
 .jekyll-metadata

@@ -1,0 +1,83 @@
+여행 지도 경계 자료 / Travel map boundary credits
+Natural Earth, 1:110m countries (public domain)
+https://www.naturalearthdata.com/
+land.geojson separates French Guiana from metropolitan France and adds Jeju Island from KOR2.
+
+Administrative boundaries via geoBoundaries gbOpen
+https://www.geoboundaries.org/
+Runfola D et al. (2020), geoBoundaries: A global database of political administrative boundaries.
+PLOS ONE 15(4): e0231866. https://doi.org/10.1371/journal.pone.0231866
+
+visited.geojson is a collection of independent extracts. Each feature's source
+key identifies its original dataset and licence below. Geometry was selected,
+simplified and rounded for display. Districts were merged for Seoul, Busan,
+Incheon, Paris and Tokyo (23 special wards). These are historical boundaries
+for reference only. They are not travel routes.
+
+Japan and Thailand include © OpenStreetMap contributors.
+https://www.openstreetmap.org/copyright
+The JPN2 extract is available under CC BY-SA 2.0 and the THA1 extract under ODbL 1.0.
+The modified data are available in the adjacent visited.geojson file.
+
+ESP3 · ESP-ADM3-28895703 · 2018
+Open Data ESRI, IGN Central Registry of Cartography Area
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://opendata.esri.es/datasets/53229f5912e04f1ba6dddb70a5abeb72_0?geometry=-66.506%2C25.274%2C52.058%2C49.347
+https://www.ign.es/web/ign/portal/politica-datos
+https://creativecommons.org/licenses/by/4.0/
+
+FRA5 · FRA-ADM5-35783486 · 2020
+Republic of France, Regulatory Authority for Electronic Communications, Posts and Press Distribution (ARCEP)
+Open Data Commons Attribution License 1.0
+https://www.data.gouv.fr/fr/datasets/contours-communes-france-administrative-format-admin-express-avec-arrondissements/
+https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Licence_Ouverte.pdf
+https://opendatacommons.org/licenses/by/1-0/
+
+JPN2 · JPN-ADM2-22064153 · 2017
+OpenStreetMap, Wambacher
+Creative Commons Attribution-ShareAlike 2.0
+https://wambachers-osm.website/boundaries/
+https://www.openstreetmap.org/copyright
+https://creativecommons.org/licenses/by-sa/2.0/
+
+KOR2 · KOR-ADM2-91817680 · 2020
+geoBoundaries, citypopulation.de
+Creative Commons Attribution 3.0 License
+https://www.citypopulation.de/en/southkorea/admin/
+https://www.citypopulation.de/en/help/termsofuse/
+https://creativecommons.org/licenses/by/3.0/
+
+MEX1 · MEX-ADM1-31927357 · 2020
+Instituto Nacional de Estadística y Geografía (INEGI)
+Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
+https://data.humdata.org/dataset/mexican-administrative-level-0-country-1-estado-and-2-municipio-boundary-polygons
+https://data.humdata.org/dataset/mexican-administrative-level-0-country-1-estado-and-2-municipio-boundary-polygons
+https://creativecommons.org/licenses/by/3.0/igo/
+
+MEX2 · MEX-ADM2-50627088 · 2012
+World Bank
+Creative Commons Attribution 4.0 (CC BY 4.0)
+https://datacatalog.worldbank.org/dataset/mexico-municipalities-2012
+https://datacatalog.worldbank.org/public-licenses#cc-by
+https://creativecommons.org/licenses/by/4.0/
+
+THA1 · THA-ADM1-36821470 · 2017
+OpenStreetMap, Wambacher
+Open Data Commons Open Database License 1.0
+https://wambachers-osm.website/boundaries/
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+USA1 · USA-ADM1-70603926 · 2018
+United States Census Bureau
+Public Domain
+https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html
+https://www.census.gov/data/software/x13as/disclaimer.html
+
+VNM2 · VNM-ADM2-81297802 · 2020
+OCHA ROAP, Government of Viet Nam
+Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
+https://data.humdata.org/dataset/viet-nam-administrative-boundaries-polygon-polyline
+https://data.humdata.org/dataset/viet-nam-administrative-boundaries-polygon-polyline
+https://creativecommons.org/licenses/by/3.0/igo/
+

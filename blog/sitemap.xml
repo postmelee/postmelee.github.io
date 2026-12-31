@@ -234,6 +234,26 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/topics/workflow/"/>
   </url>
   <url>
+    <loc>https://postmelee.github.io/blog/travel/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/map/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/map/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/map/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/map/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/map/"/>
+  </url>
+  <url>
     <loc>https://postmelee.github.io/blog/writing/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/en/"/>
@@ -350,5 +370,85 @@
     <lastmod>2026-10-20</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/kr/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/kr/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/kr/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/kr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/kr/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/jp/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/jp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/jp/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/jp/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/jp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/jp/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/vn/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/vn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/vn/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/vn/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/vn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/vn/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/th/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/th/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/th/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/th/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/th/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/th/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/fr/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/fr/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/fr/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/es/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/es/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/es/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/es/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/us/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/us/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/us/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/us/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/us/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/us/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/mx/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/mx/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/mx/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/travel/countries/mx/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/travel/countries/mx/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/travel/countries/mx/en/"/>
   </url>
 </urlset>

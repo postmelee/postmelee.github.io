@@ -1,0 +1,63 @@
+/* The cover grid, country rows, headings and rules come from the music chapter. */
+.travel .topic-links { margin: 1.25em 0 1em; }
+.travel .topic-links .muted { margin-inline: .16em; }
+.travel #country-covers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.travel .album-cover { height: auto; }
+.travel section { scroll-margin-top: 1.5em; }
+.travel .section-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5em 1em; }
+.travel .section-line { justify-content: space-between; margin-bottom: .8em; }
+.travel .section-line h2 { margin: 0; }
+.country-page .album-card { min-width: 0; }
+.country-page .city-map { font-size: var(--font-smaller); display: inline-block; margin: .4em 1em .4em 0; }
+.country-page .artist-header img[hidden] { display: none; }
+.travel .recipe-meta { display: block; }
+.travel .recipe-thumb { background: var(--subtle); }
+@media (max-width: 600px) {
+  .travel #country-covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.travel .choose-country, .country-picker button {
+  font: inherit; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer;
+}
+.travel .choose-country { font-size: var(--font-smaller); min-height: 36px; }
+.travel .choose-country:hover, .picker-reset:hover { text-decoration: underline; }
+.country-picker {
+  width: min(94vw, 88rem); max-width: 96vw; padding: clamp(14px, 3vw, 28px);
+  color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  font-size: 1.6rem; overscroll-behavior: contain;
+}
+.country-picker::backdrop { background: #100f0f99; }
+.country-picker .picker-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.country-picker h2 { margin: 0; font-size: 1.3em; }
+.country-picker .picker-close { color: var(--ink); font-size: 28px; width: 38px; }
+.picker-hint, .picker-preview div { font-size: .875em; color: var(--muted); }
+.picker-body { display: grid; grid-template-columns: 2fr 3fr; gap: 20px; margin: 18px 0; }
+.picker-preview { text-align: center; align-self: center; }
+.country-picker img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.picker-preview img { margin: 0 auto 8px; }
+.picker-options { min-width: 0; }
+.picker-options select {
+  width: 100%; padding: 7px 10px; font: inherit; background: var(--subtle); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 6px;
+}
+.picker-grid {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
+  align-content: start; overflow: auto; height: min(45vh, 38rem); margin-top: 10px; padding: 3px;
+}
+.picker-grid button { position: relative; border-radius: 6px; }
+.picker-grid button[aria-pressed=true] { outline: 3px solid var(--accent); }
+.picker-grid button[aria-pressed=true]::after {
+  content: '✓'; position: absolute; top: 3px; right: 3px; background: var(--accent);
+  color: var(--paper); width: 22px; line-height: 22px; border-radius: 50%;
+}
+.country-picker .picker-save {
+  margin-left: auto; background: var(--ink); color: var(--paper); border-radius: 24px; padding: 10px 18px;
+}
+.country-picker button:disabled { opacity: .45; cursor: default; }
+.country-picker .review-error { color: var(--muted); }
+@media (max-width: 600px) {
+  .picker-body { grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
+  .picker-preview img { width: min(24dvh, 55vw); }
+  .picker-grid { height: 28dvh; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .country-picker .picker-row:last-child { font-size: .875em; }
+}
