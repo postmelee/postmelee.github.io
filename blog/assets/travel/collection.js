@@ -34,7 +34,7 @@ for (const place of places) {
   const size = row ? row.count : Number(!!place.photo);
   for (let i = 0; i < size; i++) {
     const original = place.photo && (!row || row.cover === i);
-    const url = folder.href + 'images/' + place.id + '/' + i + '.webp';
+    const url = folder.href + 'images/' + place.id + '/' + (row?.files?.[i] ?? i) + '.webp';
     const photo = original ? place.photo : {
       src: url, thumb: url, alt: t(`${place.name} 사진 ${i + 1}`, `${place.name}, photo ${i + 1}`)
     };

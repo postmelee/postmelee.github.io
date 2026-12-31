@@ -1,7 +1,7 @@
-import { countries } from './places.js';
+import { mapAreas } from './map-areas.js';
 
 // Keep the globe usable without a tile connection. Detail is loaded only as needed.
-const visited = countries.filter(c => c.visits.length);
+export const highlightedCountries = [...new Set(mapAreas.map(area => area.iso))];
 const file = path => new URL(path, import.meta.url).href;
 const zoom = (...stops) => ['interpolate', ['linear'], ['zoom'], ...stops];
 const hidden = { visibility: 'none' };
@@ -34,35 +34,47 @@ export function globeStyle() {
   };
 }
 
-// The US fills a country-sized viewport sooner than the other destinations.
-// Switch each group independently so zooming never restores a country-wide fill.
-function highlights(kind, from, to) {
-  const usa = kind === 'state';
-  const codes = visited.filter(c => (c.code === 'US') === usa).map(c => c.code);
-  const country = { source: 'countries', filter: ['in', 'iso', ...codes], maxzoom: to };
-  const detail = { source: 'visited-areas', minzoom: from,
-    filter: ['all', ['==', 'kind', kind], ['in', 'iso', ...codes]] };
+// Crossfade parent polygons only where finer boundaries exist. A city
+// without ward data stays visible until the common street-level fade.
+export const fadeEnd = 15;
+function countries(kind, from, to) {
+  const codes = highlightedCountries.filter(code => (code === 'US') === (kind === 'state'));
+  const layer = { source: 'countries', filter: ['in', 'iso', '', ...codes], maxzoom: to };
   return [
-    { ...country, id: 'visited-land-' + kind, type: 'fill',
+    { ...layer, id: 'visited-land-' + kind, type: 'fill',
       paint: { 'fill-color': '#29857d', 'fill-opacity': zoom(from, 1, to, 0) } },
-    { ...country, id: 'visited-coast-' + kind, type: 'line',
-      paint: { 'line-color': '#8ce3d4', 'line-width': zoom(1, .85, 5, 1.5), 'line-opacity': zoom(from, .95, to, 0) } },
-    { ...detail, id: 'visited-' + kind, type: 'fill',
-      paint: { 'fill-color': '#29988b', 'fill-opacity': zoom(from, 0, to, .82, 9, usa ? .27 : .55, 13, .22) } },
-    { ...detail, id: 'visited-outline-' + kind, type: 'line',
-      paint: { 'line-color': '#8ce3d4', 'line-width': zoom(from, .9, 10, 1.7),
-        'line-opacity': zoom(from, 0, to, .95, 13, .65) } }
+    { ...layer, id: 'visited-coast-' + kind, type: 'line',
+      paint: { 'line-color': '#8ce3d4', 'line-width': zoom(1, .85, 5, 1.5), 'line-opacity': zoom(from, .95, to, 0) } }
+  ];
+}
+
+function areas(kind, from, to, opacity, until = 12, end = fadeEnd) {
+  const filter = ['==', 'kind', kind === 'metro' ? 'city' : kind];
+  const layer = { source: 'visited-areas', minzoom: from, maxzoom: end,
+    filter: kind === 'city' || kind === 'metro'
+      ? ['all', filter, [kind === 'city' ? '!has' : 'has', 'subdivided']] : filter };
+  return [
+    { ...layer, id: 'visited-' + kind, type: 'fill',
+      paint: { 'fill-color': '#29988b', 'fill-opacity': zoom(from, 0, to, opacity, until, .48, end, 0) } },
+    { ...layer, id: 'visited-outline-' + kind, type: 'line',
+      paint: { 'line-color': '#8ce3d4', 'line-width': zoom(from, .9, 11, 1.6),
+        'line-opacity': zoom(from, 0, to, .95, until, .72, end, 0) } }
   ];
 }
 
 const streetLayers = [
-  { id: 'land', type: 'fill', source: 'countries', paint: { 'fill-color': '#36485d' } },
+  { id: 'land', type: 'fill', source: 'countries', maxzoom: 5, paint: { 'fill-color': '#36485d' } },
   { id: 'ground', type: 'background', minzoom: 5, paint: { 'background-color': '#36485d' } },
   { id: 'borders', type: 'line', source: 'countries', maxzoom: 6, paint: { 'line-color': '#66788b', 'line-width': 0.7 } },
   { id: 'green', type: 'fill', 'source-layer': 'landcover', minzoom: 5,
     filter: ['in', 'class', 'wood', 'grass'], paint: { 'fill-color': '#294b49' } },
-  ...highlights('state', 3.25, 4.25),
-  ...highlights('city', 4.75, 5.75),
+  ...countries('state', 3.25, 4.25),
+  ...countries('city', 4.75, 5.75),
+  ...areas('state', 3.25, 4.25, .82, 6, 8),
+  ...areas('county', 6, 8, .65),
+  ...areas('city', 4.75, 5.75, .82),
+  ...areas('metro', 4.75, 5.75, .82, 8, 9.5),
+  ...areas('ward', 8, 9.5, .64),
   { id: 'water', type: 'fill', 'source-layer': 'water', minzoom: 5, paint: { 'fill-color': '#152f49' } },
   { id: 'boundaries', type: 'line', 'source-layer': 'boundary', minzoom: 5,
     filter: ['<=', 'admin_level', 4], paint: { 'line-color': '#78899d', 'line-width': 0.8, 'line-dasharray': [4, 3] } },
@@ -94,7 +106,7 @@ export function setBasemap(map, view) {
       map.addLayer({
         ...(layer['source-layer'] ? { source: 'streets' } : {}),
         ...layer, layout: { ...layer.layout, ...hidden }
-      });
+      }, map.getLayer('location-shadow') ? 'location-shadow' : undefined);
     }
   }
   for (const id of ['earth', 'satellite']) {

@@ -1,6 +1,7 @@
 import { countries, places, t, total, items, number, camino } from './places.js';
 import { gallery, hasCollection, isLocal, photosFor, review } from './collection.js';
-import { globeStyle, setBasemap } from './map-style.js';
+import { globeStyle, setBasemap, highlightedCountries, fadeEnd } from './map-style.js';
+import { mapAreas } from './map-areas.js';
 import { photoPins } from './pins.js';
 
 const find = id => document.getElementById(id);
@@ -14,7 +15,6 @@ const language = document.querySelector('.language');
 const otherLanguage = language.href;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const duration = () => reduce.matches ? 0 : 700;
-const visited = countries.filter(c => c.visits.length);
 const mapRequested = new URLSearchParams(location.search).get('view') === 'map';
 const regionFor = place => countries.find(c => c.code === place.country.code);
 const areaCount = n => t(`${n}곳`, `${n} ${n === 1 ? 'area' : 'areas'}`);
@@ -274,7 +274,10 @@ find('locate').onclick = () => {
   if (base !== 'map') changeView('map');
   focus([showing.place], { shots: showing.place.precise ? [showing] : null });
 };
-find('credits').onclick = () => find('about').showModal();
+find('credits').onclick = () => {
+  find('about').showModal();
+  find('about').scrollTop = 0;
+};
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.addEventListener('click', event => {
@@ -507,16 +510,28 @@ document.addEventListener('keydown', event => {
   }
 });
 
+// Show attribution on each basemap change, keeping full credits in the info dialog.
+let creditTimer;
 function credits() {
   const sources = find('sources');
+  const mode = !find('grid').hidden ? 'grid' :
+    base === 'satellite' && map?.getZoom() >= 3.5 ? 'sentinel' : base;
+  if (sources.dataset.mode === mode) return;
+  sources.dataset.mode = mode;
+  clearTimeout(creditTimer);
   sources.replaceChildren();
-  if (!find('grid').hidden) return;
+  if (mode === 'grid') return;
+  const collapse = () => {
+    if (sources.matches(':focus-within, :hover')) creditTimer = setTimeout(collapse, 1000);
+    else sources.replaceChildren();
+  };
+  creditTimer = setTimeout(collapse, 6000);
   const attribution = base === 'satellite'
     ? [['NASA Blue Marble', 'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/']]
     : [['Natural Earth', 'https://www.naturalearthdata.com/'], ['geoBoundaries', new URL('boundaries.txt', import.meta.url).href],
        ['OpenFreeMap', 'https://openfreemap.org/'],
        ['© OpenMapTiles', 'https://openmaptiles.org/'], ['© OpenStreetMap', 'https://www.openstreetmap.org/copyright']];
-  if (base === 'satellite' && map?.getZoom() >= 3.5) {
+  if (mode === 'sentinel') {
     attribution.push(['Sentinel-2 cloudless © EOX', 'https://maps.eox.at/'], ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/']);
   }
   for (const [name, url] of attribution) {
@@ -589,12 +604,19 @@ function limitZoom() {
 }
 
 function zoomControls() {
-  find('zoom-out').disabled = map.getZoom() <= minimumZoom() + .001;
-  find('zoom-in').disabled = map.getZoom() >= map.getMaxZoom() - .001;
+  const z = map.getZoom();
+  const out = find('zoom-out'), into = find('zoom-in');
+  const atMin = z <= minimumZoom() + .001, atMax = z >= map.getMaxZoom() - .001;
+  if (out.disabled !== atMin) out.disabled = atMin;
+  if (into.disabled !== atMax) into.disabled = atMax;
   const legend = find('legend');
-  legend.hidden = !find('grid').hidden || base !== 'map';
-  const label = map.getZoom() <= 3.25 ? t(`다녀온 ${visited.length}개국`, `${visited.length} countries visited`)
-    : map.getZoom() < 5.75 ? t('다녀온 곳', 'Places visited') : t('방문한 주·도시', 'States & cities visited');
+  const hide = !find('grid').hidden || base !== 'map' || z >= fadeEnd;
+  if (legend.hidden !== hide) legend.hidden = hide;
+  if (hide) return;
+  const label = z <= 3.25 ? t(`다녀온 ${highlightedCountries.length}개국`, `${highlightedCountries.length} countries visited`)
+    : z < 5.75 ? t('다녀온 곳', 'Places visited')
+    : z < 8 ? t('방문한 주·도시', 'States & cities visited')
+    : t('방문한 시·군·구', 'Cities, counties & districts');
   if (legend.textContent !== label) legend.textContent = label;
 }
 
@@ -607,6 +629,16 @@ function cityAlbum(id) {
 
 function followAddress() {
   const [key, filter] = location.hash.slice(1).split('/');
+  if (key === 'area') {
+    const area = mapAreas.find(item => item.id === filter);
+    if (area) {
+      if (base !== 'map' || !find('grid').hidden) changeView('map');
+      closePanel();
+      map.jumpTo({ center: area.center, zoom: area.iso === 'US' ? 5 : 10 });
+      address('area/' + area.id);
+    }
+    return;
+  }
   if (key === 'album') return cityAlbum(filter);
   review?.setFilter(filter);
   if (scopes.has(key)) return selectScope(hasCollection ? key : 'grid');
@@ -673,6 +705,9 @@ function start() {
     map = new maplibregl.Map({
       container: 'map', style: globeStyle(), ...home(), minZoom: globeZoom(.44, .394), maxZoom: 20, maxPitch: 0,
       dragRotate: false, touchPitch: false, attributionControl: false, renderWorldCopies: false,
+      // Keep text and photo overlays at native CSS resolution. Bound the
+      // WebGL surface on high-density phones and desktop Retina displays.
+      pixelRatio: Math.min(devicePixelRatio, innerWidth <= 760 || innerHeight <= 540 ? 2 : 1.5),
       maplibreLogo: false, refreshExpiredTiles: false
     });
   } catch {
@@ -686,11 +721,22 @@ function start() {
     ready = true;
     if (!map.isMoving()) map.jumpTo(home());
     if (base === 'map') setBasemap(map, base);
-    highlight = photoPins(map, find('pins'), (group, shots) => focus(group, { shots }));
+    // Let MapLibre handle trackpad wheels and touch pinches over photos, too.
+    const canvas = map.getCanvasContainer();
+    const pins = find('pins');
+    canvas.append(pins);
+    // Opening a group can replace its button before the map sees the click.
+    pins.addEventListener('click', event => event.stopPropagation());
+    handleSafariPinch(canvas);
+    highlight = photoPins(map, pins, (group, shots) => focus(group, { shots }));
+    installLocations(map);
     if (pending) focus(pending.group, pending.options);
     else followAddress();
     pending = null;
-    if (mapRequested && find('grid').hidden) changeView('map');
+    if (mapRequested && find('grid').hidden) {
+      for (const el of modes) el.setAttribute('aria-pressed', String(el.dataset.view === base));
+      limitZoom();
+    }
     zoomControls();
     credits();
   });
@@ -720,4 +766,123 @@ function start() {
   };
   credits();
 }
+// macOS Safari sends gesture events instead of Chromium's ctrl-wheel.
+function handleSafariPinch(canvas) {
+  let start;
+  const options = { passive: false };
+  canvas.addEventListener('gesturestart', event => {
+    event.preventDefault();
+    if (navigator.maxTouchPoints > 0) return; // MapLibre already handles touch screens.
+    const rect = map.getCanvas().getBoundingClientRect();
+    start = { zoom: map.getZoom(), around: map.unproject([event.clientX - rect.left, event.clientY - rect.top]) };
+  }, options);
+  canvas.addEventListener('gesturechange', event => {
+    event.preventDefault();
+    if (!start || !(event.scale > 0)) return;
+    map.easeTo({ zoom: start.zoom + Math.log2(event.scale), around: start.around, duration: 0 });
+  }, options);
+  canvas.addEventListener('gestureend', event => {
+    event.preventDefault();
+    start = null;
+  }, options);
+}
+
+function installLocations(map) {
+  // No location dots are visible on the globe. Prepare them shortly before
+  // the layer appears, or when the user opens the map information panel.
+  const info = find('credits');
+  function load() {
+    map.off('zoom', near);
+    info.removeEventListener('click', load);
+    loadLocations(map);
+  }
+  function near() { if (map.getZoom() >= 5) load(); }
+  map.on('zoom', near);
+  info.addEventListener('click', load);
+  near();
+}
+
+async function loadLocations(map) {
+  // The position-only dataset is optional and separate from the photo catalog.
+  let data;
+  try {
+    const response = await fetch(new URL('locations.json', import.meta.url));
+    if (!response.ok) return;
+    data = await response.json();
+    if (data.geometry?.type !== 'MultiPoint' || !data.geometry.coordinates.length) return;
+  } catch {
+    return;
+  }
+  // Clustering needs individual points. Keep the smaller MultiPoint on disk.
+  const features = data.geometry.coordinates.map(coordinates => ({
+    type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates }
+  }));
+  const splitZoom = 17;
+  map.addSource('locations', {
+    type: 'geojson', data: { type: 'FeatureCollection', features }, maxzoom: 19,
+    cluster: true, clusterRadius: 14, clusterMaxZoom: splitZoom - 1
+  });
+
+  // Echo the photo frames. A solid dot is one location, a ring expands.
+  const zoom = (...stops) => ['interpolate', ['linear'], ['zoom'], ...stops];
+  const cluster = ['has', 'point_count'];
+  const radius = ['interpolate', ['linear'], ['get', 'point_count'], 2, 3.7, 8, 4.5, 30, 5.8, 100, 7.4];
+  const size = single => ['case', cluster, radius, single];
+  const opacity = zoom(6, 0, 7, .92, 9, 1);
+  const circle = { type: 'circle', source: 'locations', minzoom: 6 };
+  const ivory = '#fffcf0', ink = '#18262f';
+  map.addLayer({ ...circle, id: 'location-shadow', filter: cluster, paint: {
+    'circle-radius': ['+', radius, 3.6], 'circle-color': '#07131f',
+    'circle-opacity': zoom(6, 0, 7, .75), 'circle-blur': .29
+  } });
+  map.addLayer({ ...circle, id: 'location-dots', paint: {
+    'circle-radius': zoom(6, size(2.5), 11, size(3.4), splitZoom, size(4.1)),
+    'circle-color': ['case', cluster, ink, ivory],
+    'circle-stroke-color': ['case', cluster, ivory, ink],
+    'circle-stroke-width': ['case', cluster, 2.1, 1.3],
+    'circle-opacity': opacity, 'circle-stroke-opacity': opacity
+  } });
+
+  const label = t('사진 없는 촬영지 표시', 'Show locations without photos');
+  const toggle = button(label, '', () => {
+    const show = toggle.getAttribute('aria-pressed') !== 'true';
+    for (const id of ['location-dots', 'location-shadow']) {
+      map.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none');
+    }
+    toggle.setAttribute('aria-pressed', String(show));
+    map.getCanvas().style.cursor = '';
+  });
+  toggle.id = 'toggle-locations';
+  toggle.setAttribute('aria-pressed', 'true');
+  find('library-info').append(toggle, make('p', t(
+    '제주와 해외에서 사진을 공개하지 않은 촬영지입니다. 작은 점은 한 위치, 테두리가 있는 원은 여러 위치를 뜻합니다. 원을 누르면 확대됩니다. 사진 수에는 포함되지 않습니다.',
+    'Dots mark locations without public photos in Jeju and abroad. Each solid dot marks one location. Select a ring to zoom into a group. These locations do not count as photos.')));
+
+  // Use the nearest centre within a touch-friendly target. A tap on a
+  // single location should not zoom into a different cluster beside it.
+  map.on('click', async ({ point }) => {
+    const z = map.getZoom();
+    if (toggle.getAttribute('aria-pressed') === 'false' || z <= 6 || z >= splitZoom) return;
+    const pad = matchMedia('(pointer: coarse)').matches ? 18 : 11;
+    const candidates = map.queryRenderedFeatures([
+      [point.x - pad, point.y - pad], [point.x + pad, point.y + pad]
+    ], { layers: ['location-dots'] });
+    let closest, best = pad;
+    for (const feature of candidates) {
+      const distance = point.dist(map.project(feature.geometry.coordinates));
+      if (distance <= best) {
+        closest = feature;
+        best = distance;
+      }
+    }
+    if (!closest?.properties.cluster) return;
+    const next = await map.getSource('locations').getClusterExpansionZoom(closest.properties.cluster_id);
+    if (map.getZoom() === z && next > z && !map.isMoving()) {
+      map.easeTo({ center: closest.geometry.coordinates, zoom: next, duration: duration() });
+    }
+  });
+  map.on('mouseenter', 'location-shadow', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', 'location-shadow', () => { map.getCanvas().style.cursor = ''; });
+}
+
 start();

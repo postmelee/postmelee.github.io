@@ -72,10 +72,7 @@
     </div>
   </header>
   <footer class="map-foot">
-    <div class="foot-row">
-      <button id="credits" class="glass"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg><span id="tally">Map information</span><span id="legend" hidden></span></button>
-      <a class="glass language" href="../" hreflang="ko" lang="ko">한국어</a>
-    </div>
+    <button id="credits" class="glass icon" aria-haspopup="dialog" aria-controls="about" aria-label="Map information and credits" title="Map information and credits"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg></button>
     <div id="sources"></div>
   </footer>
   <div class="sr-only" id="announce" role="status"></div>
@@ -84,6 +81,10 @@
 <dialog class="glass" id="about" aria-labelledby="about-title">
   <button type="button" class="icon close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   <h2 id="about-title">Photo map</h2>
+  <div class="map-summary">
+    <span id="tally"></span><span id="legend" hidden></span>
+    <a class="language" href="../" hreflang="ko" lang="ko">한국어</a>
+  </div>
   <div id="public-info">
   <p>Photos and videos with location data are grouped by city and region as of <time datetime="2026-12-29">December 29, 2026</time>. Pin counts refer to the library. The grid shows the featured photos.</p>
   <p>Pins mark approximate city and regional centres. Places photographed in transit are included, so the map differs from the travel journal.</p>
@@ -92,7 +93,7 @@
     <p>This Mac’s preview includes geotagged photos and video stills as of <time datetime="2026-12-29">December 29, 2026</time>.</p>
     <p>Zoom in on Jeju Island or abroad to see individual capture locations. Elsewhere in South Korea photos are grouped at city or county centres. The map includes places passed through in transit.</p>
   </div>
-  <p>Teal marks destinations listed as visited in the travel archive. Zoom in to see visited US states and individual cities or municipalities elsewhere.</p>
+  <p>Teal marks places recorded on this map. Zoom in from US states to counties, or from Tokyo and Paris to individual wards and arrondissements. Other areas retain their local boundaries. Highlights fade out at street level. Stops along the way may not appear in the travel archive.</p>
   <p>Drag or use the arrow keys to move. Pinch or use + and − to zoom. The globe button restores the starting view.</p>
   <h3>Maps and place names</h3>
   <p><a href="https://maplibre.org/">MapLibre GL JS</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.geonames.org/">GeoNames</a> · <a href="https://github.com/KnellBalm/kr-admin-geojson">Korean municipal boundaries via V-World and data.go.kr</a></p>

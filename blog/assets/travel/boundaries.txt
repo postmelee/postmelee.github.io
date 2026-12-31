@@ -2,6 +2,8 @@
 Natural Earth, 1:110m countries (public domain)
 https://www.naturalearthdata.com/
 land.geojson separates French Guiana from metropolitan France and adds Jeju Island from KOR2.
+Singapore uses Natural Earth 1:50m countries (public domain).
+https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson
 
 Administrative boundaries via geoBoundaries gbOpen
 https://www.geoboundaries.org/
@@ -81,3 +83,47 @@ https://data.humdata.org/dataset/viet-nam-administrative-boundaries-polygon-poly
 https://data.humdata.org/dataset/viet-nam-administrative-boundaries-polygon-polyline
 https://creativecommons.org/licenses/by/3.0/igo/
 
+
+Additional geoBoundaries gbOpen extracts for the independent map layer.
+Administrative boundaries selected, simplified and rounded.
+
+ESP3new · ESP-ADM3-59220072 · 2024
+Francisco J. Goerlich and Pedro Pérez Vázquez, Base de datos histórica de contornos municipales de España, LAU2boundaries4Spain, version 2, published 5 May 2025., Instituto Geográfico Nacional (IGN), Base de Datos de Líneas Límite; geometry from a 6 March 2025 download dated 27 November 2024. Obra derivada de BDLJE CC-BY 4.0 ign.es.
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://zenodo.org/records/15345101
+https://doi.org/10.5281/zenodo.15345101
+JPN2new · JPN-ADM2-88050859 · 2020
+Statistics Bureau of Japan, 2020 Population Census Small Area Boundaries, all 47 prefecture Shapefile downloads in JGD2000 via the Portal Site of Official Statistics of Japan (e-Stat). Adapted from the 2020 Population Census Small Area Boundaries, Ministry of Internal Affairs and Communications. 出典：「令和2年国勢調査 小地域（町丁・字等別）境界データ」（政府統計の総合窓口 e-Stat）を加工して作成。
+Creative Commons Attribution 4.0 (CC BY 4.0)
+https://www.e-stat.go.jp/en/terms-of-use
+https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=01&coordSys=1&format=shape&downloadType=5
+VNM2new · VNM-ADM2-6015110 · 2025
+https://github.com/thanglequoc/vietnamese-provinces-database
+MIT
+https://github.com/ThangLeQuoc/vietnamese-provinces-database?tab=MIT-1-ov-file
+https://github.com/thanglequoc/vietnamese-provinces-database/tree/master/json/geojson
+IND2new · IND-ADM2-76128533 · 2021
+Pathways Data Pvt. Ltd., lgdirectory.gov.in
+Open Data Commons Open Database License 1.0
+https://geonode.pathwaysdata.com/layers/geonode:IND_ADM2/metadata_detail
+https://geonode.pathwaysdata.com/layers/geonode:IND_ADM2
+ETH2new · ETH-ADM2-57463737 · 2016
+Open Africa, Code for Ethiopia
+Open Data Commons Open Database License 1.0
+https://africaopendata.org/dataset/ethiopia-shapefiles
+https://africaopendata.org/dataset/ethiopia-shapefiles
+SGP1new · SGP-ADM1-7392331 · 2025
+Singapore Urban Redevelopment Authority (URA), Master Plan 2025 Region Boundary (No Sea), updated 29 December 2025.
+Singapore Open Data License Version 1.0
+https://developers.data.gov.sg/open-data-licence
+https://data.gov.sg/datasets/d_4ce0038f7ac689652350bb91b7fb92ed/view
+
+Subdivisions at closer zooms, simplified for display
+USACounty · US county polygons, FIPS codes, via Plotly datasets
+https://github.com/plotly/datasets/blob/master/geojson-counties-fips.json
+Tokyo special wards · JPN2new (source and attribution above)
+Paris · Ville de Paris, Arrondissements · ODbL 1.0
+https://opendata.paris.fr/explore/dataset/arrondissements/
+https://opendatacommons.org/licenses/odbl/1-0/
+The adapted Paris arrondissement boundaries are available under the same
+licence in visited.geojson, features with source "Paris".

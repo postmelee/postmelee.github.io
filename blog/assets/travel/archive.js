@@ -42,7 +42,8 @@ for (const country of visited) {
   const thumb = node('img', '', 'recipe-thumb');
   function renderCover() {
     const shot = country.coverShot;
-    image.src = thumb.src = shot?.photo.thumb ?? new URL(`${code}.svg`, import.meta.url);
+    image.hidden = thumb.hidden = !shot && !['MX','TH','VN'].includes(code);
+    if (!image.hidden) image.src = thumb.src = shot?.photo.thumb ?? new URL(`${code}.svg`, import.meta.url);
     location.textContent = shot?.place.name ?? t(`${visits.length}곳`, `${visits.length} places`);
     const lead = visits.includes(shot?.place) ? shot.place : visits[0];
     const rest = visits.length - 1;
