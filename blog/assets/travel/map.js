@@ -161,7 +161,10 @@ function details(group, shots, restore) {
       detail.append(thumbnail(list[0], hasCollection ? list : gallery));
     } else {
       const strip = make('div', '', 'photo-strip');
-      for (const shot of list.slice(0, 12)) strip.append(thumbnail(shot, list));
+      const lead = list.find(shot => shot.featured);
+      if (lead) detail.append(thumbnail(lead, list));
+      const previews = lead ? list.filter(shot => shot !== lead) : list;
+      for (const shot of previews.slice(0, 12)) strip.append(thumbnail(shot, list));
       detail.append(strip);
       paragraph(button(t(`사진 ${number(list.length)}장 모두 보기 →`, `View all ${number(list.length)} photos →`),
         'underlined all-photos', () => openAlbum(place, list)));

@@ -182,6 +182,10 @@ export function photoPins(map, container, openGroup) {
           }
           const shots = parts.some(p => p.shots)
             ? parts.flatMap(p => p.shots ?? p.places.flatMap(place => place.shots)) : null;
+          if (shots && pin.group.cover?.featured) {
+            const index = shots.indexOf(pin.group.cover);
+            if (index > 0) shots.unshift(...shots.splice(index, 1));
+          }
           openGroup(locations, shots?.length < total(locations) ? shots : null);
         };
         container.append(pin);
@@ -190,6 +194,12 @@ export function photoPins(map, container, openGroup) {
       const prev = pin.group;
       group.countries = far;
       group.locations = group.parts.length === 1 ? group.places : [...new Set(group.parts.flatMap(p => p.places))];
+      // A merged city pin can span several bins. Keep its chosen cover
+      // visible only while that photo belongs to this group.
+      if (group.locations.length === 1 && !group.current) {
+        const cover = group.locations[0].cover;
+        if (cover?.featured && group.parts.some(part => part.shots?.includes(cover))) group.cover = cover;
+      }
       const changed = !prev || group.count !== prev.count || group.compact !== prev.compact ||
         group.locations.length !== prev.locations.length || group.locations.some((place, i) => prev.locations[i] !== place);
       if (changed) {

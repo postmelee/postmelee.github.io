@@ -41,6 +41,7 @@ for (const place of places) {
     place.shots.push({ place, index: i, coords: row?.points?.[i] ?? place.coords, photo });
   }
   place.cover = place.shots[row?.cover ?? 0];
+  if (row?.featureCover && place.cover) place.cover.featured = true;
   place.photo = place.cover?.photo;
   // At city scale the pin leads to a real photo. Close up, each item uses its
   // own coordinates. City-only items always share their public town centre.
