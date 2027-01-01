@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A bundler-free 3D photo globe on GitHub Pages, with progressive satellite tiles, zoom-aware boundaries, and location privacy.">
+<meta name="color-scheme" content="light dark">
+<title>Building a Static 3D Globe for My Travel Photos · Taegyu Lee</title>
+<link rel="icon" href="../../../favicon.ico?v=round" sizes="16x16 32x32 48x48 64x64">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=round">
+<link rel="alternate" href="../../../feed.xml" type="application/rss+xml" title="Taegyu Lee">
+<link rel="alternate" href="../../../feed.json" type="application/feed+json" title="Taegyu Lee">
+<link rel="stylesheet" href="../../../assets/site.css?v=20270101">
+<link rel="alternate" hreflang="ko" href="../">
+<script src="../../../assets/theme.js?v=20270101"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b035e107-898c-4a8d-8e72-d9128b92aacf" data-domains="postmelee.github.io"></script>
+<link rel="canonical" href="https://postmelee.github.io/blog/writing/travel-photo-map/en/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taegyu Lee">
+<meta property="og:title" content="Building a Static 3D Globe for My Travel Photos · Taegyu Lee">
+<meta property="og:description" content="A bundler-free 3D photo globe on GitHub Pages, with progressive satellite tiles, zoom-aware boundaries, and location privacy.">
+<meta property="og:url" content="https://postmelee.github.io/blog/writing/travel-photo-map/en/">
+<meta property="og:image" content="https://postmelee.github.io/blog/assets/travel-photo-map/globe-en.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building a Static 3D Globe for My Travel Photos · Taegyu Lee">
+<meta name="twitter:description" content="A bundler-free 3D photo globe on GitHub Pages, with progressive satellite tiles, zoom-aware boundaries, and location privacy.">
+<meta name="twitter:image" content="https://postmelee.github.io/blog/assets/travel-photo-map/globe-en.jpg">
+</head><body class="post-layout">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-head" aria-label="Main"><span class="brand"><a class="plain" href="../../../en/">Taegyu Lee</a></span><span class="site-nav-links"><a class="muted plain " href="../../../about/en/">About</a> <a class="muted plain nav-now" href="../../../now/en/">Now</a></span><button class="theme" type="button" role="switch" data-theme-control aria-label="Dark mode" aria-checked="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="moon" fill="currentColor"><path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z"/></svg></button></nav>
+<main id="main"><div class="page-heading"><h1>Building a Static 3D Globe for My Travel Photos</h1><p class="post-deck">A bundler-free 3D photo globe on GitHub Pages, with progressive satellite tiles, zoom-aware boundaries, and location privacy.</p><div class="meta"><time datetime="2027-01-02">January 2, 2027</time></div></div>
+<article class="post-article">
+<h2 id="getting-my-photos-out-of-my-camera-roll">Getting my photos out of my camera roll</h2>
+
+<p>Every phone camera roll already comes with a map view. Pinch in far enough and it will show you the exact street corner or beach where you stood three summers ago. For looking back on your own, it works fine.</p>
+
+<p>What bothered me was how disconnected those photos stayed from my writing. Even after I wrote about walking the <a href="../../camino/en/">Camino de Santiago</a> or <a href="../../hello-2027/en/">the years that brought me back to software</a>, thousands of photos from those trips remained locked inside one device’s library. Uploading everything to a third-party cloud album or proprietary map embed didn’t feel much better. Sooner or later, pricing tiers change, API quotas trip, or links stop working.</p>
+
+<p>I wanted a photo map that lived directly inside my static blog on GitHub Pages, with no backend server, no database, and no build step (<a href="../../../travel/map/en/">/blog/travel/map/en/</a>). While reading an essay, clicking the <code>3D globe</code> badge on a photo should take you straight to that spot on Earth, whether <a href="../../../travel/map/en/#photo/fisterra/0">the Km 0,000 stone marker at Cape Finisterre</a> or <a href="../../../travel/map/en/#photo/death-valley/14">a desert highway in Death Valley</a>. Clicking the Santiago pin on the globe should lead right back to the Camino post.</p>
+
+<p>The entire app is five plain ES modules (<code>map.js</code>, <code>pins.js</code>, <code>map-style.js</code>, <code>collection.js</code>, <code>places.js</code>) running directly in the browser on top of <a href="https://maplibre.org/">MapLibre GL JS</a> and its <code>globe</code> projection. Because nothing depends on a commercial map API key or a credit card on file, a sudden spike in traffic won’t hit a quota wall or run up a bill, and leaving the repository untouched for years won’t break a single view.</p>
+
+<figure class="article-video">
+  <div class="photo-card">
+    <video src="../../../assets/travel-photo-map/demo-en.mp4" controls playsinline preload="none" width="2160" height="1614" poster="../../../assets/travel-photo-map/demo-en-poster.jpg"></video>
+  </div>
+  <figcaption>Browsing the 3D travel globe in the browser, from Suwon, Jeju, the United States, and Mexico across the Camino de Santiago to Cape Finisterre and the photo grid.</figcaption>
+</figure>
+
+<h2 id="making-the-globe-appear-before-any-tile-server-responds">Making the globe appear before any tile server responds</h2>
+
+<p>When you open a 3D globe, you shouldn’t have to stare at a dark screen waiting for dozens of map tiles to trickle in.</p>
+
+<p>To avoid that, the default Satellite mode splits its basemap in two. At macro globe zoom, it makes no external tile requests at all. Instead, it wraps a single local 1.7 MB <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">NASA Blue Marble</a> image (<code>earth.jpg</code>, <code>maxzoom: 0</code>) shipped alongside the page, so the Earth appears right away. Only once you zoom past <code>z &gt;= 3.5</code> does it layer in 10-meter <a href="https://cloudless.eox.at/">EOX Sentinel-2 cloudless</a> satellite tiles.</p>
+
+<p>Vector street tiles (<a href="https://openfreemap.org/">OpenFreeMap</a>) and the GeoJSON boundary files (<code>land.geojson</code>, <code>visited.geojson</code>) aren’t registered until the first time you click <code>Map</code> (<code>setBasemap</code>). Someone who only spins the satellite globe never downloads the vector stylesheet or polygon data.</p>
+
+<h2 id="administrative-boundaries-that-change-with-zoom">Administrative boundaries that change with zoom</h2>
+
+<p>Highlighting visited places sounds straightforward until you try it across every zoom scale. Coloring whole countries makes a road trip through three US states look as if you’ve been everywhere from Maine to Alaska. Leaving solid polygons turned on when you zoom into a neighborhood drowns out the streets and buildings underneath.</p>
+
+<p>In Map mode, the <code>315</code> polygons in <code>visited.geojson</code> subdivide across administrative levels as you zoom in, then fade out at street scale:</p>
+
+<ul>
+  <li>At globe scale, visited countries highlight in teal. Starting at <code>z 3.25</code>, the United States narrows to the three states I actually drove through (California, New Mexico, and Texas), while other countries switch to city and municipal boundaries around <code>z 4.75</code>.</li>
+  <li>Zooming further into the US (<code>z 6 → 8</code>) fades out the state fills so only the <code>24</code> visited counties remain. Over Tokyo and Paris (<code>z 8 → 9.5</code>), the city-wide fill gives way to the specific special wards and arrondissements I walked through.</li>
+  <li>Between <code>z 12</code> and <code>z 15</code> (<code>fadeEnd</code>), fill and outline opacity drop to <code>0</code> so road labels and building footprints stay easy to read.</li>
+</ul>
+
+<div class="media-pair">
+  <figure>
+    <div class="photo-card">
+      <a class="photo-zoom" href="../../../assets/travel-photo-map/camino-en.jpg" data-globe="../../../travel/map/en/?view=map#ES" aria-label="Enlarge photo: Northern Spain in Map mode showing visited Camino municipalities and clustered capture dots">
+        <img src="../../../assets/travel-photo-map/camino-en.jpg" width="2400" height="1600" alt="Northern Spain in Map mode where teal visited municipalities, photo pins, and clustered ink dots trace the Camino de Santiago" loading="lazy">
+      </a>
+      <a class="globe-overlay" href="../../../travel/map/en/?view=map#ES" aria-label="Open the Camino de Santiago trail in northern Spain on the 3D globe">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.3" ry="9.4"/><path d="M3 12h18M4.5 6.5q7.5 3 15 0M4.5 17.5q7.5-3 15 0"/></svg><span>3D globe</span>
+      </a>
+    </div>
+    <figcaption>Zooming into northern Spain reveals municipalities and capture clusters along the Camino de Santiago.</figcaption>
+  </figure>
+  <figure>
+    <div class="photo-card">
+      <a class="photo-zoom" href="../../../assets/travel-photo-map/paris-wards-en.jpg" data-globe="../../../travel/map/en/?view=map#paris" aria-label="Enlarge photo: Paris subdivided into visited arrondissements in teal alongside photo pins">
+        <img src="../../../assets/travel-photo-map/paris-wards-en.jpg" width="2400" height="1600" alt="Paris zoomed in to show individual visited arrondissements highlighted in teal with photo pins along the Seine" loading="lazy">
+      </a>
+      <a class="globe-overlay" href="../../../travel/map/en/?view=map#paris" aria-label="Open Paris arrondissement highlights on the 3D globe">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.3" ry="9.4"/><path d="M3 12h18M4.5 6.5q7.5 3 15 0M4.5 17.5q7.5-3 15 0"/></svg><span>3D globe</span>
+      </a>
+    </div>
+    <figcaption>Over Paris and Tokyo, city-wide highlights subdivide into individual arrondissements and wards.</figcaption>
+  </figure>
+</div>
+
+<p>Preparing those boundary files turned up a few surprises in the raw data.</p>
+
+<p>When I first used <a href="https://www.naturalearthdata.com/">Natural Earth</a> <code>1:110m</code> country polygons for the globe view, <strong>French Guiana in South America lit up in teal</strong> just because I had visited Paris and Saint-Jean-Pied-de-Port. In that dataset, metropolitan France and French Guiana share a single <code>FRA</code> multipolygon. At the same <code>1:110m</code> scale, <strong>Singapore didn’t appear at all, and Jeju Island was missing from South Korea’s coastline.</strong></p>
+
+<p>I ended up preprocessing <code>land.geojson</code> to separate French Guiana from metropolitan France, pulling Singapore in from Natural Earth’s finer <code>1:50m</code> dataset, and adding Jeju Island from Korean municipal boundary data (<code>KOR2</code>). Full dataset sources and licenses are listed in <a href="../../../assets/travel/boundaries.txt"><code>boundaries.txt</code></a>.</p>
+
+<h2 id="keeping-dom-photo-pins-fast-on-a-3d-globe">Keeping DOM photo pins fast on a 3D globe</h2>
+
+<p>Rather than drawing photo thumbnails inside WebGL symbol layers, each pin on the globe is a real HTML <code>&lt;button class="pin"&gt;</code>. That lets me use native keyboard navigation, screen-reader labels, and CSS backdrop blur and hover transitions. The trade-off is that re-projecting and collision-testing <code>1,477</code> items on every pan frame would quickly drop frames.</p>
+
+<p>To keep panning smooth, <code>pins.js</code> trims the work in stages.</p>
+
+<p>Nearby photos are binned on a Web Mercator grid (<code>512 * 2^level / 36</code>) only when the integer zoom level changes, rather than on every move event. Keeping the five most recent zoom levels in a <code>Map</code> means reversing a trackpad pinch-zoom doesn’t recompute bins. From <code>z &gt;= 7</code> upward, buckets outside the current viewport bounds are skipped before projection, and pins on the far side of the 3D Earth are culled via <code>map.transform.isLocationOccluded(coords)</code>.</p>
+
+<p>When country pins nearly touch at macro zoom, <code>placeCountry</code> nudges the card body left, right (up to <code>12px</code>), or below (<code>.below</code>) while keeping the triangular pointer tip (<code>--tail</code>) anchored over the coordinate. Any remaining overlaps merge into a summed cluster, and per-frame movement updates only <code>pin.style.translate</code> so sibling elements don’t reflow.</p>
+
+<p>Because macOS Safari sends <code>gesturestart</code> and <code>gesturechange</code> events for two-finger trackpad pinches instead of Chromium’s <code>ctrl + wheel</code>, I also added a small <code>handleSafariPinch</code> handler anchored via <code>map.unproject</code> under the cursor.</p>
+
+<h2 id="between-recording-detail-and-protecting-privacy">Between recording detail and protecting privacy</h2>
+
+<p>Publishing raw EXIF GPS coordinates from a personal photo library has an obvious problem: it maps your home neighborhood right alongside your trips.</p>
+
+<p>So I split coordinate precision by region. Across Jeju Island and abroad (<code>107</code> areas, <code>1,409</code> photos), zooming in splits clusters all the way down to individual capture spots along trails, coastlines, and streets. Across mainland South Korea, cities and counties group strictly at a municipal center with a single representative photo, with rare exceptions like <a href="../../../travel/map/en/#photo/aict/0">the Suwon startup workspace</a> mentioned in my <a href="../../hello-2027/en/">2027 introduction post</a>.</p>
+
+<p>Alongside those public photos sat another <code>9,830</code> geotagged capture spots in Jeju and abroad where I chose not to publish the photo itself, usually because friends were in the frame, yet still wanted to keep the trace of having walked there. Storing 9,830 full GeoJSON <code>Feature</code> objects repeats a lot of JSON boilerplate, so on disk <code>locations.json</code> is stored as a single <code>MultiPoint</code> coordinate array (~250 KB).</p>
+
+<p>The map loads <code>locations.json</code> only once you zoom past <code>z &gt;= 5</code> or open the info dialog, expanding it client-side into a clustered MapLibre circle layer. A solid ivory dot marks one spot, while an ink-rimmed ring marks a cluster that zooms to <code>getClusterExpansionZoom</code> when clicked.</p>
+
+<p>Because of those points, I didn’t need to record or upload a separate GPX track for Spain. If you <a href="../../../travel/map/en/?view=map#ES">open northern Spain in Map view</a>, my 2022 walk from Saint-Jean-Pied-de-Port across the Camino Francés to Santiago, Muxía, and Fisterra shows up as a continuous line of photo pins and clustered dots.</p>
+
+<p>The local curation UI I use to pick covers and public photos from my Mac library (<code>review.js</code>, <code>library.json</code>) is also isolated from the public bundle. It is dynamically imported only when a loopback <code>127.0.0.1</code> preview server injects <code>&lt;meta name="travel-review"&gt;</code>, so the deployed static site knows nothing about my local disk paths.</p>
+
+<h2 id="when-the-globe-cannot-open-and-linking-from-essays">When the globe cannot open, and linking from essays</h2>
+
+<p>If WebGL is disabled or fails to initialize, <code>unavailable()</code> switches straight to a paginated 60-photo <strong>Grid</strong> view with a collapsible country and city index. The same Grid view is always available from the top toolbar, including a <code>Jeju &amp; abroad</code> filter for browsing like a regular photo album.</p>
+
+<p>Inside the native <code>&lt;dialog&gt;</code> photo viewer, pressing <code>Show on map →</code> closes the lightbox, switches to the street map, and zooms down to <code>z = 19</code> on that single photo. Because camera bounds apply to the tip of a pin while its 78 px photo frame extends above that tip, <code>focus()</code> adds asymmetric padding for the top toolbar and either the left desktop panel or the mobile bottom sheet so the northernmost photo isn’t clipped.</p>
+
+<p>And because the URL query and hash (<code>?view=map#ES</code>, <code>#jeju</code>, <code>#photo/fisterra/0</code>, <code>#album/paris</code>) restore the active basemap, region, album, or single photo, future travel posts on this blog can link straight to a specific place on the globe.</p>
+
+<hr>
+<p><a href="../../../travel/map/en/">Explore the 3D Travel Photo Globe</a> · <a href="https://github.com/postmelee/postmelee.github.io/tree/master/blog/assets/travel">Unminified source on GitHub</a> · <a href="../../../assets/travel/boundaries.txt">Boundary credits &amp; licenses</a></p>
+</article>
+<hr>
+<div class="wrap post-related" aria-label="Topics">
+  <a class="tag" href="../../../travel/en/">Travel</a>
+  <a class="tag" href="../../../topics/workflow/en/">Workflow</a>
+  <p class="eyebrow muted">More writing</p>
+  <ul>
+    <li><a href="../../../travel/map/en/">3D Travel Photo Globe</a></li>
+    <li><a href="../../hello-2027/en/">Hello, I’m Taegyu Lee</a></li>
+    <li><a href="../../camino/en/">Camino de Santiago</a></li>
+    <li><a href="../../iwill/en/">When I die, how will my words reach you?</a></li>
+    <li><a href="../../hyper-waterfall-from-chat-history-to-project-memory/">Hyper-Waterfall: From chat history to project memory</a></li>
+  </ul>
+<p class="small archive-return"><a class="muted" href="../../en/">All writing&nbsp;→</a></p></div>
+<section class="wrap post-comments" aria-label="Comments" data-giscus-term="writing/travel-photo-map"></section>
+</main>
+<footer class="site-foot">
+<div class="foot-inner">
+<p class="eyebrow"><a class="muted" href="../../../subscribe/en/">Receive my updates</a></p>
+<p>Follow by <a href="../../../feed.xml">RSS</a>, <a href="https://github.com/postmelee">GitHub</a>, <a href="https://www.linkedin.com/in/postmelee/">LinkedIn</a>, <a href="https://x.com/meleeisgloom2">X</a>, <a href="https://www.threads.com/@postmelee">Threads</a>, or see <a href="../../../subscribe/en/">other options</a>.</p></div><p class="foot-language small"><a href="../" hreflang="ko" lang="ko" rel="alternate">한국어</a></p><div class="foot-avatar"><a href="../../../about/en/" aria-label="About Taegyu Lee"><img src="../../../assets/teeth.webp" width="40" height="40" alt=""></a></div></footer>
+</body></html>
