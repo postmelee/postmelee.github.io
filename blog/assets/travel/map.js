@@ -299,7 +299,7 @@ viewer.addEventListener('touchend', event => {
 const normalize = value => value.toLowerCase().normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '').replace(/[\s·-]/g, '');
 const aliases = {
-  aict: ['차세대융합기술연구원', 'AICT', 'Gwanggyo', '광교'],
+  aict: ['이의동', '차세대융합기술연구원', 'AICT', 'Advanced Institute of Convergence Technology'],
   KR: ['한국'], US: ['USA', '미합중국'], 'nha-trang': ['나트랑'], kasukabe: ['카스카베'],
   seoul: ['서울특별시'], jeju: ['제주도', 'Jeju Island'], seogwipo: ['제주도', 'Jeju Island']
 };
