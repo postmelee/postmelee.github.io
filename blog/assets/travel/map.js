@@ -190,7 +190,8 @@ function details(group, shots, restore) {
   find('announce').textContent = label + ' · ' + amount;
   selectedId = place ? place.id : same && !child ? region.code : '';
   highlight(selectedId, shots?.[0] ?? null);
-  if (find('grid').hidden) address(selectedId);
+  const singleShot = place && shots?.length === 1 ? shots[0] : null;
+  if (find('grid').hidden) address(singleShot ? `photo/${place.id}/${singleShot.index}` : selectedId);
 }
 
 function focus(group, options = {}) {
@@ -633,7 +634,13 @@ function cityAlbum(id) {
 }
 
 function followAddress() {
-  const [key, filter] = location.hash.slice(1).split('/');
+  const [key, filter, photoIndex] = location.hash.slice(1).split('/');
+  if (key === 'photo') {
+    const targetPlace = places.find(item => item.id === filter);
+    const shot = targetPlace?.shots[Number(photoIndex)];
+    if (shot) focus([targetPlace], { shots: targetPlace.precise ? [shot] : null });
+    return;
+  }
   if (key === 'area') {
     const area = mapAreas.find(item => item.id === filter);
     if (area) {
@@ -659,7 +666,7 @@ function unavailable() {
   for (const el of modes) el.disabled = el.dataset.view !== 'grid';
   find('fallback').hidden = false;
   const [key, filter] = location.hash.slice(1).split('/');
-  if (key === 'album') return cityAlbum(filter);
+  if (key === 'album' || key === 'photo') return cityAlbum(filter);
   review?.setFilter(filter);
   const destination = countries.find(c => c.code === key) ?? places.find(p => p.id === key);
   if (hasCollection && scopes.has(key)) gridScope = key;

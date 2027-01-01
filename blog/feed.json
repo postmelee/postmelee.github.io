@@ -5,6 +5,19 @@
   "feed_url": "https://postmelee.github.io/blog/feed.json",
   "items": [
     {
+      "id": "https://postmelee.github.io/blog/writing/hello-2027/",
+      "url": "https://postmelee.github.io/blog/writing/hello-2027/",
+      "title": "안녕하세요, 이태규입니다",
+      "content_text": "스무 살의 창업과 텐트 여행, 산티아고 순례길을 거쳐 다시 소프트웨어로 돌아오기까지의 기록.",
+      "language": "ko",
+      "tags": [
+        "여행",
+        "순례",
+        "오픈소스"
+      ],
+      "date_published": "2027-01-01T11:00:00+00:00"
+    },
+    {
       "id": "https://postmelee.github.io/blog/writing/autorag-conference-2026/",
       "url": "https://postmelee.github.io/blog/writing/autorag-conference-2026/",
       "title": "AutoRAG Agent 오픈소스 컨퍼런스 2026 수상자 발표 후기",
