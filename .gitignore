@@ -32,6 +32,10 @@ travel-photos.noindex/
 /blog/assets/travel/coverage.json
 /blog/travel/**/coverage.json
 
+# Local agent authoring guides (keep out of public GitHub Pages)
+/AGENTS.md
+/blog/AGENTS.md
+
 # Jekyll generated files
 .jekyll-cache
 .jekyll-metadata

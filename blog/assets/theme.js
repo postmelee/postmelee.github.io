@@ -84,10 +84,23 @@ addEventListener('DOMContentLoaded', () => {
     if (event.key.toLowerCase() === 'd') control.click();
   });
 
-  // Auto-UTM share bar on post pages.
+  // Auto-UTM share bar, top language switch, and full-screen photo lightbox on post pages.
   const article = document.querySelector('body.post-layout article');
   if (article) {
     const ko = document.documentElement.lang === 'ko';
+    const meta = document.querySelector('.page-heading .meta');
+    const altLang = document.querySelector('.foot-language a[rel="alternate"]');
+    if (meta && altLang && !meta.querySelector('[data-meta-lang]')) {
+      const langLink = document.createElement('a');
+      langLink.href = altLang.getAttribute('href');
+      if (altLang.hasAttribute('hreflang')) langLink.hreflang = altLang.getAttribute('hreflang');
+      if (altLang.hasAttribute('lang')) langLink.lang = altLang.getAttribute('lang');
+      langLink.rel = 'alternate';
+      langLink.dataset.metaLang = '';
+      langLink.textContent = altLang.textContent.trim();
+      meta.append(' · ', langLink);
+    }
+
     const title = document.querySelector('.page-heading h1')?.textContent?.trim() || document.title;
     const origin = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
       ? 'https://postmelee.github.io'
@@ -167,6 +180,139 @@ addEventListener('DOMContentLoaded', () => {
     bar.appendChild(copyBtn);
     bar.appendChild(status);
     article.insertAdjacentElement('afterend', bar);
+
+    // Unified full-screen image viewer across all post articles.
+    const imgPattern = /\.(?:jpe?g|png|webp|avif|gif)(?:[?#].*)?$/i;
+    const zoomHintKo = /\s*(?:사진을\s*)?누르면\s*(?:크게|확대해서)\s*볼\s*수\s*있습니다\.?/g;
+    const zoomHintEn = /\s*Click(?:\s+(?:the\s+)?(?:image|photo|photos))?\s+to\s+(?:enlarge|view[^.]*)\.?/gi;
+    const items = [];
+    for (const thumb of article.querySelectorAll('img')) {
+      if (thumb.closest('[data-no-zoom]')) continue;
+      const link = thumb.closest('a');
+      let trigger = thumb;
+      let src = thumb.getAttribute('src') || '';
+      let globe = thumb.dataset.globe || '';
+      if (link) {
+        const href = link.getAttribute('href') || '';
+        if (!link.classList.contains('photo-zoom') && !imgPattern.test(href)) continue;
+        link.classList.add('photo-zoom');
+        trigger = link;
+        src = href;
+        globe = link.dataset.globe || globe;
+      } else {
+        thumb.classList.add('img-zoomable');
+        if (!thumb.hasAttribute('tabindex')) thumb.tabIndex = 0;
+        if (!thumb.hasAttribute('role')) thumb.setAttribute('role', 'button');
+      }
+      if (!src) continue;
+      const fig = thumb.closest('figure');
+      let cap = fig?.querySelector('figcaption')?.textContent?.replace(/\s+/g, ' ').trim() || '';
+      cap = cap.replace(zoomHintKo, '').replace(zoomHintEn, '').trim();
+      const rawAlt = (thumb.getAttribute('alt') || '').trim();
+      const cleanAlt = (rawAlt && rawAlt.toLowerCase() !== 'image' && !/^(?:스크린샷|screenshot)/i.test(rawAlt)) ? rawAlt : '';
+      items.push({ trigger, src, alt: cleanAlt || cap, caption: cap || cleanAlt, globe });
+    }
+
+    if (items.length && !document.getElementById('photo-viewer')) {
+      const dialog = document.createElement('dialog');
+      dialog.id = 'photo-viewer';
+      dialog.setAttribute('aria-labelledby', 'pv-caption');
+      dialog.innerHTML = `
+        <button type="button" class="pv-glass pv-icon" id="pv-close" aria-label="${ko ? '닫기' : 'Close'}">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+        <button type="button" class="pv-glass pv-icon" id="pv-prev" aria-label="${ko ? '이전 사진' : 'Previous photo'}">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <figure>
+          <img id="pv-image" alt="">
+          <figcaption>
+            <span id="pv-meta"><span id="pv-caption"></span><span id="pv-count"></span></span>
+            <a id="pv-globe" class="pv-glass" href="#" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.3" ry="9.4"/><path d="M3 12h18M4.5 6.5q7.5 3 15 0M4.5 17.5q7.5-3 15 0"/></svg><span>${ko ? '3D 지도에서 보기\u00a0→' : 'View on 3D globe\u00a0→'}</span>
+            </a>
+          </figcaption>
+        </figure>
+        <button type="button" class="pv-glass pv-icon" id="pv-next" aria-label="${ko ? '다음 사진' : 'Next photo'}">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg>
+        </button>`;
+      document.body.appendChild(dialog);
+
+      const img = dialog.querySelector('#pv-image');
+      const caption = dialog.querySelector('#pv-caption');
+      const count = dialog.querySelector('#pv-count');
+      const globe = dialog.querySelector('#pv-globe');
+      const closeBtn = dialog.querySelector('#pv-close');
+      const prevBtn = dialog.querySelector('#pv-prev');
+      const nextBtn = dialog.querySelector('#pv-next');
+      const single = items.length <= 1;
+      prevBtn.hidden = single;
+      nextBtn.hidden = single;
+      count.hidden = single;
+
+      let active = 0;
+      let opener = null;
+      const show = (index) => {
+        active = (index + items.length) % items.length;
+        const item = items[active];
+        img.src = item.src;
+        img.alt = item.alt;
+        caption.textContent = item.caption;
+        if (!single) count.textContent = `${active + 1} / ${items.length}`;
+        if (item.globe) {
+          globe.href = item.globe;
+          globe.hidden = false;
+        } else {
+          globe.hidden = true;
+        }
+      };
+
+      const openAt = (idx, trigger) => {
+        opener = trigger;
+        show(idx);
+        if (!dialog.open) dialog.showModal();
+      };
+
+      items.forEach((item, idx) => {
+        item.trigger.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          openAt(idx, item.trigger);
+        });
+        if (item.trigger.tagName === 'IMG') {
+          item.trigger.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              openAt(idx, item.trigger);
+            }
+          });
+        }
+      });
+
+      closeBtn.addEventListener('click', () => dialog.close());
+      prevBtn.addEventListener('click', () => show(active - 1));
+      nextBtn.addEventListener('click', () => show(active + 1));
+      dialog.addEventListener('close', () => { opener?.focus({ preventScroll: true }); });
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog || event.target === dialog.querySelector('figure')) dialog.close();
+      });
+      addEventListener('keydown', (event) => {
+        if (!dialog.open || single) return;
+        if (event.key === 'ArrowLeft') { event.preventDefault(); show(active - 1); }
+        else if (event.key === 'ArrowRight') { event.preventDefault(); show(active + 1); }
+      });
+      let touchStart = null;
+      dialog.addEventListener('touchstart', (event) => {
+        touchStart = event.touches.length === 1 ? event.touches[0] : null;
+      }, { passive: true });
+      dialog.addEventListener('touchend', (event) => {
+        if (!touchStart || single) return;
+        const dx = event.changedTouches[0].clientX - touchStart.clientX;
+        const dy = event.changedTouches[0].clientY - touchStart.clientY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(active + (dx < 0 ? 1 : -1));
+        touchStart = null;
+      }, { passive: true });
+    }
   }
 
   const copy = document.querySelector('[data-copy-feed]');

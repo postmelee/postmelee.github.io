@@ -18,6 +18,18 @@
       "date_published": "2027-01-01T11:00:00+00:00"
     },
     {
+      "id": "https://postmelee.github.io/blog/writing/taipei-2027-plan/",
+      "url": "https://postmelee.github.io/blog/writing/taipei-2027-plan/",
+      "title": "타이베이 로컬 여행 계획",
+      "content_text": "유명 관광지 동선 대신, 시간제한 없는 작업 카페와 활화산 온천, 현지인 노포를 중심으로 정리한 첫 대만 타이베이 여행 계획입니다.",
+      "language": "ko",
+      "tags": [
+        "여행",
+        "여행 계획"
+      ],
+      "date_published": "2027-01-01T00:00:00+00:00"
+    },
+    {
       "id": "https://postmelee.github.io/blog/writing/autorag-conference-2026/",
       "url": "https://postmelee.github.io/blog/writing/autorag-conference-2026/",
       "title": "AutoRAG Agent 오픈소스 컨퍼런스 2026 수상자 발표 후기",
@@ -41,6 +53,17 @@
       "date_published": "2026-12-14T00:00:00+00:00"
     },
     {
+      "id": "https://postmelee.github.io/blog/music/futsu-no-keionbu-songs/",
+      "url": "https://postmelee.github.io/blog/music/futsu-no-keionbu-songs/",
+      "title": "《평범한 경음부》 TV 애니메이션화 결정 & 화수별 등장곡 리스트",
+      "content_text": "만화 《평범한 경음부》 2027년 7월 TV 애니메이션화 결정 소식과 단행본 1권~13권(1화~128화) 화수별 등장곡·공식 유튜브 링크 정리.",
+      "language": "ko",
+      "tags": [
+        "음악"
+      ],
+      "date_published": "2026-12-13T00:00:00+00:00"
+    },
+    {
       "id": "https://postmelee.github.io/blog/writing/autorag-hackathon-grand-prize/",
       "url": "https://postmelee.github.io/blog/writing/autorag-hackathon-grand-prize/",
       "title": "Build with Qwen: AutoRAG Hackathon 오픈소스 기여 트랙 대상 수상 후기",
@@ -53,11 +76,11 @@
       "date_published": "2026-12-11T00:00:00+00:00"
     },
     {
-      "id": "https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/",
-      "url": "https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/",
-      "title": "Running Megabonk on an Apple Silicon Mac",
-      "content_text": "How one Windows game led me to build Pear, and where I want to take it next.",
-      "language": "en",
+      "id": "https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/ko/",
+      "url": "https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/ko/",
+      "title": "Apple Silicon Mac에서 Megabonk 실행하기",
+      "content_text": "한 Windows 게임에서 시작한 Pear, 그리고 앞으로 가고 싶은 방향.",
+      "language": "ko",
       "tags": [
         "Pear",
         "macOS"
@@ -89,27 +112,27 @@
       "date_published": "2026-07-13T00:00:00+00:00"
     },
     {
-      "id": "https://postmelee.github.io/blog/writing/hyper-waterfall-from-chat-history-to-project-memory/",
-      "url": "https://postmelee.github.io/blog/writing/hyper-waterfall-from-chat-history-to-project-memory/",
-      "title": "Hyper-Waterfall: From chat history to project memory",
-      "content_text": "AI coding agents do not just need better prompts. They need durable memory, approval boundaries, and a workflow that survives across sessions.",
-      "language": "en",
+      "id": "https://postmelee.github.io/blog/writing/hyper-waterfall-from-chat-history-to-project-memory/ko/",
+      "url": "https://postmelee.github.io/blog/writing/hyper-waterfall-from-chat-history-to-project-memory/ko/",
+      "title": "하이퍼-워터폴: 채팅 기록에서 프로젝트 메모리로",
+      "content_text": "AI 코딩 에이전트에게 필요한 것은 더 나은 프롬프트만이 아닙니다. 세션을 넘어 유지되는 프로젝트 메모리와 승인 경계가 필요합니다.",
+      "language": "ko",
       "tags": [
-        "Workflow",
-        "Open source"
+        "오픈소스",
+        "개발 방식"
       ],
-      "date_published": "2026-05-30T00:00:00+00:00"
+      "date_published": "2026-06-10T00:00:00+00:00"
     },
     {
-      "id": "https://postmelee.github.io/blog/writing/harness-engineering-is-like-parenting/",
-      "url": "https://postmelee.github.io/blog/writing/harness-engineering-is-like-parenting/",
-      "title": "Harness engineering is like parenting",
-      "content_text": "I spent 9.2B tokens on a $100 plan. Here’s what it taught me about AI coding agents.",
-      "language": "en",
+      "id": "https://postmelee.github.io/blog/writing/harness-engineering-is-like-parenting/ko/",
+      "url": "https://postmelee.github.io/blog/writing/harness-engineering-is-like-parenting/ko/",
+      "title": "하네스 엔지니어링은 육아와 닮았다",
+      "content_text": " 요금제로 92억 토큰을 사용하며 AI 코딩 에이전트에 대해 배운 점.",
+      "language": "ko",
       "tags": [
-        "Workflow"
+        "개발 방식"
       ],
-      "date_published": "2026-05-30T00:00:00+00:00"
+      "date_published": "2026-06-10T00:00:00+00:00"
     },
     {
       "id": "https://postmelee.github.io/blog/writing/camino/",
@@ -118,7 +141,8 @@
       "content_text": "생장피드포르에서 산티아고까지 프랑스길 779km, 그리고 묵시아와 피스테라까지.",
       "language": "ko",
       "tags": [
-        "순례"
+        "순례",
+        "여행"
       ]
     }
   ]

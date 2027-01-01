@@ -224,6 +224,16 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/topics/pear/"/>
   </url>
   <url>
+    <loc>https://postmelee.github.io/blog/topics/travel-plans/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/topics/travel-plans/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/topics/travel-plans/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/topics/travel-plans/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/topics/travel-plans/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/topics/travel-plans/"/>
+  </url>
+  <url>
     <loc>https://postmelee.github.io/blog/topics/workflow/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/topics/workflow/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/topics/workflow/en/"/>
@@ -257,6 +267,18 @@
     <loc>https://postmelee.github.io/blog/writing/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/writing/taipei-2027-plan/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/taipei-2027-plan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/taipei-2027-plan/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/writing/taipei-2027-plan/en/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/taipei-2027-plan/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/taipei-2027-plan/"/>
   </url>
   <url>
     <loc>https://postmelee.github.io/blog/writing/hello-2027/</loc>
