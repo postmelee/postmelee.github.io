@@ -299,6 +299,7 @@ viewer.addEventListener('touchend', event => {
 const normalize = value => value.toLowerCase().normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '').replace(/[\s·-]/g, '');
 const aliases = {
+  aict: ['차세대융합기술연구원', 'AICT', 'Gwanggyo', '광교'],
   KR: ['한국'], US: ['USA', '미합중국'], 'nha-trang': ['나트랑'], kasukabe: ['카스카베'],
   seoul: ['서울특별시'], jeju: ['제주도', 'Jeju Island'], seogwipo: ['제주도', 'Jeju Island']
 };
@@ -368,7 +369,8 @@ function grid() {
   const matches = matchingPlaces();
   const found = gridAlbum ? [gridAlbum.place] : places.filter(place => matches(place) ||
       (review?.filter === 'gaps' && review.coverage?.matchesPlace(place, matches)))
-    .filter(place => gridScope === 'grid' || (gridScope === 'grid-precise') === place.precise);
+    .filter(place => gridScope === 'grid' || (gridScope === 'grid-precise') ===
+      (place.country.code !== 'KR' || place.id === 'jeju' || place.id === 'seogwipo'));
   const areaSet = new Set(found);
   const album = gridAlbum?.shots ?? (found.length === places.length ? gallery
     : review ? gallery.filter(shot => areaSet.has(shot.place)) : photosFor(found));
