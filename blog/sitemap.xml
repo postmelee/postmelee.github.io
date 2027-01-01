@@ -569,4 +569,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/heartrace-0km-relay/en/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/heartrace-0km-relay/"/>
   </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/writing/travel-photo-map/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/travel-photo-map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/travel-photo-map/en/"/>
+  </url>
+  <url>
+    <loc>https://postmelee.github.io/blog/writing/travel-photo-map/en/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://postmelee.github.io/blog/writing/travel-photo-map/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://postmelee.github.io/blog/writing/travel-photo-map/"/>
+  </url>
 </urlset>

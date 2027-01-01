@@ -5,6 +5,13 @@
     <description>이태규의 개인 블로그</description>
     <link>https://postmelee.github.io/blog/</link>
     <item>
+      <title>정적 블로그 위에 3D 여행 사진 지도 만들기</title>
+      <link>https://postmelee.github.io/blog/writing/travel-photo-map/</link>
+      <guid>https://postmelee.github.io/blog/writing/travel-photo-map/</guid>
+      <description>백엔드와 유료 지도 API 없이 구현한 3D 지구본, 줌 단계별 행정구역, 그리고 위치 프라이버시 경계.</description>
+      <pubDate>Fri, 01 Jan 2027 15:40:00 GMT</pubDate>
+    </item>
+    <item>
       <title>안녕하세요, 이태규입니다</title>
       <link>https://postmelee.github.io/blog/writing/hello-2027/</link>
       <guid>https://postmelee.github.io/blog/writing/hello-2027/</guid>
