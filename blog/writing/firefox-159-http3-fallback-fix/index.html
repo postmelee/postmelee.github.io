@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="rhwp for Slack 개발 중 발견해 재현·제보하고 회귀 테스트 검증에 참여한 Slack 로딩 장애(Bug 2075807) 수정이 Firefox 159.0 정식 버전과 공식 릴리스 노트에 포함되었습니다.">
+<meta name="color-scheme" content="light dark">
+<title>제보한 Firefox HTTP/3 폴백 버그가 Firefox 159 정식 버전에 반영되었습니다 · 이태규</title>
+<link rel="icon" href="../../favicon.ico?v=round" sizes="16x16 32x32 48x48 64x64">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=round">
+<link rel="alternate" href="../../feed.xml" type="application/rss+xml" title="Taegyu Lee">
+<link rel="alternate" href="../../feed.json" type="application/feed+json" title="Taegyu Lee">
+<link rel="stylesheet" href="../../assets/site.css?v=20270103">
+<link rel="alternate" hreflang="en" href="en/">
+<script src="../../assets/theme.js?v=20270102"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b035e107-898c-4a8d-8e72-d9128b92aacf" data-domains="postmelee.github.io"></script>
+<link rel="canonical" href="https://postmelee.github.io/blog/writing/firefox-159-http3-fallback-fix/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="이태규">
+<meta property="og:title" content="제보한 Firefox HTTP/3 폴백 버그가 Firefox 159 정식 버전에 반영되었습니다 · 이태규">
+<meta property="og:description" content="rhwp for Slack 개발 중 발견해 재현·제보하고 회귀 테스트 검증에 참여한 Slack 로딩 장애(Bug 2075807) 수정이 Firefox 159.0 정식 버전과 공식 릴리스 노트에 포함되었습니다.">
+<meta property="og:url" content="https://postmelee.github.io/blog/writing/firefox-159-http3-fallback-fix/">
+<meta property="og:image" content="https://postmelee.github.io/portfolio/social/ko/firefox.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="제보한 Firefox HTTP/3 폴백 버그가 Firefox 159 정식 버전에 반영되었습니다 · 이태규">
+<meta name="twitter:description" content="rhwp for Slack 개발 중 발견해 재현·제보하고 회귀 테스트 검증에 참여한 Slack 로딩 장애(Bug 2075807) 수정이 Firefox 159.0 정식 버전과 공식 릴리스 노트에 포함되었습니다.">
+<meta name="twitter:image" content="https://postmelee.github.io/portfolio/social/ko/firefox.png">
+</head><body class="post-layout">
+<a class="skip" href="#main">본문으로 이동</a>
+<nav class="site-head" aria-label="주 메뉴"><span class="brand"><a class="plain" href="../../">이태규</a></span><span class="site-nav-links"><a class="muted plain " href="../../about/">소개</a> <a class="muted plain nav-now" href="../../now/">요즘 하는 일</a></span><button class="theme" type="button" role="switch" data-theme-control aria-label="어두운 모드" aria-checked="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="moon" fill="currentColor"><path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z"/></svg></button></nav>
+<main id="main"><div class="page-heading"><h1>제보한 Firefox HTTP/3 폴백 버그가 Firefox 159 정식 버전에 반영되었습니다</h1><p class="post-deck">rhwp for Slack을 개발하며 발견하고 재현·검증한 Slack 로딩 장애(Bug 2075807) 수정이 Firefox 159 정식 릴리스 노트에 포함되기까지.</p><div class="meta"><time datetime="2026-11-09">2026년 11월 9일</time> · <a href="https://lnkd.in/p/gxR_qbXr">LinkedIn 원문</a></div></div>
+<article class="post-article">
+<p>앞서 <a href="../firefox-159-beta-release-notes/">Firefox 159 Beta에 수정 사항이 포함됐다는 소식</a>을 전했었는데, 이제 정식 릴리스인 <strong>Firefox 159.0</strong>에 최종 반영되었습니다. Slack 로딩 장애가 해결되었다는 안내 역시 <a href="https://www.firefox.com/en-US/firefox/159.0/releasenotes/">Firefox 159 공식 릴리스 노트</a>에서 확인할 수 있습니다.</p>
+
+<blockquote>
+  <p>“Fixed some sites, such as Slack, failing to load instead of falling back to HTTP/2 when the site rejected an HTTP/3 request.”</p>
+</blockquote>
+
+<p>이 문제는 Slack용 한글 문서 뷰어·편집기인 <a href="https://postmelee.github.io/portfolio/projects/rhwp-slack.html">rhwp for Slack</a>의 외부 브라우저 편집 흐름을 검증하다가 처음 마주쳤습니다. 처음에는 당연히 제가 만든 앱의 인증이나 리다이렉트 처리 문제라고 생각했지만, 원인을 한 겹씩 좁혀 가다 보니 특정 언어 설정이 담긴 Slack 쿠키 조건과 Firefox의 HTTP/3 요청 거부 시 오류 처리 방식이 맞물리는 지점까지 내려가게 되었습니다.</p>
+
+<p>최소 재현 조건과 네트워크 로그를 정리해 Mozilla Bugzilla(<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2075807">Bug 2075807</a>)에 제보했고, 이후 수정 패치의 로컬 검증과 추가 회귀 테스트 패치 제출에도 참여했습니다. 실제 엔진 수정 구현과 병합은 Mozilla의 Kershaw 님이 진행해 주셨으며, 해당 오류 조건에서 Firefox가 연결을 포기하는 대신 HTTP/2로 안전하게 폴백해 복구하도록 개선되었습니다.</p>
+
+<p>내 프로젝트를 만들면서 겪은 작은 막힘을 그냥 우회하지 않고 끝까지 파고든 덕분에, 평소 매일 쓰는 브라우저 자체의 개선으로 이어졌다는 점이 무척 뜻깊습니다. 발 빠르게 원인을 살펴보고 수정을 진행해 주신 Kershaw 님과 Mozilla 팀에 감사드립니다.</p>
+
+<ul>
+  <li><strong>Firefox 159.0 공식 릴리스 노트</strong>: <a href="https://www.firefox.com/en-US/firefox/159.0/releasenotes/">firefox.com/en-US/firefox/159.0/releasenotes/</a></li>
+  <li><strong>버그 리포트 및 기술 논의</strong>: <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2075807">Bugzilla Bug 2075807</a> · <a href="https://postmelee.github.io/portfolio/projects/firefox.html">포트폴리오 요약</a></li>
+</ul>
+</article>
+<hr>
+<div class="wrap post-related" aria-label="주제">
+  <a class="tag" href="../../topics/open-source/">오픈소스</a>
+  <p class="eyebrow muted">다른 글</p>
+  <ul>
+    <li><a href="../firefox-159-beta-release-notes/">직접 제보한 Slack 접속 오류가 Firefox 159 Beta 공식 릴리스 노트에 실렸습니다</a></li>
+    <li><a href="../rhwp-slack-marketplace/">rhwp for Slack을 Slack Marketplace에 출시했습니다</a></li>
+    <li><a href="../rhwp-oss-dev-contest-2026/">rhwp 2026 오픈소스 개발자대회 대상 시상식, 그리고 올해의 기여를 돌아보며</a></li>
+  </ul>
+  <p class="small archive-return"><a class="muted" href="../">전체 글 목록 보기&nbsp;→</a></p>
+</div>
+<section class="wrap post-comments" aria-label="댓글" data-giscus-term="writing/firefox-159-http3-fallback-fix"></section>
+</main>
+<footer class="site-foot">
+<div class="foot-inner">
+<p class="eyebrow"><a class="muted" href="../../subscribe/">새 글 받아보기</a></p>
+<p><a href="../../feed.xml">RSS</a>, <a href="https://github.com/postmelee">GitHub</a>, <a href="https://www.linkedin.com/in/postmelee/">LinkedIn</a>, <a href="https://x.com/meleeisgloom2">X</a>, <a href="https://www.threads.com/@postmelee">Threads</a>에서 소식을 받아보세요. <a href="../../subscribe/">구독 방법 보기</a></p></div><p class="foot-language small"><a href="en/" hreflang="en" lang="en" rel="alternate">English</a></p><div class="foot-avatar"><a href="../../about/" aria-label="이태규 소개"><img src="../../assets/teeth.webp" width="40" height="40" alt=""></a></div></footer>
+</body></html>

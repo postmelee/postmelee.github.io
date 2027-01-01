@@ -184,6 +184,8 @@ p, figcaption, .excerpt { text-wrap:pretty; }
 .embed-slides iframe { position:absolute; inset:0; width:100%; height:100%; border:0; border-radius:0; }
 .embed-slides-link { margin:0 0 1.4em; text-align:right; font-size:var(--font-smaller); font-family:var(--font-ui); }
 .media-pair { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:start; }
+.media-trio { display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; align-items:start; margin:1.25em 0; }
+.media-trio figure { padding:0; }
 .media-pair.keep-row { margin:1.5em 0; }
 .media-pair figure { padding:0; }
 .media-pair img, .renderer-stack img { border:1px solid var(--line); }
@@ -241,7 +243,7 @@ p, figcaption, .excerpt { text-wrap:pretty; }
 .post-article .photo-card:hover { border-color:var(--faint); }
 .post-article .photo-zoom { display:block; cursor:zoom-in; text-decoration:none; }
 .post-article .img-zoomable { cursor:zoom-in; }
-.post-article .photo-card img { display:block; width:100%; height:auto; margin:0; border:0; border-radius:0; }
+.post-article .photo-card :is(img, video) { display:block; width:100%; height:auto; margin:0; border:0; border-radius:0; }
 .post-article .photo-card + figcaption { padding:.65em .25em .2em; }
 .post-article .media-pair .photo-card + figcaption { padding:.55em .2em .15em; }
 .post-article .globe-overlay {
@@ -386,7 +388,7 @@ p, figcaption, .excerpt { text-wrap:pretty; }
 }
 @media (max-width:600px) {
   .post-article .globe-overlay { font-size:1.15rem; right:.45rem; bottom:.45rem; opacity:.92; }
-  .media-pair:not(.keep-row) { grid-template-columns:1fr; }
+  .media-pair:not(.keep-row), .media-trio:not(.keep-row) { grid-template-columns:1fr; }
   .album-grid { grid-template-columns:repeat(2, 1fr); gap:1.2rem .9rem; }
   .recipe-thumb { flex:0 0 54px; width:54px; height:54px; }
   .song-table th:first-child, .song-table td:first-child { width:auto; white-space:normal; }

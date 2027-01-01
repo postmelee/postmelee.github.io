@@ -76,6 +76,75 @@
       "date_published": "2026-12-11T00:00:00+00:00"
     },
     {
+      "id": "https://postmelee.github.io/blog/writing/rhwp-oss-dev-contest-2026/",
+      "url": "https://postmelee.github.io/blog/writing/rhwp-oss-dev-contest-2026/",
+      "title": "rhwp 2026 오픈소스 개발자대회 대상 시상식, 그리고 올해의 기여를 돌아보며",
+      "content_text": "2026 오픈소스 개발자대회 과기정통부 장관상 시상식을 계기로 돌아본 rhwp 첫 PR부터 Collaborator 유지보수, 알한글과 rhwp for Slack, Codex for Open Source 지원까지의 기록.",
+      "language": "ko",
+      "tags": [
+        "수상",
+        "오픈소스"
+      ],
+      "date_published": "2026-12-06T04:29:17+09:00"
+    },
+    {
+      "id": "https://postmelee.github.io/blog/writing/openai-codex-for-open-source/",
+      "url": "https://postmelee.github.io/blog/writing/openai-codex-for-open-source/",
+      "title": "OpenAI Codex for Open Source 추가 지원 선정",
+      "content_text": "지난 6월 ChatGPT Pro 6개월 지원에 이어 OpenAI Codex for Open Source 프로그램으로 6개월 추가 지원을 받게 된 짧은 기록.",
+      "language": "ko",
+      "tags": [
+        "오픈소스",
+        "개발 방식"
+      ],
+      "date_published": "2026-11-21T01:08:05+09:00"
+    },
+    {
+      "id": "https://postmelee.github.io/blog/writing/rhwp-slack-marketplace/",
+      "url": "https://postmelee.github.io/blog/writing/rhwp-slack-marketplace/",
+      "title": "rhwp for Slack을 Slack Marketplace에 출시했습니다",
+      "content_text": "Slack 채널에 공유된 HWP·HWPX 문서를 별도 프로그램 없이 스레드에서 PDF와 이미지로 미리 보고, 브라우저 편집기로 수정해 다시 공유하는 rhwp for Slack의 Slack Marketplace 등록 소식.",
+      "language": "ko",
+      "tags": [
+        "오픈소스"
+      ],
+      "date_published": "2026-11-20T22:28:50+09:00"
+    },
+    {
+      "id": "https://postmelee.github.io/blog/writing/rhwp-oss-contest-grand-prize/",
+      "url": "https://postmelee.github.io/blog/writing/rhwp-oss-contest-grand-prize/",
+      "title": "rhwp, 2026 오픈소스 개발자대회 자유과제 대상 선정",
+      "content_text": "Collaborator로 기여하고 있는 오픈소스 한글 문서 편집기 rhwp가 2026 오픈소스 개발자대회 자유과제 일반부문 대상(부총리 겸 과학기술정보통신부 장관상) 수상팀으로 최종 선정되었습니다.",
+      "language": "ko",
+      "tags": [
+        "수상",
+        "오픈소스"
+      ],
+      "date_published": "2026-11-18T13:35:13+09:00"
+    },
+    {
+      "id": "https://postmelee.github.io/blog/writing/firefox-159-http3-fallback-fix/",
+      "url": "https://postmelee.github.io/blog/writing/firefox-159-http3-fallback-fix/",
+      "title": "제보한 Firefox HTTP/3 폴백 버그가 Firefox 159 정식 버전에 반영되었습니다",
+      "content_text": "rhwp for Slack 개발 중 발견해 재현·제보하고 회귀 테스트 검증에 참여한 Slack 로딩 장애(Bug 2075807) 수정이 Firefox 159.0 정식 버전과 공식 릴리스 노트에 포함되었습니다.",
+      "language": "ko",
+      "tags": [
+        "오픈소스"
+      ],
+      "date_published": "2026-11-09T04:19:33+09:00"
+    },
+    {
+      "id": "https://postmelee.github.io/blog/writing/firefox-159-beta-release-notes/",
+      "url": "https://postmelee.github.io/blog/writing/firefox-159-beta-release-notes/",
+      "title": "직접 제보한 Slack 접속 오류가 Firefox 159 Beta 공식 릴리스 노트에 실렸습니다",
+      "content_text": "rhwp for Slack을 검증하다 발견해 재현·분석한 HTTP/3 → HTTP/2 폴백 버그 수정이 생일날 배포된 Firefox 159 Beta 공식 릴리스 노트에 실린 기록.",
+      "language": "ko",
+      "tags": [
+        "오픈소스"
+      ],
+      "date_published": "2026-10-30T22:46:30+09:00"
+    },
+    {
       "id": "https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/ko/",
       "url": "https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/ko/",
       "title": "Apple Silicon Mac에서 Megabonk 실행하기",
@@ -86,6 +155,18 @@
         "macOS"
       ],
       "date_published": "2026-10-18T00:00:00+00:00"
+    },
+    {
+      "id": "https://postmelee.github.io/blog/writing/heartrace-0km-relay/",
+      "url": "https://postmelee.github.io/blog/writing/heartrace-0km-relay/",
+      "title": "0km를 달렸습니다 — 《ㅊㅊㅊ 운동회》 0km 이어달리기와 심장달리기 제작기",
+      "content_text": "합정 웰니스 공간 누부크(nuvook)에서 열린 《ㅊㅊㅊ 운동회》 ‘0km 이어달리기’ 세션을 위해 스마트폰 카메라 PPG 심박 감지 앱과 실시간 웹 경기장 ‘심장달리기(heartrace)’를 설계·개발한 기록.",
+      "language": "ko",
+      "tags": [
+        "오픈소스",
+        "개발 방식"
+      ],
+      "date_published": "2026-08-28T15:54:46+09:00"
     },
     {
       "id": "https://postmelee.github.io/blog/writing/github-stacked-prs/",

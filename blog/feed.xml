@@ -47,11 +47,60 @@
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
+      <title>rhwp 2026 오픈소스 개발자대회 대상 시상식, 그리고 올해의 기여를 돌아보며</title>
+      <link>https://postmelee.github.io/blog/writing/rhwp-oss-dev-contest-2026/</link>
+      <guid>https://postmelee.github.io/blog/writing/rhwp-oss-dev-contest-2026/</guid>
+      <description>2026 오픈소스 개발자대회 과기정통부 장관상 시상식을 계기로 돌아본 rhwp 첫 PR부터 Collaborator 유지보수, 알한글과 rhwp for Slack, Codex for Open Source 지원까지의 기록.</description>
+      <pubDate>Sat, 05 Dec 2026 19:29:17 GMT</pubDate>
+    </item>
+    <item>
+      <title>OpenAI Codex for Open Source 추가 지원 선정</title>
+      <link>https://postmelee.github.io/blog/writing/openai-codex-for-open-source/</link>
+      <guid>https://postmelee.github.io/blog/writing/openai-codex-for-open-source/</guid>
+      <description>지난 6월 ChatGPT Pro 6개월 지원에 이어 OpenAI Codex for Open Source 프로그램으로 6개월 추가 지원을 받게 된 짧은 기록.</description>
+      <pubDate>Fri, 20 Nov 2026 16:08:05 GMT</pubDate>
+    </item>
+    <item>
+      <title>rhwp for Slack을 Slack Marketplace에 출시했습니다</title>
+      <link>https://postmelee.github.io/blog/writing/rhwp-slack-marketplace/</link>
+      <guid>https://postmelee.github.io/blog/writing/rhwp-slack-marketplace/</guid>
+      <description>Slack 채널에 공유된 HWP·HWPX 문서를 별도 프로그램 없이 스레드에서 PDF와 이미지로 미리 보고, 브라우저 편집기로 수정해 다시 공유하는 rhwp for Slack의 Slack Marketplace 등록 소식.</description>
+      <pubDate>Fri, 20 Nov 2026 13:28:50 GMT</pubDate>
+    </item>
+    <item>
+      <title>rhwp, 2026 오픈소스 개발자대회 자유과제 대상 선정</title>
+      <link>https://postmelee.github.io/blog/writing/rhwp-oss-contest-grand-prize/</link>
+      <guid>https://postmelee.github.io/blog/writing/rhwp-oss-contest-grand-prize/</guid>
+      <description>Collaborator로 기여하고 있는 오픈소스 한글 문서 편집기 rhwp가 2026 오픈소스 개발자대회 자유과제 일반부문 대상(부총리 겸 과학기술정보통신부 장관상) 수상팀으로 최종 선정되었습니다.</description>
+      <pubDate>Wed, 18 Nov 2026 04:35:13 GMT</pubDate>
+    </item>
+    <item>
+      <title>제보한 Firefox HTTP/3 폴백 버그가 Firefox 159 정식 버전에 반영되었습니다</title>
+      <link>https://postmelee.github.io/blog/writing/firefox-159-http3-fallback-fix/</link>
+      <guid>https://postmelee.github.io/blog/writing/firefox-159-http3-fallback-fix/</guid>
+      <description>rhwp for Slack 개발 중 발견해 재현·제보하고 회귀 테스트 검증에 참여한 Slack 로딩 장애(Bug 2075807) 수정이 Firefox 159.0 정식 버전과 공식 릴리스 노트에 포함되었습니다.</description>
+      <pubDate>Sun, 08 Nov 2026 19:19:33 GMT</pubDate>
+    </item>
+    <item>
+      <title>직접 제보한 Slack 접속 오류가 Firefox 159 Beta 공식 릴리스 노트에 실렸습니다</title>
+      <link>https://postmelee.github.io/blog/writing/firefox-159-beta-release-notes/</link>
+      <guid>https://postmelee.github.io/blog/writing/firefox-159-beta-release-notes/</guid>
+      <description>rhwp for Slack을 검증하다 발견해 재현·분석한 HTTP/3 → HTTP/2 폴백 버그 수정이 생일날 배포된 Firefox 159 Beta 공식 릴리스 노트에 실린 기록.</description>
+      <pubDate>Fri, 30 Oct 2026 13:46:30 GMT</pubDate>
+    </item>
+    <item>
       <title>Apple Silicon Mac에서 Megabonk 실행하기</title>
       <link>https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/ko/</link>
       <guid>https://postmelee.github.io/blog/writing/running-megabonk-on-an-apple-silicon-mac/ko/</guid>
       <description>한 Windows 게임에서 시작한 Pear, 그리고 앞으로 가고 싶은 방향.</description>
       <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>0km를 달렸습니다 — 《ㅊㅊㅊ 운동회》 0km 이어달리기와 심장달리기 제작기</title>
+      <link>https://postmelee.github.io/blog/writing/heartrace-0km-relay/</link>
+      <guid>https://postmelee.github.io/blog/writing/heartrace-0km-relay/</guid>
+      <description>합정 웰니스 공간 누부크(nuvook)에서 열린 《ㅊㅊㅊ 운동회》 ‘0km 이어달리기’ 세션을 위해 스마트폰 카메라 PPG 심박 감지 앱과 실시간 웹 경기장 ‘심장달리기(heartrace)’를 설계·개발한 기록.</description>
+      <pubDate>Fri, 28 Aug 2026 06:54:46 GMT</pubDate>
     </item>
     <item>
       <title>GitHub Stacked PRs: Micro PR을 유지하며 크고 긴 작업을 가능하게</title>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Seeing a Slack HTTP/3 fallback issue I reproduced and reported while building rhwp for Slack land in the Firefox 159 Beta release notes.">
+<meta name="color-scheme" content="light dark">
+<title>My Firefox Bug Report Made It into the Official Firefox 159 Beta Release Notes · Taegyu Lee</title>
+<link rel="icon" href="../../../favicon.ico?v=round" sizes="16x16 32x32 48x48 64x64">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=round">
+<link rel="alternate" href="../../../feed.xml" type="application/rss+xml" title="Taegyu Lee">
+<link rel="alternate" href="../../../feed.json" type="application/feed+json" title="Taegyu Lee">
+<link rel="stylesheet" href="../../../assets/site.css?v=20270103">
+<link rel="alternate" hreflang="ko" href="../">
+<script src="../../../assets/theme.js?v=20270102"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b035e107-898c-4a8d-8e72-d9128b92aacf" data-domains="postmelee.github.io"></script>
+<link rel="canonical" href="https://postmelee.github.io/blog/writing/firefox-159-beta-release-notes/en/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taegyu Lee">
+<meta property="og:title" content="My Firefox Bug Report Made It into the Official Firefox 159 Beta Release Notes · Taegyu Lee">
+<meta property="og:description" content="Seeing a Slack HTTP/3 fallback issue I reproduced and reported while building rhwp for Slack land in the Firefox 159 Beta release notes.">
+<meta property="og:url" content="https://postmelee.github.io/blog/writing/firefox-159-beta-release-notes/en/">
+<meta property="og:image" content="https://postmelee.github.io/blog/assets/firefox-159-beta-release-notes/beta-slack-fix.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My Firefox Bug Report Made It into the Official Firefox 159 Beta Release Notes · Taegyu Lee">
+<meta name="twitter:description" content="Seeing a Slack HTTP/3 fallback issue I reproduced and reported while building rhwp for Slack land in the Firefox 159 Beta release notes.">
+<meta name="twitter:image" content="https://postmelee.github.io/blog/assets/firefox-159-beta-release-notes/beta-slack-fix.jpg">
+</head><body class="post-layout">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-head" aria-label="Main"><span class="brand"><a class="plain" href="../../../en/">Taegyu Lee</a></span><span class="site-nav-links"><a class="muted plain " href="../../../about/en/">About</a> <a class="muted plain nav-now" href="../../../now/en/">Now</a></span><button class="theme" type="button" role="switch" data-theme-control aria-label="Dark mode" aria-checked="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="moon" fill="currentColor"><path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z"/></svg></button></nav>
+<main id="main"><div class="page-heading"><h1>My Firefox Bug Report Made It into the Official Firefox 159 Beta Release Notes</h1><p class="post-deck">Chasing down what looked like an issue in my own app led to an HTTP/3 fallback fix in Firefox 159 Beta—published right on my birthday.</p><div class="meta"><time datetime="2026-10-30">October 30, 2026</time> · <a href="https://lnkd.in/p/gVkZVW7A">Originally on LinkedIn</a></div></div>
+<article class="post-article">
+<p class="notice"><strong>Update — November 9, 2026:</strong> This fix has now shipped to all users in the stable <a href="../../firefox-159-http3-fallback-fix/en/">Firefox 159.0 release</a>.</p>
+
+<p>A bug I reproduced, analyzed, and reported when Slack failed to load in Firefox (<a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2075807">Bug 2075807</a>) has landed in <strong>Firefox 159 Beta</strong>—and made its way into the official Beta release notes.</p>
+
+<div class="media-pair">
+  <figure>
+    <div class="photo-card">
+      <a class="photo-zoom" href="../../../assets/firefox-159-beta-release-notes/beta-header.jpg" aria-label="Enlarge photo: Firefox 159.0beta release notes page">
+        <img src="../../../assets/firefox-159-beta-release-notes/beta-header.jpg" width="710" height="1536" alt="Mobile screenshot of the Firefox 159.0beta official release notes header" loading="eager">
+      </a>
+    </div>
+    <figcaption>Firefox 159.0beta release notes.</figcaption>
+  </figure>
+  <figure>
+    <div class="photo-card">
+      <a class="photo-zoom" href="../../../assets/firefox-159-beta-release-notes/beta-slack-fix.jpg" aria-label="Enlarge photo: Highlighted Slack HTTP/3 fallback fix entry in Firefox 159 Beta release notes">
+        <img src="../../../assets/firefox-159-beta-release-notes/beta-slack-fix.jpg" width="739" height="1600" alt="Highlighted release note reading: Fixed some sites, such as Slack, failing to load instead of falling back to HTTP/2 when the site rejected an HTTP/3 request" loading="eager">
+      </a>
+    </div>
+    <figcaption>The HTTP/3-to-HTTP/2 fallback fix highlighted in the notes.</figcaption>
+  </figure>
+</div>
+
+<p>When a server rejected an HTTP/3 request under specific cookie conditions, Firefox wasn’t falling back to HTTP/2. I stumbled onto the failure while testing the external-browser editing handoff in <a href="https://postmelee.github.io/portfolio/en/projects/rhwp-slack.html">rhwp for Slack</a>. Assuming at first that I had broken something in my own app, I kept pulling on the thread until it led through a Slack cookie interaction all the way into Firefox’s HTTP/3 error handling.</p>
+
+<p>Coincidentally, the Beta release notes went up on my birthday—making it an unexpectedly memorable birthday gift. Thank you to the Mozilla engineers who worked on the fix!</p>
+</article>
+<hr>
+<div class="wrap post-related" aria-label="Topics">
+  <a class="tag" href="../../../topics/open-source/en/">Open source</a>
+  <p class="eyebrow muted">More writing</p>
+  <ul>
+    <li><a href="../../firefox-159-http3-fallback-fix/en/">The Firefox HTTP/3 Fallback Bug I Reported Is Fixed in Firefox 159</a></li>
+    <li><a href="../../rhwp-slack-marketplace/en/">Launching rhwp for Slack on the Slack Marketplace</a></li>
+  </ul>
+  <p class="small archive-return"><a class="muted" href="../../en/">All writing&nbsp;→</a></p>
+</div>
+<section class="wrap post-comments" aria-label="Comments" data-giscus-term="writing/firefox-159-beta-release-notes"></section>
+</main>
+<footer class="site-foot">
+<div class="foot-inner">
+<p class="eyebrow"><a class="muted" href="../../../subscribe/en/">Receive my updates</a></p>
+<p>Follow by <a href="../../../feed.xml">RSS</a>, <a href="https://github.com/postmelee">GitHub</a>, <a href="https://www.linkedin.com/in/postmelee/">LinkedIn</a>, <a href="https://x.com/meleeisgloom2">X</a>, <a href="https://www.threads.com/@postmelee">Threads</a>, or see <a href="../../../subscribe/en/">other options</a>.</p></div><p class="foot-language small"><a href="../" hreflang="ko" lang="ko" rel="alternate">한국어</a></p><div class="foot-avatar"><a href="../../../about/en/" aria-label="About Taegyu Lee"><img src="../../../assets/teeth.webp" width="40" height="40" alt=""></a></div></footer>
+</body></html>

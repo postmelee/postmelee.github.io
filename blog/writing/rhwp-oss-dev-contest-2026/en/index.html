@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Reflecting on eight months with rhwp after the 2026 Open Source Developer Contest Grand Prize ceremony—from my first PR and Firefox port to Collaborator maintenance, Alhangeul, rhwp for Slack, and Codex for Open Source.">
+<meta name="color-scheme" content="light dark">
+<title>rhwp Wins the Grand Prize at the 2026 Open Source Developer Contest: Looking Back on Eight Months of Maintaining · Taegyu Lee</title>
+<link rel="icon" href="../../../favicon.ico?v=round" sizes="16x16 32x32 48x48 64x64">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=round">
+<link rel="alternate" href="../../../feed.xml" type="application/rss+xml" title="Taegyu Lee">
+<link rel="alternate" href="../../../feed.json" type="application/feed+json" title="Taegyu Lee">
+<link rel="stylesheet" href="../../../assets/site.css?v=20270103">
+<link rel="alternate" hreflang="ko" href="../">
+<script src="../../../assets/theme.js?v=20270102"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b035e107-898c-4a8d-8e72-d9128b92aacf" data-domains="postmelee.github.io"></script>
+<link rel="canonical" href="https://postmelee.github.io/blog/writing/rhwp-oss-dev-contest-2026/en/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taegyu Lee">
+<meta property="og:title" content="rhwp Wins the Grand Prize at the 2026 Open Source Developer Contest: Looking Back on Eight Months of Maintaining · Taegyu Lee">
+<meta property="og:description" content="Reflecting on eight months with rhwp after the 2026 Open Source Developer Contest Grand Prize ceremony—from my first PR and Firefox port to Collaborator maintenance, Alhangeul, rhwp for Slack, and Codex for Open Source.">
+<meta property="og:url" content="https://postmelee.github.io/blog/writing/rhwp-oss-dev-contest-2026/en/">
+<meta property="og:image" content="https://postmelee.github.io/blog/assets/rhwp-oss-dev-contest-2026/ceremony.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="rhwp Wins the Grand Prize at the 2026 Open Source Developer Contest: Looking Back on Eight Months of Maintaining · Taegyu Lee">
+<meta name="twitter:description" content="Reflecting on eight months with rhwp after the 2026 Open Source Developer Contest Grand Prize ceremony—from my first PR and Firefox port to Collaborator maintenance, Alhangeul, rhwp for Slack, and Codex for Open Source.">
+<meta name="twitter:image" content="https://postmelee.github.io/blog/assets/rhwp-oss-dev-contest-2026/ceremony.jpg">
+</head><body class="post-layout">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-head" aria-label="Main"><span class="brand"><a class="plain" href="../../../en/">Taegyu Lee</a></span><span class="site-nav-links"><a class="muted plain " href="../../../about/en/">About</a> <a class="muted plain nav-now" href="../../../now/en/">Now</a></span><button class="theme" type="button" role="switch" data-theme-control aria-label="Dark mode" aria-checked="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="moon" fill="currentColor"><path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z"/></svg></button></nav>
+<main id="main"><div class="page-heading"><h1>rhwp Wins the Grand Prize at the 2026 Open Source Developer Contest: Looking Back on Eight Months of Maintaining</h1><p class="post-deck">From trying to edit a single graduation form on a Mac to maintaining rhwp as a Collaborator, building Alhangeul and rhwp for Slack, and receiving Codex for Open Source support.</p><div class="meta"><time datetime="2026-12-06">December 6, 2026</time> · <a href="https://lnkd.in/p/gv99h_kZ">Originally on LinkedIn (Korean)</a></div></div>
+<article class="post-article">
+<p>On December 2, <a href="https://github.com/edwardkim/rhwp">rhwp</a>—the open-source Korean document editor where I serve as a <a href="https://postmelee.github.io/portfolio/en/projects/rhwp.html">Collaborator</a>—received the <a href="https://www.oss.kr/pages/10/4716">Grand Prize (Deputy Prime Minister and Minister of Science and ICT Award) in the Free Track of the 2026 Open Source Developer Contest</a>. Attending the ceremony gave me a moment to look back on everything I worked on in this project over the past year.</p>
+
+<figure>
+  <div class="photo-card">
+    <a class="photo-zoom" href="../../../assets/rhwp-oss-dev-contest-2026/ceremony.jpg" aria-label="Enlarge photo: 2026 Open Source Developer Contest Grand Prize ceremony at COEX">
+      <img src="../../../assets/rhwp-oss-dev-contest-2026/ceremony.jpg" width="1600" height="1200" alt="Grand Prize award stage for rhwp at the 2026 Open Source Festival at COEX" loading="eager">
+    </a>
+  </div>
+  <figcaption>The 2026 Open Source Festival at COEX — Grand Prize (Minister of Science and ICT Award) ceremony.</figcaption>
+</figure>
+
+<h2>Starting from a Single Graduation Form</h2>
+<p>Everything started with a single graduation project application. Looking for a way to edit a <code>.hwp</code> file on my Mac led me to <a href="https://github.com/edwardkim/rhwp">rhwp</a>, a Rust and WebAssembly engine that opens and edits HWP documents right in the browser without installing proprietary software. At the time, the browser extension was only published for Chrome and Edge, so I set out to port it to Firefox, my daily browser.</p>
+
+<p>My very first merged pull request in April (<a href="https://github.com/edwardkim/rhwp/pull/168">PR #168</a>) was smaller than the Firefox port itself: fixing a lingering loading spinner after thumbnails rendered and a blank settings screen in the Chrome extension. Next, I re-implemented download interception for Firefox (<a href="https://github.com/edwardkim/rhwp/pull/169">PR #169</a>), which merged on April 19 and shipped on Firefox Add-ons on April 23.</p>
+
+<h2>Maintaining as a Collaborator &amp; Growing Adoption</h2>
+<p>From there, I joined as a Collaborator to improve editor toolbars and long-document scroll performance while tightening CI and visual regression checks.</p>
+<ul>
+  <li><strong>Faster long-document scrolling (<a href="https://github.com/edwardkim/rhwp/pull/6637">PR #6637</a>)</strong>: Prioritizing visible viewport pages when jumping across a 178-page document cut median time-to-first-visible-page from <code>271 ms</code> to <code>57 ms</code>.</li>
+  <li><strong>Shorter CI turnaround (<a href="https://github.com/edwardkim/rhwp/pull/1910">PR #1910</a>)</strong>: Across full passing CI runs, median automated check completion dropped from <code>23m 25s</code> to <code>9m 12s</code>.</li>
+  <li><strong>Code review &amp; layout regression checks</strong>: Reviewing fellow contributors’ pull requests and verifying that existing documents render without regressions before merging.</li>
+</ul>
+
+<p>Adoption grew steadily alongside those improvements. In <a href="https://github.com/edwardkim/rhwp/discussions/9789">public Chrome Web Store statistics</a>, weekly active users rose from 142,000 on May 19 to 172,000 on August 25, reaching <strong>226,000</strong> by December 1—with daily active users averaging 144,000 (peaking around 159,000) during the last week of November.</p>
+
+<h2>Bringing the Engine to Desktops and Slack</h2>
+<p>While porting the Firefox extension, I wanted to connect the same document engine to the other places where people already handle files every day. Building on that initial Mac friction, I created and maintain three companion projects powered by <code>rhwp</code>:</p>
+<ul>
+  <li><strong><a href="https://postmelee.github.io/portfolio/en/projects/alhangeul-macos.html">Alhangeul for macOS</a></strong> (<a href="https://github.com/postmelee/alhangeul-macos">GitHub</a>): Native Quick Look previews in Finder plus full desktop editing and PDF export, passing roughly 14,500 cumulative downloads as of December 5.</li>
+  <li><strong><a href="https://postmelee.github.io/portfolio/en/projects/alhangeul-tauri.html">Alhangeul for Windows &amp; Linux</a></strong> (<a href="https://postmelee.github.io/alhangeul-tauri/">Website</a>): Desktop installers across Windows x64 and Linux x64/ARM64 built around the same engine.</li>
+  <li><strong><a href="https://postmelee.github.io/portfolio/en/projects/rhwp-slack.html">rhwp for Slack</a></strong> (<a href="../../rhwp-slack-marketplace/en/">Launch post</a> · <a href="https://slack.com/marketplace/A0C329NJ85C-rhwp">Slack Marketplace</a>): Thread-level PDF and page-image previews for HWP/HWPX files shared in Slack, with browser editing that posts updated copies right back to the original thread—installed across 28 workspaces with over 400 shared file versions so far.</li>
+</ul>
+
+<h2>Support from OpenAI Codex for Open Source</h2>
+<p>Along the way, I was selected as a Maintainer in OpenAI’s <a href="https://developers.openai.com/community/codex-for-oss">Codex for Open Source</a> program, receiving six months of ChatGPT Pro ($200/month), followed by 62,500 credits for ChatGPT Work and Codex, and <a href="../../openai-codex-for-open-source/en/">most recently another six-month ChatGPT Pro ($100/month) grant</a>.</p>
+
+<div class="media-trio">
+  <figure>
+    <div class="photo-card">
+      <a class="photo-zoom" href="../../../assets/rhwp-oss-dev-contest-2026/codex-pro200.jpg" aria-label="Enlarge photo: Initial Codex for Open Source selection email">
+        <img src="../../../assets/rhwp-oss-dev-contest-2026/codex-pro200.jpg" width="710" height="1536" alt="Email from OpenAI welcoming Taegyu Lee to Codex for Open Source with 6 months of ChatGPT Pro" loading="lazy">
+      </a>
+    </div>
+    <figcaption>June — First Codex for Open Source grant (6 months of Pro).</figcaption>
+  </figure>
+  <figure>
+    <div class="photo-card">
+      <a class="photo-zoom" href="../../../assets/rhwp-oss-dev-contest-2026/codex-credits.jpg" aria-label="Enlarge photo: 62,500 ChatGPT and Codex credits email">
+        <img src="../../../assets/rhwp-oss-dev-contest-2026/codex-credits.jpg" width="710" height="1536" alt="Email granting 62,500 credits across ChatGPT Work and Codex" loading="lazy">
+      </a>
+    </div>
+    <figcaption>September — 62,500 credits for Work and Codex.</figcaption>
+  </figure>
+  <figure>
+    <div class="photo-card">
+      <a class="photo-zoom" href="../../../assets/rhwp-oss-dev-contest-2026/codex-pro100.jpg" aria-label="Enlarge photo: Second Codex for OSS 6-month Pro grant email">
+        <img src="../../../assets/rhwp-oss-dev-contest-2026/codex-pro100.jpg" width="709" height="1536" alt="November email granting an additional six months of ChatGPT Pro $100 including Codex" loading="lazy">
+      </a>
+    </div>
+    <figcaption>November — Renewed Maintainer support (6 more months of Pro).</figcaption>
+  </figure>
+</div>
+
+<p>Receiving direct support to sustain open-source maintenance meant a great deal. Beyond writing code, I used Codex extensively to reproduce document bugs and run controlled before-and-after verification (<a href="../../hyper-waterfall-in-rhwp/en/">using Hyper-Waterfall</a>).</p>
+
+<h2>Closing Thoughts</h2>
+<p>At the start, I only wanted to fill out a single form on my Mac. Working on <code>rhwp</code> this year taught me that reviewing fellow contributors’ changes and caring for the release that reaches end users matters every bit as much as writing my own patches.</p>
+
+<p>My sincere thanks to Edward Kim for starting <code>rhwp</code>, to every contributor who wrote and reviewed code alongside us, and to all the users whose bug reports helped make the project better.</p>
+</article>
+<hr>
+<div class="wrap post-related" aria-label="Topics">
+  <a class="tag" href="../../../topics/awards/en/">Awards</a>
+  <a class="tag" href="../../../topics/open-source/en/">Open source</a>
+  <p class="eyebrow muted">More writing</p>
+  <ul>
+    <li><a href="../../rhwp-oss-contest-grand-prize/en/">rhwp Selected for the Grand Prize at the 2026 Open Source Developer Contest</a></li>
+    <li><a href="../../rhwp-slack-marketplace/en/">Launching rhwp for Slack on the Slack Marketplace</a></li>
+    <li><a href="../../openai-codex-for-open-source/en/">Selected Again for OpenAI Codex for Open Source</a></li>
+    <li><a href="../../hyper-waterfall-in-rhwp/en/">Why rhwp Works: Distilling Project Knowledge with Hyper-Waterfall</a></li>
+  </ul>
+  <p class="small archive-return"><a class="muted" href="../../en/">All writing&nbsp;→</a></p>
+</div>
+<section class="wrap post-comments" aria-label="Comments" data-giscus-term="writing/rhwp-oss-dev-contest-2026"></section>
+</main>
+<footer class="site-foot">
+<div class="foot-inner">
+<p class="eyebrow"><a class="muted" href="../../../subscribe/en/">Receive my updates</a></p>
+<p>Follow by <a href="../../../feed.xml">RSS</a>, <a href="https://github.com/postmelee">GitHub</a>, <a href="https://www.linkedin.com/in/postmelee/">LinkedIn</a>, <a href="https://x.com/meleeisgloom2">X</a>, <a href="https://www.threads.com/@postmelee">Threads</a>, or see <a href="../../../subscribe/en/">other options</a>.</p></div><p class="foot-language small"><a href="../" hreflang="ko" lang="ko" rel="alternate">한국어</a></p><div class="foot-avatar"><a href="../../../about/en/" aria-label="About Taegyu Lee"><img src="../../../assets/teeth.webp" width="40" height="40" alt=""></a></div></footer>
+</body></html>

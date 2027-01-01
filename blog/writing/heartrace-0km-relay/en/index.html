@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How I translated the metaphor &#x27;nobody runs, yet everyone’s heart runs&#x27; into a camera-PPG mobile app, live WebSocket stadium, and standalone game called heartrace.">
+<meta name="color-scheme" content="light dark">
+<title>Running 0 Kilometers: Designing a Heartbeat Relay for 《ㅊㅊㅊ Field Day》 · Taegyu Lee</title>
+<link rel="icon" href="../../../favicon.ico?v=round" sizes="16x16 32x32 48x48 64x64">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=round">
+<link rel="alternate" href="../../../feed.xml" type="application/rss+xml" title="Taegyu Lee">
+<link rel="alternate" href="../../../feed.json" type="application/feed+json" title="Taegyu Lee">
+<link rel="stylesheet" href="../../../assets/site.css?v=20270103">
+<link rel="alternate" hreflang="ko" href="../">
+<script src="../../../assets/theme.js?v=20270102"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b035e107-898c-4a8d-8e72-d9128b92aacf" data-domains="postmelee.github.io"></script>
+<link rel="canonical" href="https://postmelee.github.io/blog/writing/heartrace-0km-relay/en/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taegyu Lee">
+<meta property="og:title" content="Running 0 Kilometers: Designing a Heartbeat Relay for 《ㅊㅊㅊ Field Day》 · Taegyu Lee">
+<meta property="og:description" content="How I translated the metaphor &#x27;nobody runs, yet everyone’s heart runs&#x27; into a camera-PPG mobile app, live WebSocket stadium, and standalone game called heartrace.">
+<meta property="og:url" content="https://postmelee.github.io/blog/writing/heartrace-0km-relay/en/">
+<meta property="og:image" content="https://postmelee.github.io/blog/assets/heartrace-0km-relay/participants-flash.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Running 0 Kilometers: Designing a Heartbeat Relay for 《ㅊㅊㅊ Field Day》 · Taegyu Lee">
+<meta name="twitter:description" content="How I translated the metaphor &#x27;nobody runs, yet everyone’s heart runs&#x27; into a camera-PPG mobile app, live WebSocket stadium, and standalone game called heartrace.">
+<meta name="twitter:image" content="https://postmelee.github.io/blog/assets/heartrace-0km-relay/participants-flash.jpg">
+</head><body class="post-layout">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-head" aria-label="Main"><span class="brand"><a class="plain" href="../../../en/">Taegyu Lee</a></span><span class="site-nav-links"><a class="muted plain " href="../../../about/en/">About</a> <a class="muted plain nav-now" href="../../../now/en/">Now</a></span><button class="theme" type="button" role="switch" data-theme-control aria-label="Dark mode" aria-checked="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="moon" fill="currentColor"><path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z"/></svg></button></nav>
+<main id="main"><div class="page-heading"><h1>Running 0 Kilometers: Designing a Heartbeat Relay for 《ㅊㅊㅊ Field Day》</h1><p class="post-deck">Our legs never moved an inch, yet every real heartbeat detected through a smartphone camera became one step forward on a shared track.</p><div class="meta"><time datetime="2026-08-28">August 28, 2026</time> · Originally on LinkedIn (<a href="https://lnkd.in/p/gxtTT6pi">1</a>, <a href="https://lnkd.in/p/gmQzq7sx">2</a>)</div></div>
+<article class="post-article">
+<p>We ran 0 kilometers.<br>Our legs didn’t move a single step, yet our hearts unmistakably crossed the finish line.</p>
+
+<p>On August 22, I helped design and build the game rules, mobile app, web stadium, and real-time relay system for the “0km Relay” session of <a href="https://lnkd.in/gP9bCDfM">《ㅊㅊㅊ Field Day》</a>, hosted at the wellness space <strong>nuvook</strong> in Hapjeong, Seoul.</p>
+
+<figure>
+  <div class="photo-card">
+    <a class="photo-zoom" href="../../../assets/heartrace-0km-relay/slogan-screen.jpg" aria-label="Enlarge photo: Projector screen reading 'Nobody runs, yet everyone's heart runs'">
+      <img src="../../../assets/heartrace-0km-relay/slogan-screen.jpg" width="1600" height="1066" alt="Projector screen at nuvook displaying the Korean slogan: Nobody runs, yet everyone’s heart runs" loading="eager">
+    </a>
+  </div>
+  <figcaption>《ㅊㅊㅊ Field Day》 0km Relay — “Nobody runs, yet everyone’s heart runs.”</figcaption>
+</figure>
+
+<h2>Redefining Exercise Around What Moves Us</h2>
+<p>《ㅊㅊㅊ Field Day》 refuses to limit “exercise” to physical exertion. Thinking, sensing, and being moved emotionally are treated as forms of movement too—less about competing over who is fastest or strongest, and more about discovering yourself and connecting with others.</p>
+
+<p>The venue, <strong>nuvook</strong>, shares that exact philosophy. Rather than prescribing how people ought to train, it describes itself as an “unscripted playground” where anyone can linger and move at their own pace, welcoming people in sweaty workout clothes just as naturally as quiet readers. The café even offers a drink discount to guests who log a workout—counting not only running or weight training, but also meditation, esports, and chess as genuine mental movement.</p>
+
+<p>Because both nuvook and 《ㅊㅊㅊ Field Day》 view a racing heart or a stirred mind as real movement even when the body stands still, nuvook wasn’t merely a backdrop for the session—it was part of the interface itself.</p>
+
+<h2>Turning One Heartbeat into One Step</h2>
+<p>Nobody moves their feet in the 0km Relay. First, participants close their eyes and picture something that makes their heart beat: a long-held dream, someone they love, a goal they want to reach, or whatever quietly propels them forward right now.</p>
+
+<p>Next, they rest a fingertip gently over their smartphone’s rear camera and flash. Measuring subtle color shifts in blood flow (camera-based photoplethysmography, or PPG), the app detects each real heartbeat and turns it into exactly one step forward for their runner on the projected web track. Their bodies stay in place while their hearts run the stadium.</p>
+
+<div class="media-pair">
+  <figure>
+    <div class="photo-card">
+      <a class="photo-zoom" href="../../../assets/heartrace-0km-relay/mobile-entry.jpg" aria-label="Enlarge photo: Mobile room-code entry screen reading 'Ready to run with your heart?'">
+        <img src="../../../assets/heartrace-0km-relay/mobile-entry.jpg" width="1600" height="1066" alt="An iPhone on a desk stand showing the 0km Relay room code entry screen" loading="lazy">
+      </a>
+    </div>
+    <figcaption>Joining a live race room from the mobile app.</figcaption>
+  </figure>
+  <figure>
+    <div class="photo-card">
+      <a class="photo-zoom" href="../../../assets/heartrace-0km-relay/participants-flash.jpg" aria-label="Enlarge photo: Participants resting fingertips on glowing phone flashes during the race">
+        <img src="../../../assets/heartrace-0km-relay/participants-flash.jpg" width="1600" height="1066" alt="Four participants seated side by side holding their fingertips over glowing smartphone camera flashes while spectators smile and cheer" loading="lazy">
+      </a>
+    </div>
+    <figcaption>Smartphone flashes glowing side by side as participants raced with their heartbeats.</figcaption>
+  </figure>
+</div>
+
+<p>My job was to translate the metaphor “your heart runs” into rules, interfaces, and a resilient live system that groups of strangers could step into without a long tutorial:</p>
+
+<ul>
+  <li><strong>Mobile sensor app (<code>Expo</code> · <code>React Native</code> · <code>VisionCamera</code>)</strong>: Processed camera-based PPG signals on-device in real time to detect beats, BPM, and signal quality. Raw camera frames never leave the phone or get stored anywhere; only validated beat events needed for gameplay cross the network.</li>
+  <li><strong>Host &amp; stadium web app (<code>React</code> · <code>Vite</code>)</strong>: Handled room creation, QR/code entry, signal calibration, countdowns, individual races, team baton relays, and operator recovery controls. I carried the colors, typography, and visual hierarchy of the 《ㅊㅊㅊ Field Day》 poster straight into the web UI, reserving animation strictly for communicating pulse, motion, and state changes.</li>
+  <li><strong>Authoritative real-time server (<code>Socket.IO</code>)</strong>: Filtered duplicate, out-of-order, or low-confidence beats while keeping reconnections and team relay baton handoffs consistent across mixed phones and venue Wi-Fi/LTE.</li>
+</ul>
+
+<h2>“What Does Fairness Mean in This Game?”</h2>
+<p>The central design question was: <strong>what does fairness mean here?</strong></p>
+
+<p>In a conventional competitive game, you would normalize or handicap each player’s baseline BPM so someone with a naturally higher resting heart rate wouldn’t have an edge. But the point of the 0km Relay wasn’t to crown the fastest athlete. Noticing how your own breathing, nerves, focus, and thoughts shift the rhythm of your body <em>was</em> the game.</p>
+
+<p>Rather than treating physiological differences as noise to be calibrated away, we left each body’s honest response intact and kept the simplest rule possible from sensor to screen: <strong>one verified heartbeat equals exactly one step.</strong></p>
+
+<div class="media-pair">
+  <figure>
+    <div class="photo-card">
+      <a class="photo-zoom" href="../../../assets/heartrace-0km-relay/track-live-bpm.jpg" aria-label="Enlarge photo: Projected oval track showing live runners and BPM readouts">
+        <img src="../../../assets/heartrace-0km-relay/track-live-bpm.jpg" width="1600" height="1066" alt="Participants watching their runners advance around the projected track alongside live BPM readouts" loading="lazy">
+      </a>
+    </div>
+    <figcaption>Runners advancing around the projected track alongside live BPM readouts.</figcaption>
+  </figure>
+  <figure>
+    <div class="photo-card">
+      <a class="photo-zoom" href="../../../assets/heartrace-0km-relay/track-finish.jpg" aria-label="Enlarge photo: Crossing the finish line on the projected stadium screen">
+        <img src="../../../assets/heartrace-0km-relay/track-finish.jpg" width="1600" height="1066" alt="Host announcing the finish as 1st and 2nd place results appear on the projected track" loading="lazy">
+      </a>
+    </div>
+    <figcaption>Crossing the finish line powered solely by heartbeats.</figcaption>
+  </figure>
+</div>
+
+<h2>From a Live Venue Stage to <em>heartrace</em></h2>
+<p>Watching a row of phone flashes light up at once, seeing tiny runners inch forward with every pulse, and hearing participants and spectators laugh and cheer each other’s hearts on turned the app and web screen from a piece of software into a shared stage connecting mind, body, and room.</p>
+
+<figure class="article-video">
+  <div class="photo-card">
+    <video src="../../../assets/heartrace-0km-relay/venue-live.mp4" controls playsinline preload="none" width="1280" height="720" poster="../../../assets/heartrace-0km-relay/venue-live-poster.jpg"></video>
+  </div>
+  <figcaption>Live at nuvook in Hapjeong — panning from runners advancing around the projected track to participants holding their fingertips over glowing smartphone flashes.</figcaption>
+</figure>
+
+<p>Building it reminded me that software engineers don’t just implement features—we can translate a philosophy into rules, data boundaries, interfaces, and live operations. Good interactive technology isn’t about flashy replication of reality; it’s about making an invisible inner experience tangible enough for people to feel together.</p>
+
+<p>After the event, I separated out the event-specific branding and expanded the prototype into a standalone open-source project called <strong><a href="https://postmelee.github.io/portfolio/en/projects/heartrace.html">heartrace</a></strong>—adding solo and team relay modes, baton handoffs, spectator views, and an install-free browser mode.</p>
+
+<p>Thank you to <a href="https://www.instagram.com/livinglikeagiraffe_/">LIVINGLIKEAGIRAFFE</a> for direction and production, to <a href="https://www.instagram.com/nuvook_/">nuvook</a> for creating a space where an experiment like this belonged, and to everyone who ran with their hearts.</p>
+
+<ul>
+  <li><strong>heartrace</strong>: <a href="https://heartrace-postmelee.onrender.com/">Live web stadium</a> · <a href="https://github.com/postmelee/heartrace">GitHub repository</a> · <a href="https://postmelee.github.io/portfolio/en/projects/heartrace.html">Portfolio details</a></li>
+  <li><strong>Credits</strong>: Direction &amp; Production by <a href="https://www.instagram.com/livinglikeagiraffe_/">LIVINGLIKEAGIRAFFE</a> · Space by <a href="https://www.instagram.com/nuvook_/">nuvook</a> · Web, Mobile &amp; Real-Time System Engineering by <a href="../../../about/en/">Taegyu Lee</a></li>
+</ul>
+</article>
+<hr>
+<div class="wrap post-related" aria-label="Topics">
+  <a class="tag" href="../../../topics/open-source/en/">Open source</a>
+  <a class="tag" href="../../../topics/workflow/en/">Workflow</a>
+  <p class="eyebrow muted">More writing</p>
+  <ul>
+    <li><a href="../../hello-2027/en/">Hello, I’m Taegyu Lee</a></li>
+    <li><a href="../../iwill/en/">When I die, how will my words reach you?</a></li>
+    <li><a href="../../harness-engineering-is-like-parenting/">Harness engineering is like parenting</a></li>
+  </ul>
+  <p class="small archive-return"><a class="muted" href="../../en/">All writing&nbsp;→</a></p>
+</div>
+<section class="wrap post-comments" aria-label="Comments" data-giscus-term="writing/heartrace-0km-relay"></section>
+</main>
+<footer class="site-foot">
+<div class="foot-inner">
+<p class="eyebrow"><a class="muted" href="../../../subscribe/en/">Receive my updates</a></p>
+<p>Follow by <a href="../../../feed.xml">RSS</a>, <a href="https://github.com/postmelee">GitHub</a>, <a href="https://www.linkedin.com/in/postmelee/">LinkedIn</a>, <a href="https://x.com/meleeisgloom2">X</a>, <a href="https://www.threads.com/@postmelee">Threads</a>, or see <a href="../../../subscribe/en/">other options</a>.</p></div><p class="foot-language small"><a href="../" hreflang="ko" lang="ko" rel="alternate">한국어</a></p><div class="foot-avatar"><a href="../../../about/en/" aria-label="About Taegyu Lee"><img src="../../../assets/teeth.webp" width="40" height="40" alt=""></a></div></footer>
+</body></html>
